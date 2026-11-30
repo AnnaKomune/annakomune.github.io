@@ -125,6 +125,10 @@ def nav(ou, profondeur=2):
         actif = bool(ou) and (cible.rstrip("/") == ou)
         out.append('<a href="%s%s"%s>%s</a>' % (
             r, cible, ' class="ici" aria-current="page"' if actif else "", e(nom)))
+    out.append('<details class="sous%s"><summary>Studio</summary><div class="sous-menu">'
+               '<a href="%sevenements/"%s>Événementiel</a></div></details>' % (
+                   ' ici' if ou == "evenements" else "", r,
+                   ' aria-current="page"' if ou == "evenements" else ""))
     out.append('<a class="don" href="%ssoutenir/">Nous soutenir</a>' % r)
     return ('    <a class="saut" href="#contenu">Aller au contenu</a>\n'
             '    <header class="tete"><div class="wrap">\n'

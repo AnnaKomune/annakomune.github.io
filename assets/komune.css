@@ -246,3 +246,18 @@ button{-webkit-appearance:none;appearance:none;margin:0}
 @media (max-width:760px){.pied a{padding:7px 0}}
 /* fenêtre de retours : le titre ne passe pas sous le bouton de fermeture */
 .fenetre .boite>h2,.fenetre .boite>h3{padding-right:46px}
+
+/* ---------- sous-menu Studio ---------- */
+.nav-site .sous{position:relative}
+.nav-site .sous>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;border:1.5px solid var(--marron);border-radius:999px;padding:7px 14px;background:var(--blanc);white-space:nowrap;line-height:1.2;color:var(--marron)}
+.nav-site .sous>summary::-webkit-details-marker{display:none}
+.nav-site .sous>summary::after{content:"";width:6px;height:6px;border-right:2px solid var(--marron);border-bottom:2px solid var(--marron);transform:translateY(-2px) rotate(45deg)}
+.nav-site .sous[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+@media (hover:hover){.nav-site .sous>summary:hover{background:var(--jaune)}}
+.nav-site .sous.ici>summary{background:var(--vert)}
+.nav-site .sous-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:50;display:flex;flex-direction:column;gap:6px;min-width:190px;padding:8px;background:var(--beige);border:2px solid var(--marron);border-radius:14px;box-shadow:var(--ombre)}
+.nav-site .sous-menu a{text-align:left;color:var(--marron)}
+.nav-site .sous-menu a.ici,.nav-site .sous-menu a[aria-current]{background:var(--vert)}
+.tete .nav-site.ouvert .sous>summary{justify-content:center;padding:10px 14px}
+.tete .nav-site.ouvert .sous-menu{position:static;min-width:0;margin-top:6px;padding:0;border:0;box-shadow:none;background:none}
+.tete .nav-site.ouvert .sous-menu a{text-align:center}
