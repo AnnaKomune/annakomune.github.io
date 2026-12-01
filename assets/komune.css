@@ -194,7 +194,8 @@ select.champ{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .art strong{font-size:17.5px;line-height:1.25}
 .art em{font-style:normal;font-size:13.5px;color:var(--doux)}
 .art.grande{flex-direction:row}
-.art.grande .cover{flex:0 0 52%;aspect-ratio:auto;min-height:260px;border-bottom:0;border-right:2px solid var(--marron)}
+.art.grande .cover{position:relative;flex:0 0 46%;aspect-ratio:auto;min-height:280px;border-bottom:0;border-right:2px solid var(--marron)}
+.art.grande .cover img{position:absolute;inset:0;object-position:50% 30%}
 .art.grande .corps{padding:22px 24px;justify-content:center}
 .art.grande strong{font-size:clamp(21px,2.6vw,30px);font-family:var(--titre);text-transform:uppercase;line-height:1.1}
 .art.grande span{font-size:16px}
