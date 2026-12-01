@@ -42,7 +42,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/articles.json data/signatures.json data/auteurs.json \
-                  data/corps articles journalistes sitemap.xml
+                  data/corps articles journalistes sitemap.xml sitemap-news.xml
           if git diff --cached --quiet; then
             echo "Rien de nouveau côté Substack."
           else

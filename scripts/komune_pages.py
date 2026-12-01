@@ -286,6 +286,46 @@ def carte(article, auteurs, par_article, profondeur=2):
 
 
 # ---------------------------------------------------------------- page d'article
+# Extraits Substack qui ne resument pas l'article : signature, presentation de la ou du stagiaire...
+PRESENTATION_AUTEUR = re.compile(
+    r"^\W*(\u270d|bonjour|je suis |je m.appelle|c.est \w+, stagiaire|aujourd.hui, c.est moi|cette semaine, c.est)"
+    r"|stagiaire|journaliste \w+ (chez|pour|a|\u00e0) komune|fondatrice de komune|directrice des publications",
+    re.I)
+
+
+# Paragraphes d'introduction a la premiere personne, avant le sujet lui-meme.
+INTRO_PERSO = re.compile(
+    r"^\W*(ayant un vif int|j.esp\u00e8re que cet article|j.ai souhait\u00e9 aborder|bonne lecture|si vous avez des questions)", re.I)
+
+
+def resume_pour_google(chapo, corps, limite=158):
+    """La description des moteurs de recherche : l'extrait, sauf s'il ne parle que de l'auteur.
+    Sinon, le debut du texte de l'article (les paragraphes de presentation sont sautes)."""
+    if chapo and not PRESENTATION_AUTEUR.search(chapo):
+        return texte_nu(chapo, limite)
+    morceaux = []
+    for para in re.findall(r"<p[^>]*>(.*?)</p>", corps or "", re.S):
+        t = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", " ", para)))
+        t = re.sub(r"\s+", " ", t).strip()
+        if len(t) < 40 or PRESENTATION_AUTEUR.search(t[:140]) or INTRO_PERSO.search(t):
+            continue
+        morceaux.append(t)
+        if sum(len(m) for m in morceaux) > limite:
+            break
+    return texte_nu(" ".join(morceaux), limite) or texte_nu(chapo, limite)
+
+
+def alt_des_images(corps):
+    """Texte alternatif des images du corps : la legende quand il y en a une, sinon image decorative."""
+    def figure(m):
+        bloc = m.group(0)
+        legende = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", bloc, re.S)
+        alt = texte_nu(legende.group(1)) if legende else ""
+        return re.sub(r"<img\b(?![^>]*\balt=)", lambda _: '<img alt="%s"' % e(alt), bloc)
+    corps = re.sub(r"<figure\b.*?</figure>", figure, corps or "", flags=re.S)
+    return re.sub(r"<img\b(?![^>]*\balt=)", '<img alt=""', corps)
+
+
 def page_article(article, corps, auteurs, par_article, precedent, suivant, memes):
     ident = identifiant(article)
     titre = (article.get("title") or "").strip()
@@ -295,10 +335,10 @@ def page_article(article, corps, auteurs, par_article, precedent, suivant, memes
     url = "%s/articles/%s/" % (SITE, ident)
     fiches = [fiche(auteurs, n) for n in par_article.get(ident, [])]
 
-    description = texte_nu(chapo or corps, 158) or titre
+    description = resume_pour_google(chapo, corps) or titre
+    # titre court pour Google : le nom de l'autrice ou de l'auteur reste sur la page et dans les donnees structurees
     titre_page = "%s - Komune Média" % titre
-    if fiches:
-        titre_page = "%s - %s - Komune Média" % (titre, fiches[0]["nom"])
+    corps = alt_des_images(corps)
 
     # meme @id que la fiche de la page journaliste : Google relie le nom de l'autrice a ses articles
     auteurs_ld = [dict({"@type": "Person",
@@ -804,6 +844,32 @@ def plan_du_site(articles, fiches_comptees):
     return False
 
 
+SITEMAP_ACTU = RACINE / "sitemap-news.xml"
+
+
+def plan_actualites(articles, jours=2):
+    """sitemap-news.xml : les articles des deux derniers jours, au format Google Actualites."""
+    import datetime
+    limite = (datetime.date.today() - datetime.timedelta(days=jours)).isoformat()
+    bouts = []
+    for a in articles:
+        iso = (a.get("date") or "")[:10]
+        if iso and iso >= limite:
+            bouts.append("  <url>\n    <loc>%s/articles/%s/</loc>\n    <news:news>\n"
+                         "      <news:publication>\n        <news:name>Komune Média</news:name>\n"
+                         "        <news:language>fr</news:language>\n      </news:publication>\n"
+                         "      <news:publication_date>%s</news:publication_date>\n"
+                         "      <news:title>%s</news:title>\n    </news:news>\n  </url>\n"
+                         % (SITE, identifiant(a), iso, html.escape(a.get("title") or "", quote=False)))
+    neuf = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + "".join(bouts) + "</urlset>\n")
+    if not SITEMAP_ACTU.exists() or SITEMAP_ACTU.read_text(encoding="utf-8") != neuf:
+        SITEMAP_ACTU.write_text(neuf, encoding="utf-8")
+        return True
+    return False
+
+
 # ---------------------------------------------------------------- orchestration
 def ecrire_tout(articles=None, chercheur=None):
     if articles is None:
@@ -881,6 +947,7 @@ def ecrire_tout(articles=None, chercheur=None):
         (d / "index.html").write_text(contenu, encoding="utf-8")
 
     plan_du_site([a for a in articles if (CORPS / (identifiant(a) + ".html")).exists()], fiches_comptees)
+    plan_actualites([a for a in articles if (DOSSIER_ARTICLES / identifiant(a) / "index.html").exists()])
 
     print("Pages d'article ecrites : %d (dont %d corps telecharges)." % (ecrites, neufs))
     print("Pages de journaliste : %d." % len(fiches_comptees))

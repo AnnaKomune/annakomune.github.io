@@ -3,3 +3,4 @@ Allow: /
 Disallow: /data/corps/
 
 Sitemap: https://www.komunemedia.fr/sitemap.xml
+Sitemap: https://www.komunemedia.fr/sitemap-news.xml
