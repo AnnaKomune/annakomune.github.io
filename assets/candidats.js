@@ -49,7 +49,7 @@
     zone.appendChild(fer);
     var tete = K.el('div', 'fiche-tete'); tete.appendChild(K.avatar(c, 'tg'));
     var d = K.el('div'); d.appendChild(K.el(K.routePage ? 'h1' : 'h2', null, c.nom));
-    var l1 = K.el('p', 'fiche-ligne'); l1.appendChild(K.el('span', 'puce parti', c.parti)); if (f.date) l1.appendChild(K.el('span', 'fiche-date', 'Déclaré·e : ' + f.date)); d.appendChild(l1);
+    var l1 = K.el('p', 'fiche-ligne'); l1.appendChild(K.el('span', 'puce parti', c.parti)); if (f.date) l1.appendChild(K.el('span', 'fiche-date', (/^intention/.test(f.statut || '') ? 'Intention annoncée : ' : 'Déclaré·e : ') + f.date)); d.appendChild(l1);
     tete.appendChild(d); zone.appendChild(tete);
 
     var liens = K.el('div', 'rang fiche-liens');
