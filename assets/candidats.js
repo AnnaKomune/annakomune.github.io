@@ -10,7 +10,7 @@
   function dessine(){
     var f = K.pli(q.value).trim(), n = 0; grille.innerHTML = '';
     ORDRE.forEach(function(id){
-      var c = CAND[id]; if (f && K.pli(c.nom + ' ' + c.parti).indexOf(f) < 0) return; n++;
+      var c = CAND[id]; if (!FICHE[id]) return; if (f && K.pli(c.nom + ' ' + c.parti).indexOf(f) < 0) return; n++;
       var a = K.el('a', 'cand-carte'); a.href = K.adresse('comparateur/candidats/' + c.slug + '/');
       a.appendChild(K.avatar(c, 'tg')); a.appendChild(K.el('b', null, c.nom)); a.appendChild(K.el('span', null, c.parti)); grille.appendChild(a);
     });
@@ -42,7 +42,7 @@
     return w;
   }
   function ouvre(slug, defile){
-    var c = PAR_SLUG[slug]; if (!c){ zone.hidden = true; zone.innerHTML = ''; return; }
+    var c = PAR_SLUG[slug]; if (c && !FICHE[c.id]) c = null; if (!c){ zone.hidden = true; zone.innerHTML = ''; return; }
     var f = FICHE[c.id]; zone.hidden = false; zone.innerHTML = '';
     var fer = K.el('a', 'b fin sans-impression', '← Tous et toutes les candidat·es'); fer.href = K.adresse('comparateur/candidats/');
     if (!K.routePage) fer.onclick = function(e){ e.preventDefault(); history.pushState(null, '', location.pathname); ouvre(null); document.getElementById('c-grille').scrollIntoView({block: 'start'}); };
@@ -76,6 +76,6 @@
     document.title = c.nom + ' : parcours, mandats et programme - Présidentielle 2027 | Komune';
     if (defile !== false && !K.routePage) setTimeout(function(){ window.scrollTo({top: zone.getBoundingClientRect().top + window.scrollY - 120}); }, 30);
   }
-  function route(){ var s = K.route(); if (s && PAR_SLUG[s]) ouvre(s); else { ouvre(null); document.title = 'Candidat·es à la présidentielle 2027 : la liste et les fiches - Komune'; } }
+  function route(){ var s = K.route(); if (s && PAR_SLUG[s] && FICHE[PAR_SLUG[s].id]) ouvre(s); else { ouvre(null); document.title = 'Candidat·es à la présidentielle 2027 : la liste et les fiches - Komune'; } }
   dessine(); route(); window.addEventListener('hashchange', route); window.addEventListener('popstate', route);
 })();
