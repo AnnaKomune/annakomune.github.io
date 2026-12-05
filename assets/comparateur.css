@@ -326,3 +326,5 @@ html[data-route] #p-fiche>h1{font-size:clamp(30px,4.6vw,54px);margin-bottom:6px}
 html[data-route] #p-fiche,html[data-route] #c-fiche{margin-top:clamp(18px,3vw,34px)}
 /* page d'un seul débat ou meeting : son titre, long, remplace celui de la liste */
 html[data-route] .c-hero h1{font-size:clamp(26px,4vw,48px);line-height:1.08}
+/* liste des débats et meetings : têtes à droite une carte sur deux (écrans larges) */
+@media (min-width:701px){.debat-groupe>details.debat:nth-of-type(odd)>summary{flex-wrap:nowrap}.debat-groupe>details.debat:nth-of-type(even)>summary .pli-titre{flex-basis:100%}}
