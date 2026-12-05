@@ -51,6 +51,20 @@ def adresse(article):
     return (article.get("url") or "").strip(), True
 
 
+def noms_signature(valeur):
+    """Les noms d'une signature, toujours sous forme de liste.
+
+    data/signatures.json contient normalement une liste par article. La synchro
+    Substack a deja ecrit une chaine (« Anna Jégo »), que le reste du code
+    parcourait lettre par lettre : une fausse journaliste par lettre.
+    """
+    if isinstance(valeur, (list, tuple)):
+        noms = valeur
+    else:
+        noms = re.split(r"\s*(?:,|&|\bet\b)\s*", str(valeur or ""))
+    return [n.strip() for n in noms if n and n.strip()]
+
+
 def _signatures():
     f = RACINE / "data" / "signatures.json"
     g = RACINE / "data" / "auteurs.json"
@@ -60,7 +74,7 @@ def _signatures():
     fiches = aut.get("auteurs", {})
     out = {}
     for slug, noms in sig.items():
-        propres = [fus.get(x, x) for x in (noms if isinstance(noms, list) else [noms]) if x]
+        propres = [fus.get(x, x) for x in noms_signature(noms)]
         out[slug] = [(nom, (fiches.get(nom) or {}).get("slug") or sans_accent(nom).replace(" ", "-"))
                      for nom in propres]
     return out

@@ -101,7 +101,7 @@ def registre():
     aut = charge("auteurs.json", {"fusions": {}, "auteurs": {}})
     sig = charge("signatures.json", {})
     fus = aut.get("fusions", {})
-    par_article = {k: [fus.get(n, n) for n in v] for k, v in sig.items()}
+    par_article = {k: [fus.get(n, n) for n in pa.noms_signature(v)] for k, v in sig.items()}
     return aut.get("auteurs", {}), par_article
 
 
@@ -788,7 +788,7 @@ def corps_de(article, chercheur, signatures):
     CORPS.mkdir(parents=True, exist_ok=True)
     fichier.write_text(corps, encoding="utf-8")
     if sig and slug not in signatures:
-        signatures[slug] = sig
+        signatures[slug] = pa.noms_signature(sig)
     return corps, True
 
 
