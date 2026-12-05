@@ -5,6 +5,15 @@
   var zRes = document.getElementById('resultats'), zSuj = document.getElementById('z-sujet'), zCand = document.getElementById('z-cand');
   /* on ne garde que les candidat·es dont les positions sont relevées sur au moins un texte */
   var RELEVE = {}; P.lois.forEach(function(l){ Object.keys(l.pos).forEach(function(id){ RELEVE[id] = 1; }); });
+  /* encart don, affiché une fois le contenu consulté */
+  function encartDon(gras, suite){
+    var e = K.el('div', 'encart encart-don sans-impression'), t = K.el('div'), p = K.el('p');
+    p.appendChild(K.el('b', null, gras)); if (suite) p.appendChild(document.createTextNode(' ' + suite)); t.appendChild(p);
+    var p2 = K.el('p', null, 'Un don de 7\u00a0€ par mois revient à environ 2,40\u00a0€ après réduction fiscale.'); p2.style.cssText = 'font-size:14px;margin-top:6px'; t.appendChild(p2);
+    e.appendChild(t);
+    var a = K.el('a', 'b jaune', 'Soutenir Komune ↗'); a.href = 'https://donorbox.org/komune'; a.target = '_blank'; a.rel = 'noopener noreferrer'; e.appendChild(a);
+    return e;
+  }
   var ORDRE = B.sept.concat(B.cands.map(function(c){ return c.id; }).filter(function(id){ return B.sept.indexOf(id) < 0 && RELEVE[id]; })
     .sort(function(a, b){ return K.famille(CAND[a].nom).localeCompare(K.famille(CAND[b].nom), 'fr'); }));
 
@@ -55,6 +64,8 @@
       var lien = K.el('button', 'b fin', 'Copier le lien'); lien.type = 'button';
       lien.onclick = function(){ K.copie(location.origin + location.pathname + '#loi=' + l.id + '&c=' + cids.join(','), lien); }; bas.appendChild(lien);
       corps.appendChild(bas);
+      var ids = Object.keys(l.pos), nv = ids.filter(function(id){ var p = l.pos[id]; return (p.vp && p.vp.c && p.vp.c !== 'na') || (p.vg && p.vg.c && p.vg.c !== 'na'); }).length;
+      corps.appendChild(encartDon('Cette fiche est gratuite et sans publicité.', 'Elle compare ' + ids.length + '\u00a0candidat·es sur ce texte' + (nv ? ', dont ' + nv + ' avec un vote relevé dans les scrutins publics, le leur ou celui de leur groupe' : '') + '. Chercher chaque source prend du temps, et on a besoin de vous pour continuer à faire vivre le projet.'));
       if (K.lexique) K.lexique(corps);
     }
     d.addEventListener('toggle', function(){ if (d.open && !fait){ fait = true; remplir(); } });

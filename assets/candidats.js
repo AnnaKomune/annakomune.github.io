@@ -18,6 +18,15 @@
   }
   q.addEventListener('input', dessine);
 
+  /* encart don, affiché une fois le contenu consulté */
+  function encartDon(gras, suite){
+    var e = K.el('div', 'encart encart-don sans-impression'), t = K.el('div'), p = K.el('p');
+    p.appendChild(K.el('b', null, gras)); if (suite) p.appendChild(document.createTextNode(' ' + suite)); t.appendChild(p);
+    var p2 = K.el('p', null, 'Un don de 7\u00a0€ par mois revient à environ 2,40\u00a0€ après réduction fiscale.'); p2.style.cssText = 'font-size:14px;margin-top:6px'; t.appendChild(p2);
+    e.appendChild(t);
+    var a = K.el('a', 'b jaune', 'Soutenir Komune ↗'); a.href = 'https://donorbox.org/komune'; a.target = '_blank'; a.rel = 'noopener noreferrer'; e.appendChild(a);
+    return e;
+  }
   var PAST = ['Au Parlement aujourd\'hui', 'A siégé au Parlement', 'A été au gouvernement', 'Mandat local en cours', 'Mandat local passé'];
   function tableau(lignes){
     var t = K.el('table', 'reperes'), dates = lignes.some(function(l){ return l[0]; });
@@ -73,6 +82,8 @@
     var src = K.el('ul', 'fiche-src'); String(f.sources || '').split(/\s*[•\n]\s*/).forEach(function(x){ x = x.trim(); if (!x) return; var li = K.el('li'); li.innerHTML = K.riche(x).replace(/^<p>|<\/p>$/g, ''); src.appendChild(li); });
     zone.appendChild(pli('Sources', '', src));
     var enc = K.el('div', 'encart sans-impression'); enc.appendChild(K.el('p', null, 'Une erreur, une date, un mandat qui manque ? On corrige et on le dit.')); var br = K.el('button', 'b rose', 'J\'ai des retours'); br.type = 'button'; br.setAttribute('data-retours', ''); enc.appendChild(br); zone.appendChild(enc);
+    var nsrc = String(f.sources || '').split(/\s*[•\n]\s*/).filter(function(x){ return x.trim(); }).length;
+    zone.appendChild(encartDon('Cette fiche est gratuite et sans publicité.', (nsrc ? 'Elle s\'appuie sur ' + nsrc + '\u00a0source' + (nsrc > 1 ? 's' : '') + ', listée' + (nsrc > 1 ? 's' : '') + ' plus haut. ' : '') + 'Chercher chaque source prend du temps, et on a besoin de vous pour continuer à faire vivre le projet.'));
     document.title = c.nom + ' : parcours, mandats et programme - Présidentielle 2027 | Komune';
     if (defile !== false && !K.routePage) setTimeout(function(){ window.scrollTo({top: zone.getBoundingClientRect().top + window.scrollY - 120}); }, 30);
   }

@@ -28,8 +28,18 @@
       c.appendChild(K.el('p', 'quiz-score', score + ' / ' + serie.length));
       c.appendChild(K.el('p', null, score === serie.length ? 'Sans faute.' : score >= serie.length / 2 ? 'Pas mal. Les réponses sont toutes sourcées : tu peux les vérifier.' : 'Pas simple. C\'est justement pour ça qu\'on a fait le comparateur.'));
       var r = K.el('button', 'b rose', 'Rejouer'); r.type = 'button'; r.onclick = debut; c.appendChild(r); zone.appendChild(c);
+      zone.appendChild(encartDon('Ce quiz est gratuit et sans publicité.', 'Chercher chaque source prend du temps, et on a besoin de vous pour continuer à faire vivre le projet.'));
     }
     debut();
+  }
+  /* encart don, affiché une fois le contenu consulté */
+  function encartDon(gras, suite){
+    var e = K.el('div', 'encart encart-don sans-impression'), t = K.el('div'), p = K.el('p');
+    p.appendChild(K.el('b', null, gras)); if (suite) p.appendChild(document.createTextNode(' ' + suite)); t.appendChild(p);
+    var p2 = K.el('p', null, 'Un don de 7\u00a0€ par mois revient à environ 2,40\u00a0€ après réduction fiscale.'); p2.style.cssText = 'font-size:14px;margin-top:6px'; t.appendChild(p2);
+    e.appendChild(t);
+    var a = K.el('a', 'b jaune', 'Soutenir Komune ↗'); a.href = 'https://donorbox.org/komune'; a.target = '_blank'; a.rel = 'noopener noreferrer'; e.appendChild(a);
+    return e;
   }
   function option(texte, cls){ var b = K.el('button', 'quiz-opt' + (cls ? ' ' + cls : '')); b.type = 'button'; if (typeof texte === 'string') b.textContent = texte; else b.appendChild(texte); return b; }
   function marque(boutons, bon, choisi){ boutons.forEach(function(b){ if (b.getAttribute('data-v') === bon) b.classList.add('bon'); else if (b.getAttribute('data-v') === choisi) b.classList.add('faux'); }); }
