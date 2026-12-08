@@ -346,3 +346,34 @@ html[data-route] .c-hero h1{font-size:clamp(26px,4vw,48px);line-height:1.08}
 .b3-prom{flex:1 0 100%;font-size:15px;line-height:1.4;padding-left:42px}
 .b3-voir{margin-left:auto;font-size:14px;font-weight:600;text-decoration:underline}
 @media (max-width:600px){.b3-prom{padding-left:0}.b3-voir{margin-left:0}}
+
+/* Les votes des candidat·es : vignettes entourées de la couleur du vote */
+.v-filtres{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 10px}
+.v-filtres .champ{max-width:360px;padding:9px 40px 9px 16px;font-size:15px;box-shadow:none}
+.v-lab{font-weight:700}
+.v-choisir{margin:6px 0 12px}
+.v-choisir .puce .av{margin-right:6px}
+.v-legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0}
+.v-legende i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:3px solid}
+.v-vignettes{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.vv{display:inline-flex;border-radius:50%;padding:2px;border:3px solid transparent}
+.vv .av{border-width:1px}
+.vv.pour,.v-legende i.pour{border-color:#1a9e4b}
+.vv.contre,.v-legende i.contre{border-color:#d6336c}
+.vv.abstention,.v-legende i.abstention{border-color:#f08c00}
+.vv.npppv,.v-legende i.npppv{border-color:#8f8a8e}
+.vv.na,.v-legende i.na{border-color:#b9b4b8;border-style:dashed}
+.vv.na .av{opacity:.55}
+.vv.censure{border-color:#7b2ff2}
+.v-droite{max-width:52%}
+.v-tab-w{overflow-x:auto;margin-top:8px}
+.v-tab{width:100%;border-collapse:collapse;min-width:560px}
+.v-tab th,.v-tab td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1.5px solid var(--filet)}
+.v-tab td p{margin:6px 0 0;font-size:14px}
+.v-qui{display:inline-flex;align-items:center;gap:8px}
+.v-parti{display:block;margin-left:40px}
+.v-absents{margin-top:14px}
+.v-abs{margin:0;padding:4px 16px 12px 34px;font-size:14.5px}
+.v-plus{margin-top:14px}
+@media (max-width:700px){.v-droite{max-width:100%}.v-vignettes{justify-content:flex-start}}
+@media (max-width:700px){#v-themes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#v-themes .puce{flex:0 0 auto}}

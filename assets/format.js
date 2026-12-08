@@ -14,7 +14,7 @@
     if (!l.lot) return;
     Object.keys(l.pos).forEach(function(id){
       var r = l.pos[id];
-      l.pos[id] = {vp: {c: r.v || 'na', l: ''}, vg: {c: 'na', l: ''}, alp: r.p || 'non-testable', alg: r.g || 'non-testable', bl: r.b || 3, pt: r.pt || '', resume: true};
+      l.pos[id] = {vp: {c: r.v || 'na', l: ''}, vg: {c: r.w || 'na', l: ''}, alp: r.p || 'non-testable', alg: r.g || 'non-testable', bl: r.b || 3, pt: r.pt || '', resume: true};
     });
   });
   var enCours = {};
