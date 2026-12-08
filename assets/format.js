@@ -7,6 +7,40 @@
   var CAND = {}; B.cands.forEach(function(c){ CAND[c.id] = c; });
   K.CAND = CAND;
   K.LOI = {}; P.lois.forEach(function(l){ K.LOI[l.id] = l; });
+
+  /* Les textes hors des 8 premières fiches arrivent en résumé (v vote, p/g verdicts, b bloc) ;
+     leur détail est chargé par sujet, au premier dépliage (data/pva/t<n>.js). */
+  P.lois.forEach(function(l){
+    if (!l.lot) return;
+    Object.keys(l.pos).forEach(function(id){
+      var r = l.pos[id];
+      l.pos[id] = {vp: {c: r.v || 'na', l: ''}, vg: {c: 'na', l: ''}, alp: r.p || 'non-testable', alg: r.g || 'non-testable', bl: r.b || 3, pt: r.pt || '', resume: true};
+    });
+  });
+  var enCours = {};
+  K.chargeLoi = function(l, ok){
+    if (!l.lot || l.plein){ ok(); return; }
+    var n = l.lot;
+    function applique(){
+      var lot = window.K_PVA_LOT[n], S = lot._s || [];
+      P.lois.forEach(function(x){
+        if (x.lot !== n || x.plein || !lot[x.id]) return;
+        var pos = lot[x.id];
+        Object.keys(pos).forEach(function(id){ ['pp', 'pg'].forEach(function(k){ var b = pos[id][k]; if (b && b.ri != null){ b.r = S[b.ri]; delete b.ri; } }); });
+        x.pos = pos; var t = lot._txt && lot._txt[x.id]; if (t) Object.keys(t).forEach(function(k){ x[k] = t[k]; });
+        x.plein = true;
+      });
+      ok();
+    }
+    if (window.K_PVA_LOT && window.K_PVA_LOT[n]){ applique(); return; }
+    if (enCours[n]){ enCours[n].push(applique); return; }
+    enCours[n] = [applique];
+    var s = document.createElement('script');
+    s.src = K.racine + 'comparateur/data/pva/t' + n + '.js?v=' + ((P.lots || {})[n] || '');
+    s.onload = function(){ var f = enCours[n]; enCours[n] = null; f.forEach(function(g){ g(); }); };
+    s.onerror = function(){ enCours[n] = null; ok(new Error('chargement')); };
+    document.body.appendChild(s);
+  };
   K.THEME = {}; B.themes.forEach(function(t){ K.THEME[t.n] = t.nom; });
 
   /* Sur une motion de censure, « pour » veut dire « a voté la censure » : on le dit en toutes lettres. */

@@ -330,3 +330,19 @@ html[data-route] .c-hero h1{font-size:clamp(26px,4vw,48px);line-height:1.08}
 @media (min-width:701px){.debat-groupe>details.debat:nth-of-type(odd)>summary{flex-wrap:nowrap}.debat-groupe>details.debat:nth-of-type(even)>summary .pli-titre{flex-basis:100%}}
 /* meetings : toutes les têtes à droite (écrans larges) */
 @media (min-width:701px){#meetings>details.debat>summary{flex-wrap:nowrap}#meetings>details.debat>summary .pli-titre{flex-basis:auto}}
+
+/* Promesses VS Actes : un texte, trois blocs */
+.blocs3{display:grid;gap:14px;margin:4px 0 18px}
+.bloc3{border:1.5px solid var(--marron);border-radius:12px;background:var(--blanc);padding:14px 16px}
+.bloc3.b1{background:var(--blanc);box-shadow:3px 3px 0 var(--marron)}
+.bloc3.b3{background:transparent;border-style:dashed}
+.bloc3 h4{margin:0 0 2px;font-family:var(--titre);text-transform:uppercase;letter-spacing:.03em;font-size:17px}
+.bloc3>.pet{margin:0 0 10px}
+.b3-qui{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:100%;text-align:left;background:none;border:0;border-top:1.5px solid var(--filet);padding:10px 0;font:inherit;color:inherit;cursor:pointer}
+.b3-qui:first-of-type{border-top:0}
+.b3-qui:hover b,.b3-qui:focus-visible b{text-decoration:underline}
+.b3-al{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14.5px}
+.b3-parti{display:inline-flex;gap:6px;align-items:center}
+.b3-prom{flex:1 0 100%;font-size:15px;line-height:1.4;padding-left:42px}
+.b3-voir{margin-left:auto;font-size:14px;font-weight:600;text-decoration:underline}
+@media (max-width:600px){.b3-prom{padding-left:0}.b3-voir{margin-left:0}}

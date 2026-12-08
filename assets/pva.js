@@ -29,6 +29,33 @@
     return s;
   }
 
+  /* Sur un texte, trois blocs : celles et ceux qu'on peut comparer (un acte et une promesse),
+     celles et ceux qui ont une promesse mais pas d'acte, puis les autres, par leur nom seulement. */
+  function troisBlocs(l, choisir){
+    var ids = ORDRE.filter(function(id){ return l.pos[id]; }), w = K.el('div', 'blocs3');
+    var par = {1: [], 2: [], 3: []}; ids.forEach(function(id){ par[l.pos[id].bl || 3].push(id); });
+    function tete(n, titre, aide){ var s = K.el('section', 'bloc3 b' + n); s.appendChild(K.el('h4', null, titre)); s.appendChild(K.el('p', 'pet mut', aide)); w.appendChild(s); return s; }
+    function bouton(id){ var b = K.el('button', 'b3-qui'); b.type = 'button'; b.appendChild(K.avatar(CAND[id], 'p')); b.appendChild(K.el('b', null, CAND[id].nom)); b.onclick = function(){ choisir(id); }; return b; }
+    var s1 = tete(1, 'On peut comparer', 'Un acte (vote, texte signé) et une promesse sur ce texte : le verdict dit si les actes suivent la parole.');
+    if (!par[1].length) s1.appendChild(K.el('p', null, 'Personne pour l\'instant.'));
+    par[1].forEach(function(id){
+      var p = l.pos[id], r = bouton(id), v = K.el('span', 'b3-al');
+      if (p.alp !== 'non-testable') v.appendChild(K.alignement(p.alp));
+      if (p.alg !== 'non-testable'){ var g = K.el('span', 'b3-parti'); g.appendChild(document.createTextNode((p.alp !== 'non-testable' ? 'son parti : ' : 'par son parti : '))); g.appendChild(K.alignement(p.alg)); v.appendChild(g); }
+      r.appendChild(v); r.appendChild(K.el('span', 'b3-voir', 'Voir le détail')); s1.appendChild(r);
+    });
+    if (par[2].length){
+      var s2 = tete(2, 'Une promesse, pas de verdict', 'Elles et ils ont pris position sur ce texte, mais il n\'y a pas de comparaison avec leurs actes : le plus souvent, pas de mandat ni de vote sur ce texte ; parfois, le verdict reste à établir.');
+      par[2].forEach(function(id){ var r = bouton(id); if (l.pos[id].pt) r.appendChild(K.el('span', 'b3-prom', l.pos[id].pt)); r.appendChild(K.el('span', 'b3-voir', 'Voir le détail')); s2.appendChild(r); });
+    }
+    if (par[3].length){
+      var s3 = tete(3, 'Rien à comparer', 'Ni promesse relevée sur ce texte, ni acte à mettre en face.'), z = K.el('div', 'puces');
+      par[3].forEach(function(id){ var b = K.el('button', 'puce mini', CAND[id].nom); b.type = 'button'; b.onclick = function(){ choisir(id); }; z.appendChild(b); });
+      s3.appendChild(z);
+    }
+    return w;
+  }
+
   /* Une loi : carte dépliable. cids = 0, 1 ou 2 candidat·es affiché·es dans le format de base. */
   function carteLoi(l, cids, ouvert){
     cids = (cids || []).slice();
@@ -39,17 +66,30 @@
     var droite = K.el('div', 'loi-droite');
     if (cids.length === 1){
       droite.appendChild(K.avatar(CAND[cids[0]]));
-      var e = K.el('span', 'loi-egal'); e.appendChild(document.createTextNode('Promesses VS votes = ')); e.appendChild(K.alignement(l.pos[cids[0]].alp)); droite.appendChild(e);
+      var pc = l.pos[cids[0]], parParti = pc.alp === 'non-testable' && pc.alg && pc.alg !== 'non-testable' && pc.bl === 1;
+      var e = K.el('span', 'loi-egal'); e.appendChild(document.createTextNode(parParti ? 'Par son parti = ' : 'Promesses VS votes = ')); e.appendChild(K.alignement(parParti ? pc.alg : pc.alp)); droite.appendChild(e);
     } else if (cids.length === 2){
       cids.forEach(function(id){ var x = K.el('span', 'loi-egal'); x.appendChild(K.avatar(CAND[id], 'p')); x.appendChild(K.alignement(l.pos[id].alp)); droite.appendChild(x); });
-    } else droite.appendChild(K.el('span', 'puce mini', 'Comparer les candidat·es sur cette loi'));
+    } else {
+      var nb = Object.keys(l.pos).filter(function(id){ return RELEVE[id] && l.pos[id].bl === 1; }).length;
+      droite.appendChild(K.el('span', 'puce mini', nb ? nb + '\u00a0candidat·e' + (nb > 1 ? 's' : '') + ' à comparer' : 'Voir les candidat·es sur ce texte'));
+    }
     s.appendChild(droite); s.appendChild(K.el('span', 'chev')); d.appendChild(s);
     var corps = K.el('div', 'pli-corps'); d.appendChild(corps);
     var fait = false;
     function remplir(){
+      if (l.lot && !l.plein){
+        corps.innerHTML = ''; corps.appendChild(K.el('p', 'mut', 'Chargement…'));
+        K.chargeLoi(l, function(err){
+          if (err){ corps.innerHTML = ''; corps.appendChild(K.el('p', null, 'Le détail de ce texte n\'a pas pu être chargé. Recharge la page pour réessayer.')); return; }
+          remplir();
+        });
+        return;
+      }
       corps.innerHTML = '';
       corps.appendChild(K.parcoursLoi(l));
       if (!cids.length){
+        corps.appendChild(troisBlocs(l, function(id){ cids = [id]; remplir(); d.scrollIntoView({block: 'start'}); }));
         corps.appendChild(K.el('p', 'loi-invite', 'Choisis un·e candidat·e pour voir ses promesses, ses actes et son alignement sur ce texte.'));
         corps.appendChild(selecteur('Choisir un·e candidat·e', [], function(id){ cids = [id]; remplir(); }));
         return;
@@ -130,7 +170,18 @@
     zCand.innerHTML = '';
     ids.forEach(function(id){ zCand.appendChild(titreCand(id)); });
     if (ids.length === 2) zCand.appendChild(K.el('p', 'pet', 'Choisis une loi : les deux comparaisons s\'affichent côte à côte.'));
-    P.lois.forEach(function(l){ zCand.appendChild(carteLoi(l, ids, loiOuverte === l.id)); });
+    /* d'abord les textes où il y a quelque chose à lire (comparaison ou promesse), les autres repliés */
+    var utiles = P.lois.filter(function(l){ return ids.some(function(id){ return l.pos[id] && l.pos[id].bl < 3; }) || l.id === loiOuverte; });
+    var autres = P.lois.filter(function(l){ return utiles.indexOf(l) < 0 && ids.some(function(id){ return l.pos[id]; }); });
+    if (!utiles.length) zCand.appendChild(K.el('p', null, 'Aucun texte où comparer pour l\'instant.'));
+    utiles.forEach(function(l){ zCand.appendChild(carteLoi(l, ids, loiOuverte === l.id)); });
+    if (autres.length){
+      var rep = K.el('details', 'fb-parcours'); rep.style.marginTop = '14px';
+      rep.appendChild(K.el('summary', null, 'Les ' + autres.length + ' autres textes : ni promesse sur le texte, ni acte à comparer'));
+      var zc = K.el('div', 'fb-parcours-corps'); zc.style.maxWidth = 'none'; rep.appendChild(zc);
+      rep.addEventListener('toggle', function(){ if (rep.open && !zc.children.length) autres.forEach(function(l){ zc.appendChild(carteLoi(l, ids)); }); });
+      zCand.appendChild(rep);
+    }
     var f = K.el('p', 'pet'); f.style.marginTop = '14px';
     ids.forEach(function(id){ var a = K.el('a', 'puce mini', 'La fiche de ' + CAND[id].nom); a.href = K.racine + 'comparateur/candidats/' + CAND[id].slug + '/'; a.style.marginRight = '8px'; f.appendChild(a); });
     zCand.appendChild(f);
