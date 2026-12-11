@@ -230,7 +230,14 @@
    "slug": "ines-florimond",
    "role": "Journaliste",
    "bio": [],
-   "photo": "",
+   "photo": "https://www.komunemedia.fr/img/ines-florimond.webp",
+   "liens": []
+  },
+  "Danuta Atangana": {
+   "slug": "danuta-atangana",
+   "role": "Journaliste",
+   "bio": [],
+   "photo": "https://www.komunemedia.fr/img/danuta-atangana.webp",
    "liens": []
   }
  }
