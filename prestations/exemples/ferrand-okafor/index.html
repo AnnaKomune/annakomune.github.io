@@ -93,96 +93,97 @@ figcaption b{color:var(--encre)}
 @media(max-width:900px){
   .page{padding:0 18px}
   .ligne-haut span:nth-child(2){display:none}
-  .une{grid-template-columns:1fr}
+  .une{grid-template-columns:minmax(0,1fr)}
   .une>*{padding:0 0 26px!important;border:0!important}
-  .sommaire,.recit,.qr,.pratique,.equipe{grid-template-columns:1fr}
+  .sommaire,.recit,.qr,.pratique,.equipe{grid-template-columns:minmax(0,1fr)}
   .sommaire article,.equipe div{padding:18px 0;border-left:0;border-top:1px solid var(--filet)}
   .colonnes{columns:1}
   .large img{aspect-ratio:4/3}
 }
+p,li,dd,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 </style>
 </head>
 <body>
-<div class="ex">Site de démonstration conçu par Komune Studio. <a href="../../">Voir l’offre site internet</a></div>
+<div class="ex">Site de&nbsp;démonstration conçu par&nbsp;Komune&nbsp;Studio. <a href="../../">Voir l’offre site internet</a></div>
 <div class="page">
   <header class="masthead">
-    <div class="ligne-haut petit"><span>Paris, mardi 15 décembre</span><span>Droit des étrangers · Droit de la famille</span><span>Fr · En · Es</span></div>
+    <div class="ligne-haut petit"><span>Paris, mardi&nbsp;15&nbsp;décembre</span><span>Droit des&nbsp;étrangers&nbsp;· Droit de&nbsp;la&nbsp;famille</span><span>Fr&nbsp;· En&nbsp;· Es</span></div>
     <a class="titre" href="#">Ferrand <i>&amp;</i> Okafor</a>
-    <p class="devise">Avocats au barreau de Paris, depuis 2011, dans le onzième arrondissement.</p>
-    <nav class="rubriques petit" aria-label="Rubriques"><a href="#sommaire">Domaines</a><a href="#cabinet">Le cabinet</a><a href="#questions">Vos questions</a><a href="#pratique">Pratique</a><a href="#rendez-vous">Rendez-vous</a></nav>
+    <p class="devise">Avocats au&nbsp;barreau de&nbsp;Paris, depuis&nbsp;2011, dans le&nbsp;onzième arrondissement.</p>
+    <nav class="rubriques petit" aria-label="Rubriques"><a href="#sommaire">Domaines</a><a href="#cabinet">Le&nbsp;cabinet</a><a href="#questions">Vos&nbsp;questions</a><a href="#pratique">Pratique</a><a href="#rendez-vous">Rendez-vous</a></nav>
   </header>
 
   <section class="une">
     <div class="col1">
-      <span class="kicker petit">À la une</span>
-      <h1>Rester, faire venir les siens, se séparer : vos droits, défendus.</h1>
-      <p class="chapo">Titres de séjour, asile, regroupement familial, divorce et résidence des enfants. Deux matières qui se croisent souvent dans une vie, traitées par la même équipe.</p>
-      <p class="signe">Lucie Ferrand et Chidi Okafor, associés</p>
+      <span class="kicker petit">À&nbsp;la&nbsp;une</span>
+      <h1>Rester, faire venir les&nbsp;siens, se&nbsp;séparer&nbsp;: vos&nbsp;droits, défendus.</h1>
+      <p class="chapo">Titres de&nbsp;séjour, asile, regroupement familial, divorce et&nbsp;résidence des&nbsp;enfants. Deux&nbsp;matières qui&nbsp;se&nbsp;croisent souvent dans une&nbsp;vie, traitées par&nbsp;la&nbsp;même équipe.</p>
+      <p class="signe">Lucie&nbsp;Ferrand et&nbsp;Chidi&nbsp;Okafor, associés</p>
       <a class="lien" href="#rendez-vous">Prendre rendez-vous →</a>
     </div>
-    <figure><img src="photos/rue.jpg" alt="Une famille marche dans une rue pavée, de dos, en noir et blanc" width="900" height="1200"><figcaption><b>Une famille, une rue.</b> Le cabinet accompagne chaque année plusieurs centaines de personnes dans leurs démarches. Photo : Pexels.</figcaption></figure>
+    <figure><img src="photos/rue.jpg" alt="Une famille marche dans une rue pavée, de dos, en noir et blanc" width="900" height="1200"><figcaption><b>Une&nbsp;famille, une&nbsp;rue.</b> Le&nbsp;cabinet accompagne chaque année plusieurs centaines de&nbsp;personnes dans leurs démarches. Photo&nbsp;: Pexels.</figcaption></figure>
     <aside class="bref">
-      <h2>En bref</h2>
-      <article><span class="petit" style="color:var(--ocre)">Délais</span><h3>Une décision de refus ?</h3><p>Les délais de recours peuvent être très courts. Apportez la décision et l’enveloppe.</p></article>
-      <article><span class="petit" style="color:var(--ocre)">Aide</span><h3>Aide juridictionnelle</h3><p>Acceptée. Nous constituons le dossier avec vous.</p></article>
-      <div class="urgence"><span class="petit">Ligne d’urgence</span><b>01 00 00 00 00</b><span style="font-size:13.5px">Rétention, assignation, refus à la frontière.</span></div>
+      <h2>En&nbsp;bref</h2>
+      <article><span class="petit" style="color:var(--ocre)">Délais</span><h3>Une&nbsp;décision de&nbsp;refus&nbsp;?</h3><p>Les&nbsp;délais de&nbsp;recours peuvent être très courts. Apportez la&nbsp;décision et&nbsp;l’enveloppe.</p></article>
+      <article><span class="petit" style="color:var(--ocre)">Aide</span><h3>Aide juridictionnelle</h3><p>Acceptée. Nous&nbsp;constituons le&nbsp;dossier avec vous.</p></article>
+      <div class="urgence"><span class="petit">Ligne d’urgence</span><b>01&nbsp;00&nbsp;00&nbsp;00&nbsp;00</b><span style="font-size:13.5px">Rétention, assignation, refus à&nbsp;la&nbsp;frontière.</span></div>
     </aside>
   </section>
 
   <section class="section" id="sommaire">
-    <div class="entete"><h2>Sommaire des domaines</h2><span class="petit">Trois rubriques</span></div>
+    <div class="entete"><h2>Sommaire des&nbsp;domaines</h2><span class="petit">Trois&nbsp;rubriques</span></div>
     <div class="sommaire">
-      <article><span class="p">i.</span><h3>Séjour et nationalité</h3><p>Première demande, renouvellement, changement de statut, naturalisation : nous préparons le dossier et suivons la préfecture.</p><ul><li>Titre « vie privée et familiale »</li><li>Titre salarié, étudiant</li><li>Naturalisation</li></ul></article>
-      <article><span class="p">ii.</span><h3>Asile et protection</h3><p>Le récit, l’entretien à l’OFPRA, le recours devant la CNDA : chaque étape se prépare.</p><ul><li>Préparation de l’entretien</li><li>Recours devant la CNDA</li><li>Protection subsidiaire</li></ul></article>
-      <article><span class="p">iii.</span><h3>Famille</h3><p>Divorce, résidence des enfants, pension alimentaire, regroupement familial : la vie de famille, des deux côtés d’une frontière.</p><ul><li>Divorce et séparation</li><li>Résidence des enfants</li><li>Regroupement familial</li></ul></article>
+      <article><span class="p">i.</span><h3>Séjour et&nbsp;nationalité</h3><p>Première demande, renouvellement, changement de&nbsp;statut, naturalisation&nbsp;: nous&nbsp;préparons le&nbsp;dossier et&nbsp;suivons la&nbsp;préfecture.</p><ul><li>Titre «&nbsp;vie privée et&nbsp;familiale&nbsp;»</li><li>Titre salarié, étudiant</li><li>Naturalisation</li></ul></article>
+      <article><span class="p">ii.</span><h3>Asile et&nbsp;protection</h3><p>Le&nbsp;récit, l’entretien à&nbsp;l’OFPRA, le&nbsp;recours devant la&nbsp;CNDA&nbsp;: chaque étape se&nbsp;prépare.</p><ul><li>Préparation de&nbsp;l’entretien</li><li>Recours devant la&nbsp;CNDA</li><li>Protection subsidiaire</li></ul></article>
+      <article><span class="p">iii.</span><h3>Famille</h3><p>Divorce, résidence des&nbsp;enfants, pension alimentaire, regroupement familial&nbsp;: la&nbsp;vie de&nbsp;famille, des&nbsp;deux&nbsp;côtés d’une frontière.</p><ul><li>Divorce et&nbsp;séparation</li><li>Résidence des&nbsp;enfants</li><li>Regroupement familial</li></ul></article>
     </div>
   </section>
 
   <section class="section" id="cabinet">
-    <div class="entete"><h2>Le cabinet</h2><span class="petit">Portrait</span></div>
+    <div class="entete"><h2>Le&nbsp;cabinet</h2><span class="petit">Portrait</span></div>
     <div class="recit">
       <div class="colonnes">
-        <p>Le cabinet est né d’un constat simple : les personnes étrangères arrivent rarement avec une seule question. Un refus de titre de séjour cache souvent une séparation, un enfant resté au pays, un contrat de travail qui attend. Nous avons donc réuni, dans la même équipe, le droit des étrangers et le droit de la famille.</p>
-        <p>Chaque dossier est suivi par un binôme d’avocat·es, pour qu’il y ait toujours quelqu’un pour répondre. Les rendez-vous se tiennent en français, en anglais ou en espagnol, au cabinet, par téléphone ou en visio.</p>
-        <p>Nous travaillons avec des associations d’accès au droit et des interprètes de confiance, pour les autres langues.</p>
+        <p>Le&nbsp;cabinet est&nbsp;né d’un constat simple&nbsp;: les&nbsp;personnes étrangères arrivent rarement avec une&nbsp;seule question. Un&nbsp;refus de&nbsp;titre de&nbsp;séjour cache souvent une&nbsp;séparation, un&nbsp;enfant resté au&nbsp;pays, un&nbsp;contrat de&nbsp;travail qui&nbsp;attend. Nous&nbsp;avons donc réuni, dans la&nbsp;même équipe, le&nbsp;droit des&nbsp;étrangers et&nbsp;le&nbsp;droit de&nbsp;la&nbsp;famille.</p>
+        <p>Chaque dossier est&nbsp;suivi par&nbsp;un&nbsp;binôme d’avocat·es, pour qu’il y&nbsp;ait toujours quelqu’un pour répondre. Les&nbsp;rendez-vous se&nbsp;tiennent en&nbsp;français, en&nbsp;anglais ou&nbsp;en&nbsp;espagnol, au&nbsp;cabinet, par&nbsp;téléphone ou&nbsp;en&nbsp;visio.</p>
+        <p>Nous&nbsp;travaillons avec des&nbsp;associations d’accès au&nbsp;droit et&nbsp;des&nbsp;interprètes de&nbsp;confiance, pour les&nbsp;autres langues.</p>
       </div>
-      <div class="citation"><p>« On n’arrive jamais avec un seul problème. On arrive avec une vie. »</p><span>Chidi Okafor, associé</span></div>
+      <div class="citation"><p>«&nbsp;On&nbsp;n’arrive jamais avec un&nbsp;seul problème. On&nbsp;arrive avec une&nbsp;vie.&nbsp;»</p><span>Chidi&nbsp;Okafor, associé</span></div>
     </div>
-    <figure class="large"><img src="photos/dossier.jpg" alt="Deux personnes s’échangent des documents au-dessus d’une table" width="1343" height="896" loading="lazy"><figcaption><b>Au cabinet.</b> Chaque pièce du dossier est relue avant d’être déposée. Photo : Pexels.</figcaption></figure>
+    <figure class="large"><img src="photos/dossier.jpg" alt="Deux personnes s’échangent des documents au-dessus d’une table" width="1343" height="896" loading="lazy"><figcaption><b>Au&nbsp;cabinet.</b> Chaque pièce du&nbsp;dossier est&nbsp;relue avant d’être déposée. Photo&nbsp;: Pexels.</figcaption></figure>
   </section>
 
   <section class="section" id="questions">
-    <div class="entete"><h2>Vos questions, nos réponses</h2><span class="petit">Entretien</span></div>
+    <div class="entete"><h2>Vos&nbsp;questions, nos&nbsp;réponses</h2><span class="petit">Entretien</span></div>
     <div class="qr">
-      <div><p class="q">Ma demande de titre de séjour a été refusée. Que faire ?</p><p class="r">Un refus peut être contesté. Venez avec la décision et l’enveloppe : la date compte.</p></div>
-      <div><p class="q">Puis-je être reçu·e sans papiers ?</p><p class="r">Oui. Nous sommes tenus au secret professionnel : rien ne sort du cabinet.</p></div>
-      <div><p class="q">Combien coûte un premier rendez-vous ?</p><p class="r">60 € TTC pour 30 minutes, ou rien si vous avez droit à l’aide juridictionnelle.</p></div>
-      <div><p class="q">Et si je ne parle pas français ?</p><p class="r">Nous recevons en anglais et en espagnol, et travaillons avec des interprètes pour les autres langues.</p></div>
+      <div><p class="q">Ma&nbsp;demande de&nbsp;titre de&nbsp;séjour a&nbsp;été refusée. Que&nbsp;faire&nbsp;?</p><p class="r">Un&nbsp;refus peut être contesté. Venez avec la&nbsp;décision et&nbsp;l’enveloppe&nbsp;: la&nbsp;date compte.</p></div>
+      <div><p class="q">Puis-je être reçu·e sans papiers&nbsp;?</p><p class="r">Oui. Nous&nbsp;sommes tenus au&nbsp;secret professionnel&nbsp;: rien ne&nbsp;sort du&nbsp;cabinet.</p></div>
+      <div><p class="q">Combien coûte un&nbsp;premier rendez-vous&nbsp;?</p><p class="r">60&nbsp;€ TTC pour&nbsp;30&nbsp;minutes, ou&nbsp;rien si&nbsp;vous&nbsp;avez droit à&nbsp;l’aide juridictionnelle.</p></div>
+      <div><p class="q">Et&nbsp;si&nbsp;je&nbsp;ne&nbsp;parle pas&nbsp;français&nbsp;?</p><p class="r">Nous&nbsp;recevons en&nbsp;anglais et&nbsp;en&nbsp;espagnol, et&nbsp;travaillons avec des&nbsp;interprètes pour les&nbsp;autres langues.</p></div>
     </div>
   </section>
 
   <section class="section" id="pratique">
     <div class="pratique">
       <div>
-        <div class="entete"><h2>L’équipe</h2><span class="petit">Trois avocat·es</span></div>
+        <div class="entete"><h2>L’équipe</h2><span class="petit">Trois&nbsp;avocat·es</span></div>
         <div class="equipe">
-          <div><h4>Lucie Ferrand</h4><p>Associée, droit des étrangers</p></div>
-          <div><h4>Chidi Okafor</h4><p>Associé, asile et contentieux</p></div>
-          <div><h4>Marta Ruiz</h4><p>Collaboratrice, droit de la famille</p></div>
+          <div><h4>Lucie&nbsp;Ferrand</h4><p>Associée, droit des&nbsp;étrangers</p></div>
+          <div><h4>Chidi&nbsp;Okafor</h4><p>Associé, asile et&nbsp;contentieux</p></div>
+          <div><h4>Marta&nbsp;Ruiz</h4><p>Collaboratrice, droit de&nbsp;la&nbsp;famille</p></div>
         </div>
       </div>
-      <div class="encadre"><h3>Pratique</h3><dl><dt>Adresse</dt><dd>Paris 11e</dd><dt>Horaires</dt><dd>Lundi - samedi, 9 h - 19 h</dd><dt>Langues</dt><dd>Français, anglais, espagnol</dd><dt>Honoraires</dt><dd>Convention signée avant toute intervention, paiement en plusieurs fois</dd><dt>Aide</dt><dd>Aide juridictionnelle acceptée</dd></dl></div>
+      <div class="encadre"><h3>Pratique</h3><dl><dt>Adresse</dt><dd>Paris&nbsp;11e</dd><dt>Horaires</dt><dd>Lundi - samedi, 9&nbsp;h - 19&nbsp;h</dd><dt>Langues</dt><dd>Français, anglais, espagnol</dd><dt>Honoraires</dt><dd>Convention signée avant toute intervention, paiement en&nbsp;plusieurs fois</dd><dt>Aide</dt><dd>Aide juridictionnelle acceptée</dd></dl></div>
     </div>
   </section>
 
   <section class="section" id="rendez-vous" style="border-bottom:3px double var(--filet)">
     <div class="pratique">
-      <div><div class="entete"><h2>Prendre rendez-vous</h2><span class="petit">30 minutes</span></div><p class="chapo" style="font-size:24px">Laissez-nous vos coordonnées et votre situation en une phrase. Nous vous rappelons sous 48 heures ouvrées.</p></div>
-      <form class="form" onsubmit="return false"><label>Nom<input type="text"></label><label>Téléphone<input type="tel"></label><label>Votre situation<select><option>Titre de séjour</option><option>Asile</option><option>Famille</option><option>Autre</option></select></label><button type="button">Être rappelé·e</button><p class="note">Formulaire de démonstration : aucune donnée n’est envoyée.</p></form>
+      <div><div class="entete"><h2>Prendre rendez-vous</h2><span class="petit">30&nbsp;minutes</span></div><p class="chapo" style="font-size:24px">Laissez-nous vos&nbsp;coordonnées et&nbsp;votre situation en&nbsp;une&nbsp;phrase. Nous&nbsp;vous&nbsp;rappelons sous&nbsp;48&nbsp;heures ouvrées.</p></div>
+      <form class="form" onsubmit="return false"><label>Nom<input type="text"></label><label>Téléphone<input type="tel"></label><label>Votre situation<select><option>Titre de&nbsp;séjour</option><option>Asile</option><option>Famille</option><option>Autre</option></select></label><button type="button">Être rappelé·e</button><p class="note">Formulaire de&nbsp;démonstration&nbsp;: aucune donnée n’est envoyée.</p></form>
     </div>
   </section>
 
-  <footer class="colophon"><span>Ferrand &amp; Okafor, avocats</span><span>Site de démonstration conçu par Komune Studio</span><span>Photos : Pexels</span></footer>
+  <footer class="colophon"><span>Ferrand &amp; Okafor, avocats</span><span>Site de&nbsp;démonstration conçu par&nbsp;Komune&nbsp;Studio</span><span>Photos&nbsp;: Pexels</span></footer>
 </div>
 </body>
 </html>

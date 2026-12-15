@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/komune.css?v=4599c4f886">
 <style>
-.hero h1{font-size:clamp(38px,5.8vw,72px)}
+.hero h1{font-size:clamp(32px,5.8vw,72px)}
 .kick{font-family:var(--titre);text-transform:uppercase;letter-spacing:.06em;font-size:15px;margin:0 0 12px}
 .prix{position:relative}
 .prix-k{font-family:var(--titre);text-transform:uppercase;letter-spacing:.06em;font-size:15px;margin:0}
@@ -110,9 +110,16 @@
 .envoye textarea{margin:10px 0;font-size:14px}
 .mention{margin:18px 0 0;font-size:14px;color:var(--doux)}
 @media (max-width:620px){.champs,.opts{grid-template-columns:minmax(0,1fr)}}
+.flottant{position:fixed;right:20px;bottom:20px;z-index:50;font-family:var(--titre);text-transform:uppercase;letter-spacing:.06em;font-size:17px;text-decoration:none;color:var(--marron);background:var(--rose);border:2px solid var(--marron);border-radius:999px;box-shadow:4px 4px 0 var(--marron);padding:14px 22px;transition:opacity .2s,transform .2s}
+.flottant:hover{background:var(--jaune)}
+.flottant:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--marron)}
+.flottant.cache{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media (max-width:620px){.flottant{left:16px;right:16px;bottom:14px;text-align:center}}
+@media (prefers-reduced-motion:reduce){.flottant{transition:none}}
 @media (max-width:820px){.diapo{grid-template-columns:minmax(0,1fr)}.tel{width:24%;right:-8px}}
 @media (max-width:620px){.contact{grid-template-columns:1fr}.formule li{grid-template-columns:92px 1fr}.fleches{display:none}.option h3{padding-right:0}.devis{position:static;justify-self:start;grid-column:2}}
 @media (prefers-reduced-motion:reduce){.carrousel{scroll-behavior:auto}}
+p,li,dd,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -121,32 +128,32 @@
   <a class="logo" href="../" aria-label="Komune Média, retour à l'accueil"><img src="../img/logo-komune.webp" alt="Komune Média" width="600" height="229"></a>
   
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav-site" aria-label="Menu du site"><span></span></button>
-  <nav class="nav-site" id="nav-site" aria-label="Navigation du site"><a href="../">Accueil</a><a href="../articles/">Articles</a><a href="../comparateur/">Le comparateur 2027</a><a href="../equipe/">L'équipe</a><details class="sous ici"><summary>Studio</summary><div class="sous-menu"><a href="../evenements/">Événementiel</a><a href="../prestations/" aria-current="page">Prestations</a></div></details><a class="don" href="../soutenir/">Nous soutenir</a></nav>
+  <nav class="nav-site" id="nav-site" aria-label="Navigation du site"><a href="../">Accueil</a><a href="../articles/">Articles</a><a href="../comparateur/">Le comparateur 2027</a><a href="../equipe/">L'équipe</a><details class="sous ici"><summary>Studio</summary><div class="sous-menu"><a href="../evenements/">Événementiel</a><a href="../prestations/" aria-current="page">Création de site</a></div></details><a class="don" href="../soutenir/">Nous soutenir</a></nav>
 </div></header>
 <main id="contenu">
 <section class="hero"><div class="wrap duo" style="align-items:start">
   <div>
-    <p class="kick">Komune Média · Studio</p>
-    <h1>Votre site internet, livré en trois jours</h1>
-    <p class="chapo">Pour les entreprises, les associations et les indépendant·es. Deux heures de cadrage ensemble, puis nous concevons et développons votre site. Il est livré trois jours plus tard.</p>
-    <p style="margin-top:14px;max-width:60ch">Komune Média est un média indépendant : nous écrivons, nous filmons et nous développons nos propres outils, comme notre comparateur de la présidentielle 2027. Nous mettons ce savoir-faire au service de votre site.</p>
-    <p style="margin-top:22px" class="rang"><a class="b rose gros" href="#devis">Demander un devis</a><a class="b gros" href="#exemples">Voir les exemples</a></p>
+    <p class="kick">Komune&nbsp;Média&nbsp;· Studio</p>
+    <h1>Votre site internet, livré en&nbsp;trois&nbsp;jours</h1>
+    <p class="chapo">Pour les&nbsp;entreprises, les&nbsp;associations et&nbsp;les&nbsp;indépendant·es. Deux&nbsp;heures de&nbsp;cadrage ensemble, puis nous&nbsp;concevons et&nbsp;développons votre site. Il&nbsp;est&nbsp;livré trois&nbsp;jours plus tard.</p>
+    <p style="margin-top:14px;max-width:60ch">Komune&nbsp;Média est&nbsp;un&nbsp;média indépendant&nbsp;: nous&nbsp;écrivons, nous&nbsp;filmons et&nbsp;nous&nbsp;développons nos&nbsp;propres outils, comme notre comparateur de&nbsp;la&nbsp;présidentielle&nbsp;2027. Nous&nbsp;mettons ce&nbsp;savoir-faire au&nbsp;service de&nbsp;votre site.</p>
+    <p style="margin-top:22px" class="rang"><a class="b rose gros" href="#devis">Demander un&nbsp;devis</a><a class="b gros" href="#exemples">Voir les&nbsp;exemples</a></p>
   </div>
   <div class="carte jaune prix">
     <p class="prix-k">L’offre site internet</p>
-    <p class="prix-n">1 000 €<small>HT</small></p>
+    <p class="prix-n">1&nbsp;000&nbsp;€<small>HT</small></p>
     <ol class="formule">
-      <li><b>2 h</b><span>de cadrage avec nous</span></li>
-      <li><b>3 jours</b><span>pour concevoir et développer votre site</span></li>
-      <li><b>Jour 3</b><span>votre site est livré</span></li>
-      <li><b>Après</b><span>2 séries de retouches incluses</span></li>
+      <li><b>2&nbsp;h</b><span>de&nbsp;cadrage avec nous</span></li>
+      <li><b>3&nbsp;jours</b><span>pour concevoir et&nbsp;développer votre site</span></li>
+      <li><b>Jour&nbsp;3</b><span>votre site est&nbsp;livré</span></li>
+      <li><b>Après</b><span>2&nbsp;séries de&nbsp;retouches incluses</span></li>
     </ol>
-    <p class="prix-p">Hébergement et nom de domaine non compris. Options sur devis : stratégie éditoriale, réseaux sociaux, acquisition, shooting photo d’équipe.</p>
+    <p class="prix-p">Hébergement et&nbsp;nom de&nbsp;domaine non compris. Options sur&nbsp;devis&nbsp;: stratégie éditoriale, réseaux sociaux, acquisition, shooting photo d’équipe.</p>
   </div>
 </div></section>
 
 <section class="bloc bleu" id="exemples" aria-labelledby="titre-exemples"><div class="wrap">
-  <div class="tete-bloc"><div><h2 id="titre-exemples">Des exemples</h2><p>Quatre sites de démonstration conçus et codés par notre équipe, chacun avec sa propre direction artistique, et le site de Komune. Chacun s’ouvre en grand.</p></div>
+  <div class="tete-bloc"><div><h2 id="titre-exemples">Des&nbsp;exemples</h2><p>Quatre&nbsp;sites de&nbsp;démonstration conçus et&nbsp;codés par&nbsp;notre équipe, chacun avec sa&nbsp;propre direction artistique, et&nbsp;le&nbsp;site de&nbsp;Komune. Chacun s’ouvre en&nbsp;grand.</p></div>
     <div class="fleches"><button type="button" class="fleche" data-dir="-1" aria-label="Exemple précédent">←</button><button type="button" class="fleche" data-dir="1" aria-label="Exemple suivant">→</button></div>
   </div>
   <div class="carrousel" tabindex="0" aria-label="Exemples de sites, à faire défiler">
@@ -156,7 +163,7 @@
         <img src="img/jeanne-aubry.webp" alt="Page d’accueil du site de démonstration de l’avocate pénaliste Jeanne Aubry" width="1280" height="800" loading="lazy">
         <img class="tel" src="img/jeanne-aubry-mobile.webp" alt="" width="360" height="779" loading="lazy">
       </a>
-      <div class="legende"><p class="type">Avocate · droit pénal</p><h3>Jeanne Aubry</h3><p>Une direction artistique d’affiche, en noir, blanc et rouge : le numéro d’urgence toujours visible, les domaines en index dépliable, les honoraires expliqués.</p><p class="lien"><a href="exemples/jeanne-aubry-avocate/" target="_blank" rel="noopener">Voir le site de démonstration ↗</a></p></div>
+      <div class="legende"><p class="type">Avocate&nbsp;· droit pénal</p><h3>Jeanne&nbsp;Aubry</h3><p>Une&nbsp;direction artistique d’affiche, en&nbsp;noir, blanc et&nbsp;rouge&nbsp;: le&nbsp;numéro d’urgence toujours visible, les&nbsp;domaines en&nbsp;index dépliable, les&nbsp;honoraires expliqués.</p><p class="lien"><a href="exemples/jeanne-aubry-avocate/" target="_blank" rel="noopener">Voir le&nbsp;site de&nbsp;démonstration ↗</a></p></div>
     </article>
     <article class="diapo">
       <a class="ecran" href="exemples/ferrand-okafor/" target="_blank" rel="noopener">
@@ -164,7 +171,7 @@
         <img src="img/ferrand-okafor.webp" alt="Page d’accueil du site de démonstration du cabinet Ferrand et Okafor" width="1280" height="800" loading="lazy">
         <img class="tel" src="img/ferrand-okafor-mobile.webp" alt="" width="360" height="779" loading="lazy">
       </a>
-      <div class="legende"><p class="type">Avocats · droit des étrangers et de la famille</p><h3>Ferrand &amp; Okafor</h3><p>La mise en page d’un journal : une une, un sommaire des domaines, un entretien en questions et réponses, et la prise de rendez-vous.</p><p class="lien"><a href="exemples/ferrand-okafor/" target="_blank" rel="noopener">Voir le site de démonstration ↗</a></p></div>
+      <div class="legende"><p class="type">Avocats&nbsp;· droit des&nbsp;étrangers et&nbsp;de&nbsp;la&nbsp;famille</p><h3>Ferrand &amp; Okafor</h3><p>La&nbsp;mise en&nbsp;page d’un journal&nbsp;: une&nbsp;une, un&nbsp;sommaire des&nbsp;domaines, un&nbsp;entretien en&nbsp;questions et&nbsp;réponses, et&nbsp;la&nbsp;prise de&nbsp;rendez-vous.</p><p class="lien"><a href="exemples/ferrand-okafor/" target="_blank" rel="noopener">Voir le&nbsp;site de&nbsp;démonstration ↗</a></p></div>
     </article>
     <article class="diapo">
       <a class="ecran" href="exemples/camille-rouviere-psychologue/" target="_blank" rel="noopener">
@@ -172,7 +179,7 @@
         <img src="img/rouviere.webp" alt="Page d’accueil du site de démonstration de la psychologue Camille Rouvière" width="1280" height="800" loading="lazy">
         <img class="tel" src="img/rouviere-mobile.webp" alt="" width="360" height="779" loading="lazy">
       </a>
-      <div class="legende"><p class="type">Psychologue clinicienne</p><h3>Camille Rouvière</h3><p>Un site calme, construit comme un récit : pourquoi on consulte, comment se passe la première séance, les tarifs et le parcours.</p><p class="lien"><a href="exemples/camille-rouviere-psychologue/" target="_blank" rel="noopener">Voir le site de démonstration ↗</a></p></div>
+      <div class="legende"><p class="type">Psychologue clinicienne</p><h3>Camille&nbsp;Rouvière</h3><p>Un&nbsp;site calme, construit comme un&nbsp;récit&nbsp;: pourquoi on&nbsp;consulte, comment se&nbsp;passe la&nbsp;première séance, les&nbsp;tarifs et&nbsp;le&nbsp;parcours.</p><p class="lien"><a href="exemples/camille-rouviere-psychologue/" target="_blank" rel="noopener">Voir le&nbsp;site de&nbsp;démonstration ↗</a></p></div>
     </article>
     <article class="diapo">
       <a class="ecran" href="exemples/bascule-velos/" target="_blank" rel="noopener">
@@ -180,7 +187,7 @@
         <img src="img/bascule.webp" alt="Page d’accueil du site de démonstration de la start-up Bascule" width="1280" height="800" loading="lazy">
         <img class="tel" src="img/bascule-mobile.webp" alt="" width="360" height="779" loading="lazy">
       </a>
-      <div class="legende"><p class="type">Start-up · vente de vélos</p><h3>Bascule</h3><p>Une affiche de sport en orange et bleu : les usages pour les familles et les pros, le stock en fiches techniques, l’essai de 48 heures et le calcul du prix réel.</p><p class="lien"><a href="exemples/bascule-velos/" target="_blank" rel="noopener">Voir le site de démonstration ↗</a></p></div>
+      <div class="legende"><p class="type">Start-up&nbsp;· vente de&nbsp;vélos</p><h3>Bascule</h3><p>Une&nbsp;affiche de&nbsp;sport en&nbsp;orange et&nbsp;bleu&nbsp;: les&nbsp;usages pour les&nbsp;familles et&nbsp;les&nbsp;pros, le&nbsp;stock en&nbsp;fiches techniques, l’essai de&nbsp;48&nbsp;heures et&nbsp;le&nbsp;calcul du&nbsp;prix réel.</p><p class="lien"><a href="exemples/bascule-velos/" target="_blank" rel="noopener">Voir le&nbsp;site de&nbsp;démonstration ↗</a></p></div>
     </article>
     <article class="diapo">
       <a class="ecran" href="../comparateur/">
@@ -188,28 +195,28 @@
         <img src="img/komune.webp" alt="Le comparateur de la présidentielle 2027 sur le site de Komune Média" width="1280" height="800" loading="lazy">
         <img class="tel" src="img/komune-mobile.webp" alt="" width="360" height="779" loading="lazy">
       </a>
-      <div class="legende"><p class="type">Média indépendant · notre site</p><h3>Komune Média</h3><p>Le site que vous visitez : nos articles, et un comparateur de la présidentielle 2027 avec les programmes, les votes et les promesses des candidat·es.</p><p class="lien"><a href="../comparateur/">Voir le comparateur ↗</a></p></div>
+      <div class="legende"><p class="type">Média indépendant&nbsp;· notre site</p><h3>Komune&nbsp;Média</h3><p>Le&nbsp;site que&nbsp;vous&nbsp;visitez&nbsp;: nos&nbsp;articles, et&nbsp;un&nbsp;comparateur de&nbsp;la&nbsp;présidentielle&nbsp;2027&nbsp;avec les&nbsp;programmes, les&nbsp;votes et&nbsp;les&nbsp;promesses des&nbsp;candidat·es.</p><p class="lien"><a href="../comparateur/">Voir le&nbsp;comparateur ↗</a></p></div>
     </article>
   </div>
   <div class="points" aria-hidden="true"></div>
 </div></section>
 
 <section class="bloc"><div class="wrap">
-  <div class="tete-bloc"><div><h2>Comment ça se passe</h2><p>Une méthode courte, pour un site en ligne sans attendre des semaines.</p></div></div>
+  <div class="tete-bloc"><div><h2>Comment ça se&nbsp;passe</h2><p>Une&nbsp;méthode courte, pour un&nbsp;site en&nbsp;ligne sans attendre des&nbsp;semaines.</p></div></div>
   <div class="grille g3">
-    <div class="carte plate etape"><span class="num">1</span><p class="quand">Jour 1 · 2 heures</p><h3>Le cadrage</h3><p>Ensemble, nous fixons ce que doit faire votre site, à qui il s’adresse, ses pages, son ton et son style. Vous nous confiez vos textes, vos photos et votre logo.</p></div>
-    <div class="carte plate etape"><span class="num">2</span><p class="quand">Jours 1 à 3</p><h3>La fabrication</h3><p>Nous concevons et développons votre site, en partant de ce que nous avons décidé ensemble.</p></div>
-    <div class="carte plate etape"><span class="num">3</span><p class="quand">Jour 3</p><h3>La livraison</h3><p>Nous vous livrons votre site et nous vous le présentons, page par page. Deux séries de retouches sont ensuite incluses.</p></div>
+    <div class="carte plate etape"><span class="num">1</span><p class="quand">Jour&nbsp;1&nbsp;· 2&nbsp;heures</p><h3>Le&nbsp;cadrage</h3><p>Ensemble, nous&nbsp;fixons ce&nbsp;que&nbsp;doit faire votre site, à&nbsp;qui&nbsp;il&nbsp;s’adresse, ses&nbsp;pages, son&nbsp;ton et&nbsp;son&nbsp;style. Vous&nbsp;nous&nbsp;confiez vos&nbsp;textes, vos&nbsp;photos et&nbsp;votre logo.</p></div>
+    <div class="carte plate etape"><span class="num">2</span><p class="quand">Jours&nbsp;1&nbsp;à&nbsp;3</p><h3>La&nbsp;fabrication</h3><p>Nous&nbsp;concevons et&nbsp;développons votre site, en&nbsp;partant de&nbsp;ce&nbsp;que&nbsp;nous&nbsp;avons décidé ensemble.</p></div>
+    <div class="carte plate etape"><span class="num">3</span><p class="quand">Jour&nbsp;3</p><h3>La&nbsp;livraison</h3><p>Nous&nbsp;vous&nbsp;livrons votre site et&nbsp;nous&nbsp;vous&nbsp;le&nbsp;présentons, page par&nbsp;page. Deux&nbsp;séries de&nbsp;retouches sont ensuite incluses.</p></div>
   </div>
 </div></section>
 
 <section class="bloc" id="options"><div class="wrap">
-  <div class="tete-bloc"><div><h2>Les options</h2><p>Pour aller plus loin que le site. Chaque option est chiffrée sur devis, selon votre projet.</p></div></div>
+  <div class="tete-bloc"><div><h2>Les&nbsp;options</h2><p>Pour aller plus loin que&nbsp;le&nbsp;site. Chaque option est&nbsp;chiffrée sur&nbsp;devis, selon votre projet.</p></div></div>
   <div class="grille g2 options">
-    <article class="carte option"><span class="pic" style="background:var(--rose)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><div><h3>Stratégie éditoriale</h3><p>Quoi dire, à qui, et comment : la ligne éditoriale de votre site, l’organisation des contenus et un rythme de publication tenable. Écrire pour être lu, c’est notre métier.</p></div><span class="devis">Sur devis</span></article>
-    <article class="carte option"><span class="pic" style="background:var(--vert)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><h3>Communication sur les réseaux</h3><p>Komune réunit plus de 250 000 abonné·es sur ses réseaux. Nous construisons votre présence : formats, calendrier de publication, création de contenus.</p></div><span class="devis">Sur devis</span></article>
-    <article class="carte option"><span class="pic" style="background:var(--bleu)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span><div><h3>Acquisition</h3><p>Faire venir les bonnes personnes sur votre site : référencement, newsletter, campagnes. Nous partons de vos objectifs et de votre budget.</p></div><span class="devis">Sur devis</span></article>
-    <article class="carte option"><span class="pic" style="background:var(--jaune)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Shooting photo d’équipe</h3><p>Des portraits et des photos d’équipe qui vous ressemblent, pour votre site, vos réseaux et votre presse.</p></div><span class="devis">Sur devis</span></article>
+    <article class="carte option"><span class="pic" style="background:var(--rose)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><div><h3>Stratégie éditoriale</h3><p>Quoi dire, à&nbsp;qui, et&nbsp;comment&nbsp;: la&nbsp;ligne éditoriale de&nbsp;votre site, l’organisation des&nbsp;contenus et&nbsp;un&nbsp;rythme de&nbsp;publication tenable. Écrire pour être lu, c’est notre métier.</p></div><span class="devis">Sur&nbsp;devis</span></article>
+    <article class="carte option"><span class="pic" style="background:var(--vert)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><h3>Communication sur&nbsp;les&nbsp;réseaux</h3><p>Komune réunit plus de&nbsp;250&nbsp;000&nbsp;abonné·es sur&nbsp;ses&nbsp;réseaux. Nous&nbsp;construisons votre présence&nbsp;: formats, calendrier de&nbsp;publication, création de&nbsp;contenus.</p></div><span class="devis">Sur&nbsp;devis</span></article>
+    <article class="carte option"><span class="pic" style="background:var(--bleu)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span><div><h3>Acquisition</h3><p>Faire venir les&nbsp;bonnes personnes sur&nbsp;votre site&nbsp;: référencement, newsletter, campagnes. Nous&nbsp;partons de&nbsp;vos&nbsp;objectifs et&nbsp;de&nbsp;votre budget.</p></div><span class="devis">Sur&nbsp;devis</span></article>
+    <article class="carte option"><span class="pic" style="background:var(--jaune)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Shooting photo d’équipe</h3><p>Des&nbsp;portraits et&nbsp;des&nbsp;photos d’équipe qui&nbsp;vous&nbsp;ressemblent, pour votre site, vos&nbsp;réseaux et&nbsp;votre presse.</p></div><span class="devis">Sur&nbsp;devis</span></article>
   </div>
 </div></section>
 
@@ -217,43 +224,43 @@
   <div>
     <h2>Pour qui</h2>
     <div class="pour">
-      <div class="carte plate"><h3>Entreprises</h3><p>Une vitrine claire pour présenter votre activité, vos services et donner envie de vous contacter.</p></div>
-      <div class="carte plate"><h3>Associations</h3><p>Expliquer votre cause, montrer vos actions, recruter des bénévoles et appeler aux dons.</p></div>
-      <div class="carte plate"><h3>Indépendant·es</h3><p>Avocat·es, psychologues, artisan·es, consultant·es : un site à votre nom, qui inspire confiance.</p></div>
+      <div class="carte plate"><h3>Entreprises</h3><p>Une&nbsp;vitrine claire pour présenter votre activité, vos&nbsp;services et&nbsp;donner envie de&nbsp;vous&nbsp;contacter.</p></div>
+      <div class="carte plate"><h3>Associations</h3><p>Expliquer votre cause, montrer vos&nbsp;actions, recruter des&nbsp;bénévoles et&nbsp;appeler aux&nbsp;dons.</p></div>
+      <div class="carte plate"><h3>Indépendant·es</h3><p>Avocat·es, psychologues, artisan·es, consultant·es&nbsp;: un&nbsp;site à&nbsp;votre nom, qui&nbsp;inspire confiance.</p></div>
     </div>
   </div>
   <div class="carte vert plate">
-    <h3>Ce que vous apportez au cadrage</h3>
+    <h3>Ce&nbsp;que&nbsp;vous&nbsp;apportez au&nbsp;cadrage</h3>
     <ul class="liste">
-      <li>Ce que fait votre structure, et pour qui</li>
-      <li>Les sites que vous aimez, et ceux que vous n’aimez pas</li>
-      <li>Vos textes, vos photos et votre logo, s’ils existent</li>
-      <li>Les actions attendues des visiteurs : appeler, réserver, acheter, adhérer</li>
+      <li>Ce&nbsp;que&nbsp;fait votre structure, et&nbsp;pour qui</li>
+      <li>Les&nbsp;sites que&nbsp;vous&nbsp;aimez, et&nbsp;ceux que&nbsp;vous&nbsp;n’aimez pas</li>
+      <li>Vos&nbsp;textes, vos&nbsp;photos et&nbsp;votre logo, s’ils existent</li>
+      <li>Les&nbsp;actions attendues des&nbsp;visiteurs&nbsp;: appeler, réserver, acheter, adhérer</li>
     </ul>
   </div>
 </div></section>
 
 <section class="bloc bleu" id="devis" aria-labelledby="titre-devis"><div class="wrap">
-  <div class="tete-bloc"><div><h2 id="titre-devis">Demander un devis et un rendez-vous</h2><p>Quatre étapes, cinq minutes. Vos réponses partent par e-mail à Anna Jégo, qui revient vers vous pour fixer le cadrage.</p></div></div>
+  <div class="tete-bloc"><div><h2 id="titre-devis">Demander un&nbsp;devis et&nbsp;un&nbsp;rendez-vous</h2><p>Quatre&nbsp;étapes, cinq&nbsp;minutes. Vos&nbsp;réponses partent par&nbsp;e-mail à&nbsp;Anna&nbsp;Jégo, qui&nbsp;revient vers vous&nbsp;pour fixer le&nbsp;cadrage.</p></div></div>
   <form class="questionnaire carte" id="questionnaire" novalidate>
-    <ol class="etapes-q" aria-hidden="true"><li class="ok">Vous</li><li>Votre projet</li><li>Les options</li><li>Le rendez-vous</li></ol>
+    <ol class="etapes-q" aria-hidden="true"><li class="ok">Vous</li><li>Votre projet</li><li>Les&nbsp;options</li><li>Le&nbsp;rendez-vous</li></ol>
 
     <fieldset class="pas" data-pas="0">
       <legend><span class="num">1</span>Vous</legend>
       <div class="champs">
-        <label class="large">Vous êtes
+        <label class="large">Vous&nbsp;êtes
           <span class="choix">
-            <label><input type="radio" name="type" value="Entreprise" required> Une entreprise</label>
-            <label><input type="radio" name="type" value="Association"> Une association</label>
+            <label><input type="radio" name="type" value="Entreprise" required> Une&nbsp;entreprise</label>
+            <label><input type="radio" name="type" value="Association"> Une&nbsp;association</label>
             <label><input type="radio" name="type" value="Indépendant·e"> Indépendant·e</label>
             <label><input type="radio" name="type" value="Autre"> Autre</label>
           </span>
         </label>
-        <label>Prénom et nom<input name="nom" autocomplete="name" required></label>
-        <label>Nom de la structure<input name="structure" autocomplete="organization"></label>
+        <label>Prénom et&nbsp;nom<input name="nom" autocomplete="name" required></label>
+        <label>Nom de&nbsp;la&nbsp;structure<input name="structure" autocomplete="organization"></label>
         <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
         <label><span>Téléphone <small>(facultatif)</small></span><input type="tel" name="tel" autocomplete="tel"></label>
-        <label class="large">Votre activité, en une ou deux phrases<textarea name="activite" rows="3" required></textarea></label>
+        <label class="large">Votre activité, en&nbsp;une&nbsp;ou&nbsp;deux&nbsp;phrases<textarea name="activite" rows="3" required></textarea></label>
       </div>
     </fieldset>
 
@@ -265,48 +272,48 @@
             <label><input type="checkbox" name="objectifs" value="Présenter l’activité"> Présenter l’activité</label>
             <label><input type="checkbox" name="objectifs" value="Être contacté·e ou appelé·e"> Être contacté·e</label>
             <label><input type="checkbox" name="objectifs" value="Prendre rendez-vous"> Prendre rendez-vous</label>
-            <label><input type="checkbox" name="objectifs" value="Vendre en ligne"> Vendre en ligne</label>
-            <label><input type="checkbox" name="objectifs" value="Recevoir des dons ou des adhésions"> Recevoir des dons ou adhésions</label>
-            <label><input type="checkbox" name="objectifs" value="Publier des articles"> Publier des articles</label>
+            <label><input type="checkbox" name="objectifs" value="Vendre en ligne"> Vendre en&nbsp;ligne</label>
+            <label><input type="checkbox" name="objectifs" value="Recevoir des dons ou des adhésions"> Recevoir des&nbsp;dons ou&nbsp;adhésions</label>
+            <label><input type="checkbox" name="objectifs" value="Publier des articles"> Publier des&nbsp;articles</label>
           </span>
         </div>
-        <label>Vous avez déjà un site&nbsp;? Son adresse<input name="site" inputmode="url" placeholder="https://"></label>
-        <label>Nombre de pages envisagé
-          <select name="pages"><option value="">Je ne sais pas encore</option><option>Une seule page</option><option>2 à 5 pages</option><option>6 à 10 pages</option><option>Plus de 10 pages</option></select>
+        <label>Vous&nbsp;avez déjà un&nbsp;site&nbsp;? Son&nbsp;adresse<input name="site" inputmode="url" placeholder="https://"></label>
+        <label>Nombre de&nbsp;pages envisagé
+          <select name="pages"><option value="">Je&nbsp;ne&nbsp;sais pas&nbsp;encore</option><option>Une&nbsp;seule page</option><option>2&nbsp;à&nbsp;5&nbsp;pages</option><option>6&nbsp;à&nbsp;10&nbsp;pages</option><option>Plus de&nbsp;10&nbsp;pages</option></select>
         </label>
-        <div class="large"><p class="q">Vous avez déjà…</p>
+        <div class="large"><p class="q">Vous&nbsp;avez déjà…</p>
           <span class="choix">
-            <label><input type="checkbox" name="existant" value="un logo"> Un logo</label>
-            <label><input type="checkbox" name="existant" value="des textes"> Des textes</label>
-            <label><input type="checkbox" name="existant" value="des photos"> Des photos</label>
-            <label><input type="checkbox" name="existant" value="un nom de domaine"> Un nom de domaine</label>
+            <label><input type="checkbox" name="existant" value="un logo"> Un&nbsp;logo</label>
+            <label><input type="checkbox" name="existant" value="des textes"> Des&nbsp;textes</label>
+            <label><input type="checkbox" name="existant" value="des photos"> Des&nbsp;photos</label>
+            <label><input type="checkbox" name="existant" value="un nom de domaine"> Un&nbsp;nom de&nbsp;domaine</label>
           </span>
         </div>
-        <label class="large"><span>Des sites que vous aimez <small>(facultatif)</small></span><textarea name="references" rows="2"></textarea></label>
+        <label class="large"><span>Des&nbsp;sites que&nbsp;vous&nbsp;aimez <small>(facultatif)</small></span><textarea name="references" rows="2"></textarea></label>
       </div>
     </fieldset>
 
     <fieldset class="pas" data-pas="2" hidden>
-      <legend><span class="num">3</span>Les options</legend>
-      <p class="q">Cochez ce qui vous intéresse : chaque option fait l’objet d’un devis à part.</p>
+      <legend><span class="num">3</span>Les&nbsp;options</legend>
+      <p class="q">Cochez ce&nbsp;qui&nbsp;vous&nbsp;intéresse&nbsp;: chaque option fait l’objet d’un devis à&nbsp;part.</p>
       <div class="opts">
-        <label><input type="checkbox" name="options" value="Stratégie éditoriale"><span><b>Stratégie éditoriale</b>Ligne éditoriale, organisation des contenus, rythme de publication.</span></label>
-        <label><input type="checkbox" name="options" value="Communication sur les réseaux"><span><b>Réseaux sociaux</b>Formats, calendrier, création de contenus.</span></label>
+        <label><input type="checkbox" name="options" value="Stratégie éditoriale"><span><b>Stratégie éditoriale</b>Ligne éditoriale, organisation des&nbsp;contenus, rythme de&nbsp;publication.</span></label>
+        <label><input type="checkbox" name="options" value="Communication sur les réseaux"><span><b>Réseaux sociaux</b>Formats, calendrier, création de&nbsp;contenus.</span></label>
         <label><input type="checkbox" name="options" value="Acquisition"><span><b>Acquisition</b>Référencement, newsletter, campagnes.</span></label>
-        <label><input type="checkbox" name="options" value="Shooting photo d’équipe"><span><b>Shooting photo d’équipe</b>Portraits et photos d’équipe.</span></label>
+        <label><input type="checkbox" name="options" value="Shooting photo d’équipe"><span><b>Shooting photo d’équipe</b>Portraits et&nbsp;photos d’équipe.</span></label>
       </div>
       <div class="champs" style="margin-top:16px">
         <label>Pour quand&nbsp;?
-          <select name="quand"><option>Dès que possible</option><option>Dans le mois</option><option>Dans les trois mois</option><option>Pas de date précise</option></select>
+          <select name="quand"><option>Dès&nbsp;que&nbsp;possible</option><option>Dans le&nbsp;mois</option><option>Dans les&nbsp;trois&nbsp;mois</option><option>Pas&nbsp;de&nbsp;date précise</option></select>
         </label>
       </div>
     </fieldset>
 
     <fieldset class="pas" data-pas="3" hidden>
-      <legend><span class="num">4</span>Le rendez-vous de cadrage</legend>
-      <p class="q">Le cadrage dure deux heures, en visio ou à Paris. Indiquez vos disponibilités habituelles.</p>
+      <legend><span class="num">4</span>Le&nbsp;rendez-vous de&nbsp;cadrage</legend>
+      <p class="q">Le&nbsp;cadrage dure deux&nbsp;heures, en&nbsp;visio ou&nbsp;à&nbsp;Paris. Indiquez vos&nbsp;disponibilités habituelles.</p>
       <div class="champs">
-        <div class="large"><p class="q">Les jours</p>
+        <div class="large"><p class="q">Les&nbsp;jours</p>
           <span class="choix">
             <label><input type="checkbox" name="jours" value="lundi"> Lundi</label>
             <label><input type="checkbox" name="jours" value="mardi"> Mardi</label>
@@ -315,17 +322,17 @@
             <label><input type="checkbox" name="jours" value="vendredi"> Vendredi</label>
           </span>
         </div>
-        <div class="large"><p class="q">Le moment</p>
+        <div class="large"><p class="q">Le&nbsp;moment</p>
           <span class="choix">
-            <label><input type="checkbox" name="moments" value="matin"> Le matin</label>
+            <label><input type="checkbox" name="moments" value="matin"> Le&nbsp;matin</label>
             <label><input type="checkbox" name="moments" value="début d’après-midi"> Début d’après-midi</label>
             <label><input type="checkbox" name="moments" value="fin d’après-midi"> Fin d’après-midi</label>
           </span>
         </div>
         <label>Format
-          <select name="format"><option>En visio</option><option>À Paris</option><option>Peu importe</option></select>
+          <select name="format"><option>En&nbsp;visio</option><option>À&nbsp;Paris</option><option>Peu importe</option></select>
         </label>
-        <label class="large"><span>Autre chose à nous dire&nbsp;? <small>(facultatif)</small></span><textarea name="message" rows="3"></textarea></label>
+        <label class="large"><span>Autre chose à&nbsp;nous&nbsp;dire&nbsp;? <small>(facultatif)</small></span><textarea name="message" rows="3"></textarea></label>
       </div>
     </fieldset>
 
@@ -333,23 +340,24 @@
     <div class="nav-q">
       <button type="button" class="b" data-q="-1" hidden>← Retour</button>
       <button type="button" class="b rose gros" data-q="1">Continuer →</button>
-      <button type="submit" class="b rose gros" hidden>Envoyer ma demande</button>
+      <button type="submit" class="b rose gros" hidden>Envoyer ma&nbsp;demande</button>
     </div>
 
     <div class="envoye" hidden>
       <h3>Votre messagerie s’ouvre avec votre demande.</h3>
-      <p>Il vous reste à cliquer sur « Envoyer ». Si rien ne s’ouvre, copiez le texte ci-dessous et envoyez-le à <a href="mailto:anna@komunemedia.fr">anna@komunemedia.fr</a>.</p>
+      <p>Il&nbsp;vous&nbsp;reste à&nbsp;cliquer sur&nbsp;«&nbsp;Envoyer&nbsp;». Si&nbsp;rien ne&nbsp;s’ouvre, copiez le&nbsp;texte ci-dessous et&nbsp;envoyez-le à <a href="mailto:anna@komunemedia.fr">anna@komunemedia.fr</a>.</p>
       <textarea readonly rows="10" aria-label="Texte de votre demande"></textarea>
-      <p class="rang"><button type="button" class="b" data-copier>Copier le texte</button><button type="button" class="b" data-recommencer>Modifier mes réponses</button></p>
+      <p class="rang"><button type="button" class="b" data-copier>Copier le&nbsp;texte</button><button type="button" class="b" data-recommencer>Modifier mes&nbsp;réponses</button></p>
     </div>
-    <p class="mention">Aucune donnée n’est enregistrée par ce site : le questionnaire prépare simplement un e-mail depuis votre messagerie.</p>
+    <p class="mention">Aucune donnée n’est enregistrée par&nbsp;ce&nbsp;site&nbsp;: le&nbsp;questionnaire prépare simplement un&nbsp;e-mail depuis votre messagerie.</p>
   </form>
   <div class="contact" style="margin-top:22px">
-    <div class="carte rose plate"><h3>Ou écrivez directement à Anna Jégo, présidente</h3><a href="mailto:anna@komunemedia.fr?subject=Site%20internet%20%3A%20r%C3%A9server%20mon%20cadrage">anna@komunemedia.fr</a></div>
-    <div class="carte jaune plate"><h3>L’offre</h3><p class="rappel">2 h de cadrage, site livré en 3 jours : <b>1 000 € HT</b>.</p><p style="margin:8px 0 0">2 séries de retouches incluses. Hébergement et nom de domaine non compris.</p></div>
+    <div class="carte rose plate"><h3>Ou&nbsp;écrivez directement à&nbsp;Anna&nbsp;Jégo, présidente</h3><a href="mailto:anna@komunemedia.fr?subject=Site%20internet%20%3A%20r%C3%A9server%20mon%20cadrage">anna@komunemedia.fr</a></div>
+    <div class="carte jaune plate"><h3>L’offre</h3><p class="rappel">2&nbsp;h de&nbsp;cadrage, site livré en&nbsp;3&nbsp;jours&nbsp;: <b>1&nbsp;000&nbsp;€ HT</b>.</p><p style="margin:8px 0 0">2&nbsp;séries de&nbsp;retouches incluses. Hébergement et&nbsp;nom de&nbsp;domaine non compris.</p></div>
   </div>
 </div></section>
 </main>
+<a class="flottant cache" href="#devis">Demander un devis</a>
 
 <footer class="pied"><div class="wrap">
   <div>
@@ -420,6 +428,12 @@
   f.querySelector('[data-recommencer]').addEventListener('click',function(){fin.hidden=true;nav.hidden=false;montrer(0)});
   montrer(0);
 })();
+</script>
+<script>
+(function(){var b=document.querySelector('.flottant');if(!b||!('IntersectionObserver' in window)){if(b)b.classList.remove('cache');return}
+var vus=new Set();var cibles=[document.querySelector('.hero .rang'),document.getElementById('devis'),document.querySelector('.pied')].filter(Boolean);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vus.add(e.target):vus.delete(e.target)});b.classList.toggle('cache',vus.size>0)});
+cibles.forEach(function(c){io.observe(c)});})();
 </script>
 <script src="../assets/komune.js?v=1aab1a4850"></script>
 </body>

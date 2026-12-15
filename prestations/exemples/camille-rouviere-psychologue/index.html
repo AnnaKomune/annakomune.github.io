@@ -66,7 +66,7 @@ a{color:inherit}
 .bande{position:relative;margin:0 calc(-1 * clamp(28px,6vw,96px));height:62vh;min-height:360px;overflow:hidden}
 .bande img{width:100%;height:100%;object-fit:cover;display:block}
 .bande p{position:absolute;left:clamp(28px,6vw,96px);right:clamp(28px,6vw,96px);bottom:36px;font:300 italic clamp(26px,2.4vw,38px)/1.25 "Spectral",serif;color:#2b2016}
-.ethique{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-top:20px}
+.ethique{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 30px;margin-top:20px}
 .ethique div{border-top:1px solid var(--olive);padding-top:12px}
 .ethique h3{font:500 14px "Work Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;color:var(--olive)}
 .ethique p{font-size:16.5px;margin:0}
@@ -76,93 +76,94 @@ a{color:inherit}
 .fin dt{color:var(--doux)}
 footer{border-top:1px solid var(--trait);padding:22px 0 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font:400 12.5px "Work Sans",sans-serif;color:var(--doux)}
 @media(max-width:900px){
-  .split{grid-template-columns:1fr}
+  .split{grid-template-columns:minmax(0,1fr)}
   .gauche{position:relative;height:72vh;min-height:420px}
   .gauche .sig{left:22px;right:22px;bottom:26px}
   .droite{padding:0 22px}
   .nav nav{display:none}
-  .situations li{grid-template-columns:1fr;gap:4px}
-  .ethique{grid-template-columns:1fr}
+  .situations li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .ethique{grid-template-columns:minmax(0,1fr)}
   .bande{margin:0 -22px}
   .bande p{left:22px;right:22px}
 }
+p,li,dd,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 </style>
 </head>
 <body>
-<div class="ex">Site de démonstration conçu par Komune Studio. <a href="../../">Voir l’offre site internet</a></div>
+<div class="ex">Site de&nbsp;démonstration conçu par&nbsp;Komune&nbsp;Studio. <a href="../../">Voir l’offre site internet</a></div>
 <div class="split">
   <div class="gauche">
     <img src="photos/fauteuil.jpg" alt="Un fauteuil près d’une fenêtre voilée de stores, à côté d’une grande plante" width="900" height="1200">
-    <div class="sig"><b>Camille Rouvière</b><span>Psychologue · Nantes et en visio</span></div>
+    <div class="sig"><b>Camille&nbsp;Rouvière</b><span>Psychologue&nbsp;· Nantes et&nbsp;en&nbsp;visio</span></div>
   </div>
   <div class="droite">
     <header class="nav"><span class="sans" style="color:var(--doux)">C. R.</span><nav aria-label="Sections"><a href="#consulter">Consulter</a><a href="#seances">Séances</a><a href="#tarifs">Tarifs</a><a href="#parcours">Parcours</a></nav><a class="rdv" href="#rendez-vous">Rendez-vous</a></header>
 
     <section class="ouverture">
-      <p class="k">Approche humaniste et intégrative</p>
-      <h1>Vous accompagner, à votre rythme, pour que ce qui pèse <em>retrouve des mots</em>.</h1>
-      <p>Je reçois des adultes et des adolescent·es, au cabinet à Nantes ou en visio. Chaque accompagnement part de vous : de ce que vous vivez, de ce que vous attendez, et du temps qu’il vous faut.</p>
-      <div class="liens"><a class="rdv" href="#rendez-vous">Prendre un premier rendez-vous</a><a class="souligne" href="#seances">Comment se passe une séance</a></div>
+      <p class="k">Approche humaniste et&nbsp;intégrative</p>
+      <h1>Vous&nbsp;accompagner, à&nbsp;votre rythme, pour que&nbsp;ce&nbsp;qui&nbsp;pèse <em>retrouve des&nbsp;mots</em>.</h1>
+      <p>Je&nbsp;reçois des&nbsp;adultes et&nbsp;des&nbsp;adolescent·es, au&nbsp;cabinet à&nbsp;Nantes ou&nbsp;en&nbsp;visio. Chaque accompagnement part de&nbsp;vous&nbsp;: de&nbsp;ce&nbsp;que&nbsp;vous&nbsp;vivez, de&nbsp;ce&nbsp;que&nbsp;vous&nbsp;attendez, et&nbsp;du&nbsp;temps qu’il vous&nbsp;faut.</p>
+      <div class="liens"><a class="rdv" href="#rendez-vous">Prendre un&nbsp;premier rendez-vous</a><a class="souligne" href="#seances">Comment se&nbsp;passe une&nbsp;séance</a></div>
     </section>
 
     <section class="chap" id="consulter">
-      <span class="num">Chapitre i · Consulter</span>
-      <h2>Ce qui amène, souvent, <em>à pousser la porte</em></h2>
-      <p>On consulte rarement pour une seule raison. Voici les situations que j’accompagne le plus souvent.</p>
+      <span class="num">Chapitre i&nbsp;· Consulter</span>
+      <h2>Ce&nbsp;qui&nbsp;amène, souvent, <em>à&nbsp;pousser la&nbsp;porte</em></h2>
+      <p>On&nbsp;consulte rarement pour une&nbsp;seule raison. Voici les&nbsp;situations que&nbsp;j’accompagne le&nbsp;plus souvent.</p>
       <ul class="situations">
-        <li><b>Le quotidien</b><span>Vous vous sentez anxieux·se, à bout, ou sans élan, sans toujours savoir pourquoi.</span></li>
-        <li><b>Le travail</b><span>Épuisement, conflit, perte de sens, envie de reconversion : le travail prend trop de place.</span></li>
-        <li><b>Les liens</b><span>Une séparation, un deuil, une relation qui fait mal.</span></li>
-        <li><b>L’adolescence</b><span>Harcèlement, estime de soi, questions d’identité : un espace à soi, à partir de 13 ans.</span></li>
+        <li><b>Le&nbsp;quotidien</b><span>Vous&nbsp;vous&nbsp;sentez anxieux·se, à&nbsp;bout, ou&nbsp;sans élan, sans toujours savoir pourquoi.</span></li>
+        <li><b>Le&nbsp;travail</b><span>Épuisement, conflit, perte de&nbsp;sens, envie de&nbsp;reconversion&nbsp;: le&nbsp;travail prend trop de&nbsp;place.</span></li>
+        <li><b>Les&nbsp;liens</b><span>Une&nbsp;séparation, un&nbsp;deuil, une&nbsp;relation qui&nbsp;fait mal.</span></li>
+        <li><b>L’adolescence</b><span>Harcèlement, estime de&nbsp;soi, questions d’identité&nbsp;: un&nbsp;espace à&nbsp;soi, à&nbsp;partir de&nbsp;13&nbsp;ans.</span></li>
       </ul>
     </section>
 
     <section class="chap" id="seances">
-      <span class="num">Chapitre ii · Les séances</span>
-      <h2>La première séance sert d’abord <em>à faire connaissance</em></h2>
-      <p>Nous parlons de ce qui vous amène, de vos inquiétudes et de vos attentes. Ensuite, nous décidons ensemble de la suite. Vous gardez la main sur chaque choix.</p>
+      <span class="num">Chapitre ii&nbsp;· Les&nbsp;séances</span>
+      <h2>La&nbsp;première séance sert d’abord <em>à&nbsp;faire connaissance</em></h2>
+      <p>Nous&nbsp;parlons de&nbsp;ce&nbsp;qui&nbsp;vous&nbsp;amène, de&nbsp;vos&nbsp;inquiétudes et&nbsp;de&nbsp;vos&nbsp;attentes. Ensuite, nous&nbsp;décidons ensemble de&nbsp;la&nbsp;suite. Vous&nbsp;gardez la&nbsp;main sur&nbsp;chaque choix.</p>
       <div class="etapes">
-        <div><div><h3>Vous réservez</h3><p>En ligne ou par téléphone, au cabinet ou en visio.</p></div></div>
-        <div><div><h3>Nous faisons connaissance</h3><p>50 minutes pour comprendre ce que vous vivez.</p></div></div>
-        <div><div><h3>Nous construisons la suite</h3><p>Un rythme, souvent hebdomadaire au début, décidé avec vous.</p></div></div>
+        <div><div><h3>Vous&nbsp;réservez</h3><p>En&nbsp;ligne ou&nbsp;par&nbsp;téléphone, au&nbsp;cabinet ou&nbsp;en&nbsp;visio.</p></div></div>
+        <div><div><h3>Nous&nbsp;faisons connaissance</h3><p>50&nbsp;minutes pour comprendre ce&nbsp;que&nbsp;vous&nbsp;vivez.</p></div></div>
+        <div><div><h3>Nous&nbsp;construisons la&nbsp;suite</h3><p>Un&nbsp;rythme, souvent hebdomadaire au&nbsp;début, décidé avec vous.</p></div></div>
       </div>
-      <p class="petit" style="margin-top:14px">Vous pouvez venir sans savoir exactement quoi dire : on commence par là.</p>
+      <p class="petit" style="margin-top:14px">Vous&nbsp;pouvez venir sans savoir exactement quoi dire&nbsp;: on&nbsp;commence par&nbsp;là.</p>
     </section>
 
-    <div class="bande"><img src="photos/ombres.jpg" alt="Ombres de feuillage sur un mur ocre baigné de soleil" width="900" height="1200" loading="lazy" style="object-position:50% 30%"><p>« Il n’y a pas de bonne façon de commencer. Venir, c’est déjà commencer. »</p></div>
+    <div class="bande"><img src="photos/ombres.jpg" alt="Ombres de feuillage sur un mur ocre baigné de soleil" width="900" height="1200" loading="lazy" style="object-position:50% 30%"><p>«&nbsp;Il&nbsp;n’y a&nbsp;pas&nbsp;de&nbsp;bonne façon de&nbsp;commencer. Venir, c’est déjà commencer.&nbsp;»</p></div>
 
     <section class="chap" id="tarifs">
-      <span class="num">Chapitre iii · Tarifs et pratique</span>
-      <h2>Les réponses aux questions <em>que l’on n’ose pas poser</em></h2>
+      <span class="num">Chapitre iii&nbsp;· Tarifs et&nbsp;pratique</span>
+      <h2>Les&nbsp;réponses aux&nbsp;questions <em>que&nbsp;l’on n’ose pas&nbsp;poser</em></h2>
       <div class="tarifs sans">
-        <div><span>Séance individuelle, 50 min</span><i></i><b>65 €</b></div>
-        <div><span>Séance adolescent·e, 45 min</span><i></i><b>60 €</b></div>
-        <div><span>Séance en visio, 50 min</span><i></i><b>65 €</b></div>
+        <div><span>Séance individuelle, 50&nbsp;min</span><i></i><b>65&nbsp;€</b></div>
+        <div><span>Séance adolescent·e, 45&nbsp;min</span><i></i><b>60&nbsp;€</b></div>
+        <div><span>Séance en&nbsp;visio, 50&nbsp;min</span><i></i><b>65&nbsp;€</b></div>
       </div>
-      <p class="petit" style="margin-top:16px">Paiement par carte, virement ou espèces. Les séances ne sont pas remboursées par la Sécurité sociale, mais de nombreuses mutuelles les prennent en charge : une facture vous est remise. Toute séance non annulée 48 heures à l’avance est due.</p>
+      <p class="petit" style="margin-top:16px">Paiement par&nbsp;carte, virement ou&nbsp;espèces. Les&nbsp;séances ne&nbsp;sont pas&nbsp;remboursées par&nbsp;la&nbsp;Sécurité sociale, mais de&nbsp;nombreuses mutuelles les&nbsp;prennent en&nbsp;charge&nbsp;: une&nbsp;facture vous&nbsp;est&nbsp;remise. Toute séance non annulée&nbsp;48&nbsp;heures à&nbsp;l’avance est&nbsp;due.</p>
     </section>
 
     <section class="chap" id="parcours">
-      <span class="num">Chapitre iv · Parcours et éthique</span>
+      <span class="num">Chapitre iv&nbsp;· Parcours et&nbsp;éthique</span>
       <h2>Avant d’être psychologue, <em>j’ai été éducatrice</em></h2>
-      <p>Dix ans auprès d’adolescent·es en foyer m’ont appris la patience et l’écoute. J’ai repris mes études à Nantes pour devenir psychologue clinicienne.</p>
+      <p>Dix&nbsp;ans auprès d’adolescent·es en&nbsp;foyer m’ont appris la&nbsp;patience et&nbsp;l’écoute. J’ai repris mes&nbsp;études à&nbsp;Nantes pour devenir psychologue clinicienne.</p>
       <div class="ethique">
-        <div><h3>Secret professionnel</h3><p>Ce qui se dit en séance reste en séance.</p></div>
-        <div><h3>Code de déontologie</h3><p>Je respecte le code des psychologues.</p></div>
-        <div><h3>Sans jugement</h3><p>Une écoute bienveillante, quelle que soit votre histoire.</p></div>
-        <div><h3>Supervision</h3><p>Ma pratique est régulièrement supervisée.</p></div>
+        <div><h3>Secret professionnel</h3><p>Ce&nbsp;qui&nbsp;se&nbsp;dit en&nbsp;séance reste en&nbsp;séance.</p></div>
+        <div><h3>Code de&nbsp;déontologie</h3><p>Je&nbsp;respecte le&nbsp;code des&nbsp;psychologues.</p></div>
+        <div><h3>Sans jugement</h3><p>Une&nbsp;écoute bienveillante, quelle que&nbsp;soit votre histoire.</p></div>
+        <div><h3>Supervision</h3><p>Ma&nbsp;pratique est&nbsp;régulièrement supervisée.</p></div>
       </div>
     </section>
 
     <section class="fin" id="rendez-vous">
       <span class="num sans" style="font:500 12px 'Work Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--sauge)">Rendez-vous</span>
-      <h2>Des créneaux sont disponibles ce mois-ci.</h2>
-      <p>Le plus difficile est souvent d’appeler. Vous pouvez réserver en ligne, ou m’écrire si vous préférez en parler d’abord.</p>
-      <dl><dt>Cabinet</dt><dd>Nantes centre, rez-de-chaussée</dd><dt>Visio</dt><dd>Lundi, mardi, jeudi, vendredi</dd><dt>Au cabinet</dt><dd>Mercredi et samedi matin</dd><dt>Téléphone</dt><dd>02 00 00 00 00</dd></dl>
-      <a class="rdv" href="#">Réserver en ligne</a>
+      <h2>Des&nbsp;créneaux sont disponibles ce&nbsp;mois-ci.</h2>
+      <p>Le&nbsp;plus difficile est&nbsp;souvent d’appeler. Vous&nbsp;pouvez réserver en&nbsp;ligne, ou&nbsp;m’écrire si&nbsp;vous&nbsp;préférez en&nbsp;parler d’abord.</p>
+      <dl><dt>Cabinet</dt><dd>Nantes centre, rez-de-chaussée</dd><dt>Visio</dt><dd>Lundi, mardi, jeudi, vendredi</dd><dt>Au&nbsp;cabinet</dt><dd>Mercredi et&nbsp;samedi matin</dd><dt>Téléphone</dt><dd>02&nbsp;00&nbsp;00&nbsp;00&nbsp;00</dd></dl>
+      <a class="rdv" href="#">Réserver en&nbsp;ligne</a>
     </section>
 
-    <footer><span>Camille Rouvière, psychologue</span><span>Site de démonstration · Komune Studio · Photos : Pexels</span></footer>
+    <footer><span>Camille&nbsp;Rouvière, psychologue</span><span>Site de&nbsp;démonstration&nbsp;· Komune&nbsp;Studio&nbsp;· Photos&nbsp;: Pexels</span></footer>
   </div>
 </div>
 </body>

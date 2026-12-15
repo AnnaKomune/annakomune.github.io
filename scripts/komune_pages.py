@@ -126,7 +126,7 @@ def nav(ou, profondeur=2):
         out.append('<a href="%s%s"%s>%s</a>' % (
             r, cible, ' class="ici" aria-current="page"' if actif else "", e(nom)))
     out.append('<details class="sous%s"><summary>Studio</summary><div class="sous-menu">'
-               '<a href="%sevenements/"%s>Événementiel</a><a href="%sprestations/"%s>Prestations</a></div></details>' % (
+               '<a href="%sevenements/"%s>Événementiel</a><a href="%sprestations/"%s>Création de site</a></div></details>' % (
                    ' ici' if ou in ("evenements", "prestations") else "", r,
                    ' aria-current="page"' if ou == "evenements" else "", r,
                    ' aria-current="page"' if ou == "prestations" else ""))

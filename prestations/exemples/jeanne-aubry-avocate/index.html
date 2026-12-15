@@ -109,76 +109,78 @@ a{color:inherit;text-decoration:none}
   .urgence .tel{text-align:left;margin-top:12px}
   .index summary,.index .corps{grid-template-columns:44px minmax(0,1fr) 30px}
   .index summary .mots{display:none}.index .corps ul,.index .corps p{grid-column:2/3}.index .corps ul{columns:1}
-  .principes{grid-template-columns:1fr}
+  .principes{grid-template-columns:minmax(0,1fr)}
   .sec h2,.hono h2{font-size:clamp(28px,8.2vw,60px);font-stretch:100%}
+  .contact h2{font-size:clamp(34px,10.5vw,60px);font-stretch:100%}
   .hero{padding-top:30px}.sec{padding-top:48px}
   .index summary,.index .corps{gap:12px}
   .index summary h3{font-size:22px;font-stretch:100%}
-  .actus a{grid-template-columns:1fr}.actus .tag{text-align:left}
+  .actus a{grid-template-columns:minmax(0,1fr)}.actus .tag{text-align:left}
   .pied span{grid-column:1/5!important;text-align:left!important}
 }
+p,li,dd,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
 </style>
 </head>
 <body>
-<div class="ex">Site de démonstration conçu par Komune Studio. <a href="../../">Voir l’offre site internet</a></div>
+<div class="ex">Site de&nbsp;démonstration conçu par&nbsp;Komune&nbsp;Studio. <a href="../../">Voir l’offre site internet</a></div>
 
 <header class="grille tete">
-  <a class="nom" href="#">Jeanne Aubry<span>Avocate au barreau de Paris</span></a>
-  <nav class="mono" aria-label="Sections"><a href="#domaines">Domaines</a><a href="#cabinet">Le cabinet</a><a href="#honoraires">Honoraires</a><a href="#actualites">Actualités</a><a href="#contact">Contact</a></nav>
-  <div class="urg mono">Urgences 24 h/24<b>06 00 00 00 00</b></div>
+  <a class="nom" href="#">Jeanne&nbsp;Aubry<span>Avocate au&nbsp;barreau de&nbsp;Paris</span></a>
+  <nav class="mono" aria-label="Sections"><a href="#domaines">Domaines</a><a href="#cabinet">Le&nbsp;cabinet</a><a href="#honoraires">Honoraires</a><a href="#actualites">Actualités</a><a href="#contact">Contact</a></nav>
+  <div class="urg mono">Urgences&nbsp;24&nbsp;h/24<b>06&nbsp;00&nbsp;00&nbsp;00&nbsp;00</b></div>
 </header>
 
 <section class="grille hero">
-  <h1>Défense <i>pénale</i>, jour et nuit.</h1>
-  <figure class="photo"><img src="photos/themis.jpg" alt="Statue de la Justice, les yeux bandés, tenant une balance et une épée" width="900" height="1200"><figcaption class="mono">Pl. 01 · La Justice</figcaption></figure>
+  <h1>Défense <i>pénale</i>, jour et&nbsp;nuit.</h1>
+  <figure class="photo"><img src="photos/themis.jpg" alt="Statue de la Justice, les yeux bandés, tenant une balance et une épée" width="900" height="1200"><figcaption class="mono">Pl. 01&nbsp;· La&nbsp;Justice</figcaption></figure>
 </section>
 
 <section class="grille chapeau">
   <span class="n">→</span>
-  <p class="lead">Mis·e en cause ou victime, devant le juge d’instruction, le tribunal correctionnel ou la cour d’assises : le cabinet vous défend à chaque étape de la procédure, partout en France.</p>
-  <div class="cta"><a class="btn rouge" href="#contact">Être rappelé·e <span>→</span></a><a class="btn" href="#domaines">Les domaines d’intervention <span>↓</span></a></div>
+  <p class="lead">Mis·e en&nbsp;cause ou&nbsp;victime, devant le&nbsp;juge d’instruction, le&nbsp;tribunal correctionnel ou&nbsp;la&nbsp;cour d’assises&nbsp;: le&nbsp;cabinet vous&nbsp;défend à&nbsp;chaque étape de&nbsp;la&nbsp;procédure, partout en&nbsp;France.</p>
+  <div class="cta"><a class="btn rouge" href="#contact">Être rappelé·e <span>→</span></a><a class="btn" href="#domaines">Les&nbsp;domaines d’intervention <span>↓</span></a></div>
 </section>
 
 <section class="grille urgence" aria-label="Urgence">
   <p class="k mono">Permanence</p>
-  <p class="t">Garde à vue, déferrement, comparution immédiate : appelez avant de signer quoi que ce soit.</p>
-  <p class="tel">06 00 00 00 00</p>
+  <p class="t">Garde à&nbsp;vue, déferrement, comparution immédiate&nbsp;: appelez avant de&nbsp;signer quoi que&nbsp;ce&nbsp;soit.</p>
+  <p class="tel">06&nbsp;00&nbsp;00&nbsp;00&nbsp;00</p>
 </section>
 
 <section class="grille sec" id="domaines">
   <span class="n">01</span>
   <h2>Domaines d’intervention</h2>
-  <p class="aside">Le cabinet ne pratique que le droit pénal. Cliquez sur un domaine pour le détail.</p>
+  <p class="aside">Le&nbsp;cabinet ne&nbsp;pratique que&nbsp;le&nbsp;droit pénal. Cliquez sur&nbsp;un&nbsp;domaine pour le&nbsp;détail.</p>
 </section>
 <section class="grille index">
-  <details open><summary><span class="num">01</span><h3>Pénal général et des affaires</h3><span class="mots">Violences · vols · escroquerie · blanchiment</span><span class="plus">+</span></summary>
-    <div class="corps"><ul><li>Atteintes aux personnes</li><li>Atteintes aux biens</li><li>Infractions sexuelles</li><li>Abus de biens sociaux</li><li>Corruption, fraude</li><li>Blanchiment</li></ul><p>Pour les personnes physiques comme pour les entreprises et leurs dirigeant·es, de l’enquête au procès.</p></div></details>
-  <details><summary><span class="num">02</span><h3>Pénal de la famille</h3><span class="mots">Violences intrafamiliales · mineurs</span><span class="plus">+</span></summary>
-    <div class="corps"><ul><li>Violences conjugales</li><li>Non-représentation d’enfant</li><li>Défense des mineurs</li><li>Assistance éducative</li></ul><p>Des dossiers où la procédure pénale croise la vie familiale : nous tenons compte des deux.</p></div></details>
-  <details><summary><span class="num">03</span><h3>Pénal d’urgence</h3><span class="mots">Garde à vue · CRPC · comparution immédiate</span><span class="plus">+</span></summary>
-    <div class="corps"><ul><li>Audition libre</li><li>Garde à vue</li><li>Déferrement</li><li>Comparution immédiate</li><li>CRPC</li><li>Mandat d’arrêt</li></ul><p>Une permanence téléphonique joignable à toute heure, sept jours sur sept.</p></div></details>
-  <details><summary><span class="num">04</span><h3>Exécution des peines</h3><span class="mots">Aménagements · détention · recours</span><span class="plus">+</span></summary>
-    <div class="corps"><ul><li>Aménagements de peine</li><li>Discipline en détention</li><li>Recours contre l’administration</li><li>Détention provisoire injustifiée</li></ul><p>Après la condamnation, la défense continue : devant le juge de l’application des peines et en détention.</p></div></details>
-  <details><summary><span class="num">05</span><h3>Défense des victimes</h3><span class="mots">Plainte · partie civile · indemnisation</span><span class="plus">+</span></summary>
-    <div class="corps"><ul><li>Dépôt de plainte</li><li>Constitution de partie civile</li><li>Instruction et audience</li><li>Indemnisation</li></ul><p>Être entendu·e, compris·e et indemnisé·e : nous vous accompagnons jusqu’au bout de la procédure.</p></div></details>
+  <details open><summary><span class="num">01</span><h3>Pénal général et&nbsp;des&nbsp;affaires</h3><span class="mots">Violences&nbsp;· vols&nbsp;· escroquerie&nbsp;· blanchiment</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Atteintes aux&nbsp;personnes</li><li>Atteintes aux&nbsp;biens</li><li>Infractions sexuelles</li><li>Abus de&nbsp;biens sociaux</li><li>Corruption, fraude</li><li>Blanchiment</li></ul><p>Pour les&nbsp;personnes physiques comme pour les&nbsp;entreprises et&nbsp;leurs dirigeant·es, de&nbsp;l’enquête au&nbsp;procès.</p></div></details>
+  <details><summary><span class="num">02</span><h3>Pénal de&nbsp;la&nbsp;famille</h3><span class="mots">Violences intrafamiliales&nbsp;· mineurs</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Violences conjugales</li><li>Non-représentation d’enfant</li><li>Défense des&nbsp;mineurs</li><li>Assistance éducative</li></ul><p>Des&nbsp;dossiers où la&nbsp;procédure pénale croise la&nbsp;vie familiale&nbsp;: nous&nbsp;tenons compte des&nbsp;deux.</p></div></details>
+  <details><summary><span class="num">03</span><h3>Pénal d’urgence</h3><span class="mots">Garde à&nbsp;vue&nbsp;· CRPC&nbsp;· comparution immédiate</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Audition libre</li><li>Garde à&nbsp;vue</li><li>Déferrement</li><li>Comparution immédiate</li><li>CRPC</li><li>Mandat d’arrêt</li></ul><p>Une&nbsp;permanence téléphonique joignable à&nbsp;toute heure, sept&nbsp;jours sur&nbsp;sept.</p></div></details>
+  <details><summary><span class="num">04</span><h3>Exécution des&nbsp;peines</h3><span class="mots">Aménagements&nbsp;· détention&nbsp;· recours</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Aménagements de&nbsp;peine</li><li>Discipline en&nbsp;détention</li><li>Recours contre l’administration</li><li>Détention provisoire injustifiée</li></ul><p>Après la&nbsp;condamnation, la&nbsp;défense continue&nbsp;: devant le&nbsp;juge de&nbsp;l’application des&nbsp;peines et&nbsp;en&nbsp;détention.</p></div></details>
+  <details><summary><span class="num">05</span><h3>Défense des&nbsp;victimes</h3><span class="mots">Plainte&nbsp;· partie civile&nbsp;· indemnisation</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Dépôt de&nbsp;plainte</li><li>Constitution de&nbsp;partie civile</li><li>Instruction et&nbsp;audience</li><li>Indemnisation</li></ul><p>Être entendu·e, compris·e et&nbsp;indemnisé·e&nbsp;: nous&nbsp;vous&nbsp;accompagnons jusqu’au bout de&nbsp;la&nbsp;procédure.</p></div></details>
 </section>
 
 <section class="grille sec" id="cabinet" style="border-top:1.5px solid var(--trait)">
   <span class="n">02</span>
-  <h2>Le cabinet</h2>
-  <p class="aside">Paris 7e. Consultations au cabinet, en visio et en détention.</p>
+  <h2>Le&nbsp;cabinet</h2>
+  <p class="aside">Paris&nbsp;7e. Consultations au&nbsp;cabinet, en&nbsp;visio et&nbsp;en&nbsp;détention.</p>
 </section>
 <section class="grille portrait">
-  <figure><img src="photos/bureau.jpg" alt="Une avocate relit un dossier à son bureau, une statue de la Justice au premier plan" width="1343" height="896" loading="lazy"><figcaption class="mono">Pl. 02 · Au cabinet</figcaption></figure>
+  <figure><img src="photos/bureau.jpg" alt="Une avocate relit un dossier à son bureau, une statue de la Justice au premier plan" width="1343" height="896" loading="lazy"><figcaption class="mono">Pl. 02&nbsp;· Au&nbsp;cabinet</figcaption></figure>
   <div class="txt">
-    <p class="gros">Formée à Paris et à Montréal, Jeanne Aubry a ouvert son cabinet en 2019, après sept ans de défense pénale aux côtés d’associé·es parisien·nes.</p>
-    <p>Elle plaide en français, en anglais et en espagnol, et se déplace en détention partout en Île-de-France.</p>
-    <p class="mono" style="color:var(--gris)">FR · EN · ES</p>
+    <p class="gros">Formée à&nbsp;Paris et&nbsp;à&nbsp;Montréal, Jeanne&nbsp;Aubry a&nbsp;ouvert son&nbsp;cabinet en&nbsp;2019, après sept&nbsp;ans de&nbsp;défense pénale aux&nbsp;côtés d’associé·es parisien·nes.</p>
+    <p>Elle&nbsp;plaide en&nbsp;français, en&nbsp;anglais et&nbsp;en&nbsp;espagnol, et&nbsp;se&nbsp;déplace en&nbsp;détention partout en&nbsp;Île-de-France.</p>
+    <p class="mono" style="color:var(--gris)">FR&nbsp;· EN&nbsp;· ES</p>
   </div>
   <div class="principes">
-    <div><h3>Combativité</h3><p>Chaque dossier est examiné pièce par pièce. Rien n’est plaidé par défaut.</p></div>
-    <div><h3>Disponibilité</h3><p>Une permanence à toute heure, et un retour sous 24 heures pour les autres demandes.</p></div>
-    <div><h3>Clarté</h3><p>Vous savez à chaque étape où en est la procédure et ce qui va suivre.</p></div>
+    <div><h3>Combativité</h3><p>Chaque dossier est&nbsp;examiné pièce par&nbsp;pièce. Rien n’est plaidé par&nbsp;défaut.</p></div>
+    <div><h3>Disponibilité</h3><p>Une&nbsp;permanence à&nbsp;toute heure, et&nbsp;un&nbsp;retour sous&nbsp;24&nbsp;heures pour les&nbsp;autres demandes.</p></div>
+    <div><h3>Clarté</h3><p>Vous&nbsp;savez à&nbsp;chaque étape où en&nbsp;est&nbsp;la&nbsp;procédure et&nbsp;ce&nbsp;qui&nbsp;va suivre.</p></div>
   </div>
 </section>
 
@@ -186,29 +188,29 @@ a{color:inherit;text-decoration:none}
   <span class="n">03</span>
   <h2>Honoraires</h2>
   <div class="txt">
-    <p>Les honoraires dépendent de la complexité du dossier, du travail à fournir et de votre situation. Ils sont fixés par écrit, dans une convention signée avant toute intervention.</p>
-    <p>Un paiement en plusieurs fois est possible. Le cabinet intervient au titre de l’aide juridictionnelle.</p>
-    <p class="mono">Première consultation : 45 min, au cabinet ou en visio.</p>
+    <p>Les&nbsp;honoraires dépendent de&nbsp;la&nbsp;complexité du&nbsp;dossier, du&nbsp;travail à&nbsp;fournir et&nbsp;de&nbsp;votre situation. Ils sont fixés par&nbsp;écrit, dans une&nbsp;convention signée avant toute intervention.</p>
+    <p>Un&nbsp;paiement en&nbsp;plusieurs fois est&nbsp;possible. Le&nbsp;cabinet intervient au&nbsp;titre de&nbsp;l’aide juridictionnelle.</p>
+    <p class="mono">Première consultation&nbsp;: 45&nbsp;min, au&nbsp;cabinet ou&nbsp;en&nbsp;visio.</p>
   </div>
 </section>
 
 <section class="grille sec" id="actualites">
   <span class="n">04</span>
   <h2>Actualités</h2>
-  <p class="aside">Les décisions et réformes qui changent la défense pénale, expliquées simplement.</p>
+  <p class="aside">Les&nbsp;décisions et&nbsp;réformes qui&nbsp;changent la&nbsp;défense pénale, expliquées simplement.</p>
 </section>
 <section class="grille actus">
-  <a href="#"><span class="mono">Décembre 2026</span><h3>Garde à vue : les six droits à connaître avant la première audition</h3><span class="tag mono">Urgence</span></a>
-  <a href="#"><span class="mono">Novembre 2026</span><h3>Victimes : comment se constituer partie civile, et quand</h3><span class="tag mono">Victimes</span></a>
-  <a href="#"><span class="mono">Octobre 2026</span><h3>Aménagement de peine : ce que peut décider le juge</h3><span class="tag mono">Exécution</span></a>
+  <a href="#"><span class="mono">Décembre&nbsp;2026</span><h3>Garde à&nbsp;vue&nbsp;: les&nbsp;six&nbsp;droits à&nbsp;connaître avant la&nbsp;première audition</h3><span class="tag mono">Urgence</span></a>
+  <a href="#"><span class="mono">Novembre&nbsp;2026</span><h3>Victimes&nbsp;: comment se&nbsp;constituer partie civile, et&nbsp;quand</h3><span class="tag mono">Victimes</span></a>
+  <a href="#"><span class="mono">Octobre&nbsp;2026</span><h3>Aménagement de&nbsp;peine&nbsp;: ce&nbsp;que&nbsp;peut décider le&nbsp;juge</h3><span class="tag mono">Exécution</span></a>
 </section>
 
 <section class="grille contact" id="contact">
-  <h2>Un dossier&nbsp;? <i>Appelez.</i></h2>
-  <dl class="mono"><dt>Urgence</dt><dd>06 00 00 00 00</dd><dt>Cabinet</dt><dd>01 00 00 00 00</dd><dt>Adresse</dt><dd>Paris 7e</dd></dl>
+  <h2>Un&nbsp;dossier&nbsp;? <i>Appelez.</i></h2>
+  <dl class="mono"><dt>Urgence</dt><dd>06&nbsp;00&nbsp;00&nbsp;00&nbsp;00</dd><dt>Cabinet</dt><dd>01&nbsp;00&nbsp;00&nbsp;00&nbsp;00</dd><dt>Adresse</dt><dd>Paris&nbsp;7e</dd></dl>
 </section>
 
 <div class="geant" aria-hidden="true">Aubry</div>
-<footer class="grille pied mono"><span>Jeanne Aubry · avocate pénaliste</span><span>Site de démonstration · Komune Studio</span><span>Photos : Pexels</span></footer>
+<footer class="grille pied mono"><span>Jeanne&nbsp;Aubry&nbsp;· avocate pénaliste</span><span>Site de&nbsp;démonstration&nbsp;· Komune&nbsp;Studio</span><span>Photos&nbsp;: Pexels</span></footer>
 </body>
 </html>
