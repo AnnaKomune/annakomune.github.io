@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeanne Aubry · Avocate pénaliste à Paris (site de démonstration)</title>
+<meta name="description" content="Site de démonstration conçu par Komune Studio pour une avocate pénaliste.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:"Archivo";src:url(../polices/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../polices/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../polices/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--papier:#eeece6;--encre:#0c0c0c;--rouge:#e10600;--gris:#77746d;--trait:#0c0c0c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--papier);color:var(--encre);font:400 17px/1.5 "Archivo",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Plex Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.02em;text-transform:uppercase}
+.ex{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:8px 16px;background:#fee075;color:#332e32;font:600 13px/1.3 "Archivo",sans-serif;border-bottom:2px solid #332e32;text-align:center}
+.ex a{text-decoration:underline;font-weight:700}
+.grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:0 32px;max-width:1440px;margin:0 auto}
+.tete{border-bottom:1.5px solid var(--trait);padding-top:16px;padding-bottom:14px;align-items:start;position:sticky;top:0;background:var(--papier);z-index:20}
+.tete .nom{grid-column:1/4;font-weight:800;font-stretch:115%;font-size:15px;letter-spacing:.01em;text-transform:uppercase;line-height:1.15}
+.tete .nom span{display:block;font-weight:400;font-stretch:100%;text-transform:none;color:var(--gris)}
+.tete nav{grid-column:4/10;display:flex;gap:26px}
+.tete nav a{position:relative}
+.tete nav a:hover{color:var(--rouge)}
+.tete .urg{grid-column:10/13;text-align:right}
+.tete .urg b{display:block;color:var(--rouge);font-family:"Archivo";font-weight:700;font-size:15px;letter-spacing:0;text-transform:none}
+.hero{padding-top:56px;padding-bottom:0;align-items:end}
+.hero h1{grid-column:1/9;font-weight:900;font-stretch:125%;font-size:clamp(64px,10.2vw,172px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase}
+.hero h1 i{font-style:normal;color:var(--rouge)}
+.hero .photo{grid-column:9/13;position:relative;align-self:stretch}
+.hero .photo img{width:100%;height:100%;min-height:440px;object-fit:cover;filter:grayscale(1) contrast(1.25);display:block}
+.hero .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:var(--rouge);mix-blend-mode:multiply}
+.hero .photo figcaption{position:absolute;left:12px;bottom:10px;color:#fff;z-index:2}
+.chapeau{padding-top:40px;padding-bottom:64px;border-bottom:1.5px solid var(--trait)}
+.chapeau .n{grid-column:1/2;color:var(--rouge);font-weight:800;font-size:15px}
+.chapeau p.lead{grid-column:2/8;font-size:clamp(22px,2.2vw,30px);line-height:1.22;font-weight:500;letter-spacing:-.01em}
+.chapeau .cta{grid-column:9/13;display:flex;flex-direction:column;gap:10px;align-self:end}
+.btn{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1.5px solid var(--encre);font-weight:700;font-size:16px;transition:background .15s,color .15s}
+.btn:hover{background:var(--encre);color:var(--papier)}
+.btn.rouge{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.btn.rouge:hover{background:var(--encre);border-color:var(--encre)}
+.urgence{background:var(--rouge);color:#fff;padding-top:28px;padding-bottom:30px;max-width:none}
+.urgence>*{max-width:none}
+.urgence .k{grid-column:1/4;align-self:start}
+.urgence .t{grid-column:4/9;font-weight:700;font-stretch:110%;font-size:clamp(22px,2.4vw,34px);line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
+.urgence .tel{grid-column:9/13;font-weight:900;font-stretch:125%;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.03em;text-align:right;align-self:end}
+.sec{padding-top:72px;padding-bottom:40px}
+.sec .n{grid-column:1/2;color:var(--rouge);font-weight:800;font-size:15px;padding-top:10px}
+.sec h2{grid-column:2/9;font-weight:900;font-stretch:118%;font-size:clamp(40px,5vw,84px);line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.sec .aside{grid-column:9/13;color:var(--gris);font-size:15.5px;align-self:end}
+.index{padding-bottom:80px}
+.index details{grid-column:2/13;border-top:1.5px solid var(--trait)}
+.index details:last-of-type{border-bottom:1.5px solid var(--trait)}
+.index summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.9fr) 40px;gap:20px;align-items:baseline;padding:22px 0;transition:color .15s}
+.index summary::-webkit-details-marker{display:none}
+.index summary:hover{color:var(--rouge)}
+.index summary .num{font-family:"Plex Mono";font-size:14px}
+.index summary h3{font-weight:800;font-stretch:112%;font-size:clamp(22px,2.4vw,34px);line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+.index summary .mots{font-family:"Plex Mono";font-size:12.5px;color:var(--gris);text-transform:uppercase}
+.index summary .plus{font-size:28px;font-weight:300;text-align:right;transition:transform .2s}
+.index details[open] summary .plus{transform:rotate(45deg);color:var(--rouge)}
+.index .corps{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.9fr) 40px;gap:20px;padding:0 0 28px}
+.index .corps ul{grid-column:2/3;list-style:none;padding:0;columns:2;column-gap:28px}
+.index .corps li{padding:6px 0;border-top:1px solid rgba(12,12,12,.18);break-inside:avoid;font-size:15.5px}
+.index .corps p{grid-column:3/4;font-size:15.5px}
+.portrait{padding-bottom:90px;align-items:start}
+.portrait figure{grid-column:2/8}
+.portrait figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) contrast(1.1);display:block}
+.portrait figure figcaption{margin-top:8px;color:var(--gris)}
+.portrait .txt{grid-column:9/13}
+.portrait .txt p{margin-bottom:16px}
+.portrait .txt p.gros{font-size:22px;line-height:1.25;font-weight:600}
+.principes{grid-column:2/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.principes div{border-top:6px solid var(--encre);padding-top:14px}
+.principes h3{font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:22px;margin-bottom:8px;letter-spacing:-.01em}
+.principes p{font-size:15.5px;color:#2b2a27}
+.hono{background:var(--encre);color:var(--papier);padding-top:72px;padding-bottom:80px;max-width:none}
+.hono .n{grid-column:1/2;color:var(--rouge);font-weight:800}
+.hono h2{grid-column:2/7;font-weight:900;font-stretch:118%;font-size:clamp(40px,5vw,84px);line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.hono .txt{grid-column:8/13;font-size:18px;line-height:1.45}
+.hono .txt p{margin-bottom:16px}
+.hono .txt .mono{color:#a8a59e}
+.actus{padding-bottom:80px}
+.actus a{grid-column:2/13;display:grid;grid-template-columns:140px minmax(0,1fr) 160px;gap:20px;padding:20px 0;border-top:1.5px solid var(--trait);align-items:baseline}
+.actus a:last-child{border-bottom:1.5px solid var(--trait)}
+.actus a:hover h3{color:var(--rouge)}
+.actus h3{font-weight:700;font-size:clamp(19px,1.8vw,24px);letter-spacing:-.01em}
+.actus .tag{text-align:right;color:var(--gris)}
+.contact{border-top:1.5px solid var(--trait);padding-top:64px;padding-bottom:64px}
+.contact h2{grid-column:1/8;font-weight:900;font-stretch:125%;font-size:clamp(48px,7vw,120px);line-height:.86;letter-spacing:-.045em;text-transform:uppercase}
+.contact h2 i{font-style:normal;color:var(--rouge)}
+.contact dl{grid-column:9/13;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-self:end}
+.contact dt{color:var(--gris)}
+.contact dd{font-weight:600}
+.pied{border-top:1.5px solid var(--trait);padding-top:14px;padding-bottom:18px;color:var(--gris)}
+.pied span:nth-child(1){grid-column:1/5}.pied span:nth-child(2){grid-column:5/9}.pied span:nth-child(3){grid-column:9/13;text-align:right}
+.geant{font-weight:900;font-stretch:62%;font-size:clamp(120px,33vw,520px);line-height:.78;letter-spacing:-.03em;text-transform:uppercase;padding:0 24px;overflow:hidden;white-space:nowrap}
+@media(max-width:900px){
+  .grille{grid-template-columns:repeat(4,minmax(0,1fr));padding-left:18px;padding-right:18px;column-gap:14px}
+  .tete .nom{grid-column:1/3}.tete nav{display:none}.tete .urg{grid-column:3/5}
+  .hero h1{grid-column:1/5;font-size:clamp(52px,15vw,96px)}
+  .hero .photo{grid-column:1/5;margin-top:24px}.hero .photo img{min-height:300px;max-height:420px}
+  .chapeau .n,.sec .n,.hono .n{grid-column:1/5;margin-bottom:10px}
+  .chapeau p.lead,.chapeau .cta,.urgence .k,.urgence .t,.urgence .tel,.sec h2,.sec .aside,.index details,.portrait figure,.portrait .txt,.principes,.hono h2,.hono .txt,.actus a,.contact h2,.contact dl{grid-column:1/5}
+  .chapeau .cta,.portrait .txt,.hono .txt,.contact dl,.sec .aside{margin-top:24px}
+  .urgence .tel{text-align:left;margin-top:12px}
+  .index summary,.index .corps{grid-template-columns:44px minmax(0,1fr) 30px}
+  .index summary .mots{display:none}.index .corps ul,.index .corps p{grid-column:2/3}.index .corps ul{columns:1}
+  .principes{grid-template-columns:1fr}
+  .sec h2,.hono h2{font-size:clamp(28px,8.2vw,60px);font-stretch:100%}
+  .hero{padding-top:30px}.sec{padding-top:48px}
+  .index summary,.index .corps{gap:12px}
+  .index summary h3{font-size:22px;font-stretch:100%}
+  .actus a{grid-template-columns:1fr}.actus .tag{text-align:left}
+  .pied span{grid-column:1/5!important;text-align:left!important}
+}
+</style>
+</head>
+<body>
+<div class="ex">Site de démonstration conçu par Komune Studio. <a href="../../">Voir l’offre site internet</a></div>
+
+<header class="grille tete">
+  <a class="nom" href="#">Jeanne Aubry<span>Avocate au barreau de Paris</span></a>
+  <nav class="mono" aria-label="Sections"><a href="#domaines">Domaines</a><a href="#cabinet">Le cabinet</a><a href="#honoraires">Honoraires</a><a href="#actualites">Actualités</a><a href="#contact">Contact</a></nav>
+  <div class="urg mono">Urgences 24 h/24<b>06 00 00 00 00</b></div>
+</header>
+
+<section class="grille hero">
+  <h1>Défense <i>pénale</i>, jour et nuit.</h1>
+  <figure class="photo"><img src="photos/themis.jpg" alt="Statue de la Justice, les yeux bandés, tenant une balance et une épée" width="900" height="1200"><figcaption class="mono">Pl. 01 · La Justice</figcaption></figure>
+</section>
+
+<section class="grille chapeau">
+  <span class="n">→</span>
+  <p class="lead">Mis·e en cause ou victime, devant le juge d’instruction, le tribunal correctionnel ou la cour d’assises : le cabinet vous défend à chaque étape de la procédure, partout en France.</p>
+  <div class="cta"><a class="btn rouge" href="#contact">Être rappelé·e <span>→</span></a><a class="btn" href="#domaines">Les domaines d’intervention <span>↓</span></a></div>
+</section>
+
+<section class="grille urgence" aria-label="Urgence">
+  <p class="k mono">Permanence</p>
+  <p class="t">Garde à vue, déferrement, comparution immédiate : appelez avant de signer quoi que ce soit.</p>
+  <p class="tel">06 00 00 00 00</p>
+</section>
+
+<section class="grille sec" id="domaines">
+  <span class="n">01</span>
+  <h2>Domaines d’intervention</h2>
+  <p class="aside">Le cabinet ne pratique que le droit pénal. Cliquez sur un domaine pour le détail.</p>
+</section>
+<section class="grille index">
+  <details open><summary><span class="num">01</span><h3>Pénal général et des affaires</h3><span class="mots">Violences · vols · escroquerie · blanchiment</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Atteintes aux personnes</li><li>Atteintes aux biens</li><li>Infractions sexuelles</li><li>Abus de biens sociaux</li><li>Corruption, fraude</li><li>Blanchiment</li></ul><p>Pour les personnes physiques comme pour les entreprises et leurs dirigeant·es, de l’enquête au procès.</p></div></details>
+  <details><summary><span class="num">02</span><h3>Pénal de la famille</h3><span class="mots">Violences intrafamiliales · mineurs</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Violences conjugales</li><li>Non-représentation d’enfant</li><li>Défense des mineurs</li><li>Assistance éducative</li></ul><p>Des dossiers où la procédure pénale croise la vie familiale : nous tenons compte des deux.</p></div></details>
+  <details><summary><span class="num">03</span><h3>Pénal d’urgence</h3><span class="mots">Garde à vue · CRPC · comparution immédiate</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Audition libre</li><li>Garde à vue</li><li>Déferrement</li><li>Comparution immédiate</li><li>CRPC</li><li>Mandat d’arrêt</li></ul><p>Une permanence téléphonique joignable à toute heure, sept jours sur sept.</p></div></details>
+  <details><summary><span class="num">04</span><h3>Exécution des peines</h3><span class="mots">Aménagements · détention · recours</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Aménagements de peine</li><li>Discipline en détention</li><li>Recours contre l’administration</li><li>Détention provisoire injustifiée</li></ul><p>Après la condamnation, la défense continue : devant le juge de l’application des peines et en détention.</p></div></details>
+  <details><summary><span class="num">05</span><h3>Défense des victimes</h3><span class="mots">Plainte · partie civile · indemnisation</span><span class="plus">+</span></summary>
+    <div class="corps"><ul><li>Dépôt de plainte</li><li>Constitution de partie civile</li><li>Instruction et audience</li><li>Indemnisation</li></ul><p>Être entendu·e, compris·e et indemnisé·e : nous vous accompagnons jusqu’au bout de la procédure.</p></div></details>
+</section>
+
+<section class="grille sec" id="cabinet" style="border-top:1.5px solid var(--trait)">
+  <span class="n">02</span>
+  <h2>Le cabinet</h2>
+  <p class="aside">Paris 7e. Consultations au cabinet, en visio et en détention.</p>
+</section>
+<section class="grille portrait">
+  <figure><img src="photos/bureau.jpg" alt="Une avocate relit un dossier à son bureau, une statue de la Justice au premier plan" width="1343" height="896" loading="lazy"><figcaption class="mono">Pl. 02 · Au cabinet</figcaption></figure>
+  <div class="txt">
+    <p class="gros">Formée à Paris et à Montréal, Jeanne Aubry a ouvert son cabinet en 2019, après sept ans de défense pénale aux côtés d’associé·es parisien·nes.</p>
+    <p>Elle plaide en français, en anglais et en espagnol, et se déplace en détention partout en Île-de-France.</p>
+    <p class="mono" style="color:var(--gris)">FR · EN · ES</p>
+  </div>
+  <div class="principes">
+    <div><h3>Combativité</h3><p>Chaque dossier est examiné pièce par pièce. Rien n’est plaidé par défaut.</p></div>
+    <div><h3>Disponibilité</h3><p>Une permanence à toute heure, et un retour sous 24 heures pour les autres demandes.</p></div>
+    <div><h3>Clarté</h3><p>Vous savez à chaque étape où en est la procédure et ce qui va suivre.</p></div>
+  </div>
+</section>
+
+<section class="grille hono" id="honoraires">
+  <span class="n">03</span>
+  <h2>Honoraires</h2>
+  <div class="txt">
+    <p>Les honoraires dépendent de la complexité du dossier, du travail à fournir et de votre situation. Ils sont fixés par écrit, dans une convention signée avant toute intervention.</p>
+    <p>Un paiement en plusieurs fois est possible. Le cabinet intervient au titre de l’aide juridictionnelle.</p>
+    <p class="mono">Première consultation : 45 min, au cabinet ou en visio.</p>
+  </div>
+</section>
+
+<section class="grille sec" id="actualites">
+  <span class="n">04</span>
+  <h2>Actualités</h2>
+  <p class="aside">Les décisions et réformes qui changent la défense pénale, expliquées simplement.</p>
+</section>
+<section class="grille actus">
+  <a href="#"><span class="mono">Décembre 2026</span><h3>Garde à vue : les six droits à connaître avant la première audition</h3><span class="tag mono">Urgence</span></a>
+  <a href="#"><span class="mono">Novembre 2026</span><h3>Victimes : comment se constituer partie civile, et quand</h3><span class="tag mono">Victimes</span></a>
+  <a href="#"><span class="mono">Octobre 2026</span><h3>Aménagement de peine : ce que peut décider le juge</h3><span class="tag mono">Exécution</span></a>
+</section>
+
+<section class="grille contact" id="contact">
+  <h2>Un dossier&nbsp;? <i>Appelez.</i></h2>
+  <dl class="mono"><dt>Urgence</dt><dd>06 00 00 00 00</dd><dt>Cabinet</dt><dd>01 00 00 00 00</dd><dt>Adresse</dt><dd>Paris 7e</dd></dl>
+</section>
+
+<div class="geant" aria-hidden="true">Aubry</div>
+<footer class="grille pied mono"><span>Jeanne Aubry · avocate pénaliste</span><span>Site de démonstration · Komune Studio</span><span>Photos : Pexels</span></footer>
+</body>
+</html>

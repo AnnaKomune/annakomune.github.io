@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="fr" data-racine="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Création de site internet pour entreprises, associations et indépendant·es · Komune Média</title>
+<meta name="description" content="Komune Média conçoit et développe votre site internet : 2 heures de cadrage, site livré en 3 jours, 1 000 € HT. Options : stratégie éditoriale, réseaux sociaux, acquisition, shooting photo d’équipe.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.komunemedia.fr/prestations/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Komune Média">
+<meta property="og:title" content="Votre site internet, livré en trois jours · Komune Média">
+<meta property="og:description" content="Komune Média conçoit et développe votre site internet : 2 heures de cadrage, site livré en 3 jours, 1 000 € HT. Options : stratégie éditoriale, réseaux sociaux, acquisition, shooting photo d’équipe.">
+<meta property="og:url" content="https://www.komunemedia.fr/prestations/">
+<meta property="og:image" content="https://www.komunemedia.fr/img/logo-komune.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/komune.css?v=4599c4f886">
+<style>
+.hero h1{font-size:clamp(38px,5.8vw,72px)}
+.kick{font-family:var(--titre);text-transform:uppercase;letter-spacing:.06em;font-size:15px;margin:0 0 12px}
+.prix{position:relative}
+.prix-k{font-family:var(--titre);text-transform:uppercase;letter-spacing:.06em;font-size:15px;margin:0}
+.prix-n{font-family:var(--titre);font-weight:700;font-size:clamp(64px,8vw,104px);line-height:1;margin:8px 0 18px;letter-spacing:-.01em}
+.prix-n small{font-size:.32em;margin-left:8px;letter-spacing:.04em}
+.formule{list-style:none;margin:0;padding:0;counter-reset:f}
+.formule li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;padding:12px 0;border-top:2px solid var(--marron)}
+.formule b{font-family:var(--titre);font-size:28px;line-height:1;white-space:nowrap}
+.prix-p{margin:16px 0 0;font-size:15px}
+.tete-bloc{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.fleches{display:flex;gap:10px}
+.fleche{width:52px;height:52px;border-radius:50%;border:2px solid var(--marron);background:var(--blanc);box-shadow:3px 3px 0 var(--marron);font:700 22px/1 var(--texte);cursor:pointer;color:var(--marron)}
+.fleche:hover{background:var(--jaune)}
+.fleche:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--marron)}
+.fleche[disabled]{opacity:.4;cursor:default}
+.carrousel{display:grid;grid-auto-flow:column;grid-auto-columns:min(100%,980px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 6px 22px;margin:22px -6px 0;scrollbar-width:none}
+.carrousel::-webkit-scrollbar{display:none}
+.carrousel:focus-visible{outline:3px solid var(--marron);outline-offset:4px;border-radius:var(--r)}
+.diapo{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--beige);border:2px solid var(--marron);border-radius:var(--r);box-shadow:var(--ombre);padding:clamp(14px,2vw,22px)}
+.ecran{position:relative;display:block;border:2px solid var(--marron);border-radius:12px;overflow:visible;background:var(--blanc);text-decoration:none}
+.ecran>img:not(.tel){display:block;width:100%;height:auto;border-radius:0 0 10px 10px}
+.barre{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:2px solid var(--marron);background:var(--beige);border-radius:10px 10px 0 0}
+.barre i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--marron);background:var(--rose)}
+.barre i:nth-child(2){background:var(--jaune)}.barre i:nth-child(3){background:var(--vert)}
+.barre em{font-style:normal;font-size:12.5px;margin-left:10px;background:var(--blanc);border:1.5px solid var(--filet);border-radius:999px;padding:2px 12px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel{position:absolute;right:-14px;bottom:-16px;width:21%;height:auto;border:2px solid var(--marron);border-radius:14px;box-shadow:3px 3px 0 var(--marron);background:var(--blanc)}
+.ecran:hover>img:not(.tel){filter:saturate(1.05)}
+.legende .type{font-family:var(--titre);text-transform:uppercase;letter-spacing:.05em;font-size:14px;margin:0 0 8px;display:inline-block;background:var(--jaune);border:1.5px solid var(--marron);border-radius:999px;padding:2px 12px}
+.legende h3{font-size:clamp(26px,3vw,36px);line-height:1.05;margin:0 0 10px}
+.legende p{margin:0 0 12px}
+.legende .lien a{font-weight:700}
+.points{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.points button{width:12px;height:12px;border-radius:50%;border:2px solid var(--marron);background:transparent;padding:0;cursor:pointer}
+.points button[aria-current="true"]{background:var(--marron)}
+.etape .quand{font-family:var(--titre);text-transform:uppercase;letter-spacing:.05em;font-size:14px;margin:0 0 6px;color:var(--doux)}
+.etape h3{margin:0 0 8px}
+.etape p{margin:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:2px solid var(--marron);border-radius:50%;background:var(--jaune);font-family:var(--titre);font-weight:700;font-size:19px;margin-bottom:12px}
+.option{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;position:relative}
+.option .pic{width:52px;height:52px;border-radius:50%;border:2px solid var(--marron);display:grid;place-items:center}.option .pic svg{width:24px;height:24px;fill:none;stroke:var(--marron);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.option h3{margin:2px 0 8px;padding-right:90px}
+.option p{margin:0}
+.devis{position:absolute;right:16px;top:16px;font-family:var(--titre);text-transform:uppercase;font-size:13px;letter-spacing:.05em;border:1.5px solid var(--marron);border-radius:999px;padding:2px 10px;background:var(--beige)}
+.pour{display:grid;gap:14px;margin-top:18px}
+.pour h3{margin:0 0 6px}.pour p{margin:0}
+.liste{margin:12px 0 0;padding:0;list-style:none}
+.liste li{padding:9px 0 9px 26px;border-top:1.5px solid var(--filet);position:relative}
+.liste li:first-child{border-top:0}
+.liste li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--rose);border:1.5px solid var(--marron)}
+.contact{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.contact a{font-size:clamp(17px,2.2vw,21px);font-weight:600;word-break:break-all}
+.contact h3{margin-bottom:6px}
+.rappel{margin:0;font-size:clamp(17px,2.2vw,21px)}
+.questionnaire{margin-top:22px;color:var(--marron);scroll-margin-top:90px}
+.questionnaire [hidden]{display:none!important}
+.etapes-q{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 18px;padding:0;counter-reset:q}
+.etapes-q li{counter-increment:q;font-family:var(--titre);text-transform:uppercase;letter-spacing:.05em;font-size:14px;border:1.5px solid var(--marron);border-radius:999px;padding:3px 12px;background:var(--blanc);opacity:.55}
+.etapes-q li::before{content:counter(q) ". "}
+.etapes-q li.ok{background:var(--jaune);opacity:1}
+.pas{border:0;margin:0;padding:0;min-width:0}
+.pas legend{display:flex;align-items:center;gap:12px;font-family:var(--titre);font-size:clamp(24px,3vw,32px);text-transform:uppercase;margin-bottom:14px;padding:0}
+.pas legend .num{margin:0}
+.champs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px}
+.champs>label,.champs>div{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.champs .large{grid-column:1/-1}
+.champs small{font-weight:400;color:var(--doux)}
+.questionnaire input:not([type=radio]):not([type=checkbox]),.questionnaire select,.questionnaire textarea{font:inherit;font-weight:400;color:var(--marron);background:var(--blanc);border:2px solid var(--marron);border-radius:10px;padding:10px 12px;width:100%}
+.questionnaire input:focus-visible,.questionnaire select:focus-visible,.questionnaire textarea:focus-visible{outline:3px solid var(--bleu);outline-offset:1px}
+.questionnaire [aria-invalid=true]{border-color:#c0262d!important;background:#fff1f1!important}
+.q{margin:0;font-weight:600}
+.choix{display:flex;flex-wrap:wrap;gap:8px;font-weight:400}
+.choix label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--marron);border-radius:999px;padding:6px 14px;background:var(--blanc);cursor:pointer}
+.choix label:has(input:checked){background:var(--jaune)}
+.choix input,.opts input{accent-color:var(--marron);width:16px;height:16px;margin:0}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.opts label{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--marron);border-radius:var(--r);padding:14px;background:var(--blanc);cursor:pointer}
+.opts label:has(input:checked){background:var(--vert)}
+.opts input{margin-top:4px;flex:none}
+.opts b{display:block;font-family:var(--titre);text-transform:uppercase;font-size:18px;letter-spacing:.03em}
+.opts span{font-size:15px}
+.nav-q{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.nav-q [data-q="1"],.nav-q [type=submit]{margin-left:auto}
+.erreur{margin:16px 0 0;font-weight:700;color:#c0262d}
+.envoye h3{margin:0 0 8px}
+.envoye textarea{margin:10px 0;font-size:14px}
+.mention{margin:18px 0 0;font-size:14px;color:var(--doux)}
+@media (max-width:620px){.champs,.opts{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.diapo{grid-template-columns:minmax(0,1fr)}.tel{width:24%;right:-8px}}
+@media (max-width:620px){.contact{grid-template-columns:1fr}.formule li{grid-template-columns:92px 1fr}.fleches{display:none}.option h3{padding-right:0}.devis{position:static;justify-self:start;grid-column:2}}
+@media (prefers-reduced-motion:reduce){.carrousel{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete"><div class="wrap">
+  <a class="logo" href="../" aria-label="Komune Média, retour à l'accueil"><img src="../img/logo-komune.webp" alt="Komune Média" width="600" height="229"></a>
+  
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav-site" aria-label="Menu du site"><span></span></button>
+  <nav class="nav-site" id="nav-site" aria-label="Navigation du site"><a href="../">Accueil</a><a href="../articles/">Articles</a><a href="../comparateur/">Le comparateur 2027</a><a href="../equipe/">L'équipe</a><details class="sous ici"><summary>Studio</summary><div class="sous-menu"><a href="../evenements/">Événementiel</a><a href="../prestations/" aria-current="page">Prestations</a></div></details><a class="don" href="../soutenir/">Nous soutenir</a></nav>
+</div></header>
+<main id="contenu">
+<section class="hero"><div class="wrap duo" style="align-items:start">
+  <div>
+    <p class="kick">Komune Média · Studio</p>
+    <h1>Votre site internet, livré en trois jours</h1>
+    <p class="chapo">Pour les entreprises, les associations et les indépendant·es. Deux heures de cadrage ensemble, puis nous concevons et développons votre site. Il est livré trois jours plus tard.</p>
+    <p style="margin-top:14px;max-width:60ch">Komune Média est un média indépendant : nous écrivons, nous filmons et nous développons nos propres outils, comme notre comparateur de la présidentielle 2027. Nous mettons ce savoir-faire au service de votre site.</p>
+    <p style="margin-top:22px" class="rang"><a class="b rose gros" href="#devis">Demander un devis</a><a class="b gros" href="#exemples">Voir les exemples</a></p>
+  </div>
+  <div class="carte jaune prix">
+    <p class="prix-k">L’offre site internet</p>
+    <p class="prix-n">1 000 €<small>HT</small></p>
+    <ol class="formule">
+      <li><b>2 h</b><span>de cadrage avec nous</span></li>
+      <li><b>3 jours</b><span>pour concevoir et développer votre site</span></li>
+      <li><b>Jour 3</b><span>votre site est livré</span></li>
+      <li><b>Après</b><span>2 séries de retouches incluses</span></li>
+    </ol>
+    <p class="prix-p">Hébergement et nom de domaine non compris. Options sur devis : stratégie éditoriale, réseaux sociaux, acquisition, shooting photo d’équipe.</p>
+  </div>
+</div></section>
+
+<section class="bloc bleu" id="exemples" aria-labelledby="titre-exemples"><div class="wrap">
+  <div class="tete-bloc"><div><h2 id="titre-exemples">Des exemples</h2><p>Quatre sites de démonstration conçus et codés par notre équipe, chacun avec sa propre direction artistique, et le site de Komune. Chacun s’ouvre en grand.</p></div>
+    <div class="fleches"><button type="button" class="fleche" data-dir="-1" aria-label="Exemple précédent">←</button><button type="button" class="fleche" data-dir="1" aria-label="Exemple suivant">→</button></div>
+  </div>
+  <div class="carrousel" tabindex="0" aria-label="Exemples de sites, à faire défiler">
+    <article class="diapo">
+      <a class="ecran" href="exemples/jeanne-aubry-avocate/" target="_blank" rel="noopener">
+        <span class="barre"><i></i><i></i><i></i><em>jeanne-aubry-avocate.fr</em></span>
+        <img src="img/jeanne-aubry.webp" alt="Page d’accueil du site de démonstration de l’avocate pénaliste Jeanne Aubry" width="1280" height="800" loading="lazy">
+        <img class="tel" src="img/jeanne-aubry-mobile.webp" alt="" width="360" height="779" loading="lazy">
+      </a>
+      <div class="legende"><p class="type">Avocate · droit pénal</p><h3>Jeanne Aubry</h3><p>Une direction artistique d’affiche, en noir, blanc et rouge : le numéro d’urgence toujours visible, les domaines en index dépliable, les honoraires expliqués.</p><p class="lien"><a href="exemples/jeanne-aubry-avocate/" target="_blank" rel="noopener">Voir le site de démonstration ↗</a></p></div>
+    </article>
+    <article class="diapo">
+      <a class="ecran" href="exemples/ferrand-okafor/" target="_blank" rel="noopener">
+        <span class="barre"><i></i><i></i><i></i><em>ferrand-okafor.fr</em></span>
+        <img src="img/ferrand-okafor.webp" alt="Page d’accueil du site de démonstration du cabinet Ferrand et Okafor" width="1280" height="800" loading="lazy">
+        <img class="tel" src="img/ferrand-okafor-mobile.webp" alt="" width="360" height="779" loading="lazy">
+      </a>
+      <div class="legende"><p class="type">Avocats · droit des étrangers et de la famille</p><h3>Ferrand &amp; Okafor</h3><p>La mise en page d’un journal : une une, un sommaire des domaines, un entretien en questions et réponses, et la prise de rendez-vous.</p><p class="lien"><a href="exemples/ferrand-okafor/" target="_blank" rel="noopener">Voir le site de démonstration ↗</a></p></div>
+    </article>
+    <article class="diapo">
+      <a class="ecran" href="exemples/camille-rouviere-psychologue/" target="_blank" rel="noopener">
+        <span class="barre"><i></i><i></i><i></i><em>camille-rouviere-psychologue.fr</em></span>
+        <img src="img/rouviere.webp" alt="Page d’accueil du site de démonstration de la psychologue Camille Rouvière" width="1280" height="800" loading="lazy">
+        <img class="tel" src="img/rouviere-mobile.webp" alt="" width="360" height="779" loading="lazy">
+      </a>
+      <div class="legende"><p class="type">Psychologue clinicienne</p><h3>Camille Rouvière</h3><p>Un site calme, construit comme un récit : pourquoi on consulte, comment se passe la première séance, les tarifs et le parcours.</p><p class="lien"><a href="exemples/camille-rouviere-psychologue/" target="_blank" rel="noopener">Voir le site de démonstration ↗</a></p></div>
+    </article>
+    <article class="diapo">
+      <a class="ecran" href="exemples/bascule-velos/" target="_blank" rel="noopener">
+        <span class="barre"><i></i><i></i><i></i><em>bascule-velos.fr</em></span>
+        <img src="img/bascule.webp" alt="Page d’accueil du site de démonstration de la start-up Bascule" width="1280" height="800" loading="lazy">
+        <img class="tel" src="img/bascule-mobile.webp" alt="" width="360" height="779" loading="lazy">
+      </a>
+      <div class="legende"><p class="type">Start-up · vente de vélos</p><h3>Bascule</h3><p>Une affiche de sport en orange et bleu : les usages pour les familles et les pros, le stock en fiches techniques, l’essai de 48 heures et le calcul du prix réel.</p><p class="lien"><a href="exemples/bascule-velos/" target="_blank" rel="noopener">Voir le site de démonstration ↗</a></p></div>
+    </article>
+    <article class="diapo">
+      <a class="ecran" href="../comparateur/">
+        <span class="barre"><i></i><i></i><i></i><em>komunemedia.fr</em></span>
+        <img src="img/komune.webp" alt="Le comparateur de la présidentielle 2027 sur le site de Komune Média" width="1280" height="800" loading="lazy">
+        <img class="tel" src="img/komune-mobile.webp" alt="" width="360" height="779" loading="lazy">
+      </a>
+      <div class="legende"><p class="type">Média indépendant · notre site</p><h3>Komune Média</h3><p>Le site que vous visitez : nos articles, et un comparateur de la présidentielle 2027 avec les programmes, les votes et les promesses des candidat·es.</p><p class="lien"><a href="../comparateur/">Voir le comparateur ↗</a></p></div>
+    </article>
+  </div>
+  <div class="points" aria-hidden="true"></div>
+</div></section>
+
+<section class="bloc"><div class="wrap">
+  <div class="tete-bloc"><div><h2>Comment ça se passe</h2><p>Une méthode courte, pour un site en ligne sans attendre des semaines.</p></div></div>
+  <div class="grille g3">
+    <div class="carte plate etape"><span class="num">1</span><p class="quand">Jour 1 · 2 heures</p><h3>Le cadrage</h3><p>Ensemble, nous fixons ce que doit faire votre site, à qui il s’adresse, ses pages, son ton et son style. Vous nous confiez vos textes, vos photos et votre logo.</p></div>
+    <div class="carte plate etape"><span class="num">2</span><p class="quand">Jours 1 à 3</p><h3>La fabrication</h3><p>Nous concevons et développons votre site, en partant de ce que nous avons décidé ensemble.</p></div>
+    <div class="carte plate etape"><span class="num">3</span><p class="quand">Jour 3</p><h3>La livraison</h3><p>Nous vous livrons votre site et nous vous le présentons, page par page. Deux séries de retouches sont ensuite incluses.</p></div>
+  </div>
+</div></section>
+
+<section class="bloc" id="options"><div class="wrap">
+  <div class="tete-bloc"><div><h2>Les options</h2><p>Pour aller plus loin que le site. Chaque option est chiffrée sur devis, selon votre projet.</p></div></div>
+  <div class="grille g2 options">
+    <article class="carte option"><span class="pic" style="background:var(--rose)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><div><h3>Stratégie éditoriale</h3><p>Quoi dire, à qui, et comment : la ligne éditoriale de votre site, l’organisation des contenus et un rythme de publication tenable. Écrire pour être lu, c’est notre métier.</p></div><span class="devis">Sur devis</span></article>
+    <article class="carte option"><span class="pic" style="background:var(--vert)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><h3>Communication sur les réseaux</h3><p>Komune réunit plus de 250 000 abonné·es sur ses réseaux. Nous construisons votre présence : formats, calendrier de publication, création de contenus.</p></div><span class="devis">Sur devis</span></article>
+    <article class="carte option"><span class="pic" style="background:var(--bleu)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span><div><h3>Acquisition</h3><p>Faire venir les bonnes personnes sur votre site : référencement, newsletter, campagnes. Nous partons de vos objectifs et de votre budget.</p></div><span class="devis">Sur devis</span></article>
+    <article class="carte option"><span class="pic" style="background:var(--jaune)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Shooting photo d’équipe</h3><p>Des portraits et des photos d’équipe qui vous ressemblent, pour votre site, vos réseaux et votre presse.</p></div><span class="devis">Sur devis</span></article>
+  </div>
+</div></section>
+
+<section class="bloc"><div class="wrap duo" style="align-items:start">
+  <div>
+    <h2>Pour qui</h2>
+    <div class="pour">
+      <div class="carte plate"><h3>Entreprises</h3><p>Une vitrine claire pour présenter votre activité, vos services et donner envie de vous contacter.</p></div>
+      <div class="carte plate"><h3>Associations</h3><p>Expliquer votre cause, montrer vos actions, recruter des bénévoles et appeler aux dons.</p></div>
+      <div class="carte plate"><h3>Indépendant·es</h3><p>Avocat·es, psychologues, artisan·es, consultant·es : un site à votre nom, qui inspire confiance.</p></div>
+    </div>
+  </div>
+  <div class="carte vert plate">
+    <h3>Ce que vous apportez au cadrage</h3>
+    <ul class="liste">
+      <li>Ce que fait votre structure, et pour qui</li>
+      <li>Les sites que vous aimez, et ceux que vous n’aimez pas</li>
+      <li>Vos textes, vos photos et votre logo, s’ils existent</li>
+      <li>Les actions attendues des visiteurs : appeler, réserver, acheter, adhérer</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="bloc bleu" id="devis" aria-labelledby="titre-devis"><div class="wrap">
+  <div class="tete-bloc"><div><h2 id="titre-devis">Demander un devis et un rendez-vous</h2><p>Quatre étapes, cinq minutes. Vos réponses partent par e-mail à Anna Jégo, qui revient vers vous pour fixer le cadrage.</p></div></div>
+  <form class="questionnaire carte" id="questionnaire" novalidate>
+    <ol class="etapes-q" aria-hidden="true"><li class="ok">Vous</li><li>Votre projet</li><li>Les options</li><li>Le rendez-vous</li></ol>
+
+    <fieldset class="pas" data-pas="0">
+      <legend><span class="num">1</span>Vous</legend>
+      <div class="champs">
+        <label class="large">Vous êtes
+          <span class="choix">
+            <label><input type="radio" name="type" value="Entreprise" required> Une entreprise</label>
+            <label><input type="radio" name="type" value="Association"> Une association</label>
+            <label><input type="radio" name="type" value="Indépendant·e"> Indépendant·e</label>
+            <label><input type="radio" name="type" value="Autre"> Autre</label>
+          </span>
+        </label>
+        <label>Prénom et nom<input name="nom" autocomplete="name" required></label>
+        <label>Nom de la structure<input name="structure" autocomplete="organization"></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label><span>Téléphone <small>(facultatif)</small></span><input type="tel" name="tel" autocomplete="tel"></label>
+        <label class="large">Votre activité, en une ou deux phrases<textarea name="activite" rows="3" required></textarea></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="pas" data-pas="1" hidden>
+      <legend><span class="num">2</span>Votre projet</legend>
+      <div class="champs">
+        <div class="large"><p class="q">Votre site doit permettre de…</p>
+          <span class="choix">
+            <label><input type="checkbox" name="objectifs" value="Présenter l’activité"> Présenter l’activité</label>
+            <label><input type="checkbox" name="objectifs" value="Être contacté·e ou appelé·e"> Être contacté·e</label>
+            <label><input type="checkbox" name="objectifs" value="Prendre rendez-vous"> Prendre rendez-vous</label>
+            <label><input type="checkbox" name="objectifs" value="Vendre en ligne"> Vendre en ligne</label>
+            <label><input type="checkbox" name="objectifs" value="Recevoir des dons ou des adhésions"> Recevoir des dons ou adhésions</label>
+            <label><input type="checkbox" name="objectifs" value="Publier des articles"> Publier des articles</label>
+          </span>
+        </div>
+        <label>Vous avez déjà un site&nbsp;? Son adresse<input name="site" inputmode="url" placeholder="https://"></label>
+        <label>Nombre de pages envisagé
+          <select name="pages"><option value="">Je ne sais pas encore</option><option>Une seule page</option><option>2 à 5 pages</option><option>6 à 10 pages</option><option>Plus de 10 pages</option></select>
+        </label>
+        <div class="large"><p class="q">Vous avez déjà…</p>
+          <span class="choix">
+            <label><input type="checkbox" name="existant" value="un logo"> Un logo</label>
+            <label><input type="checkbox" name="existant" value="des textes"> Des textes</label>
+            <label><input type="checkbox" name="existant" value="des photos"> Des photos</label>
+            <label><input type="checkbox" name="existant" value="un nom de domaine"> Un nom de domaine</label>
+          </span>
+        </div>
+        <label class="large"><span>Des sites que vous aimez <small>(facultatif)</small></span><textarea name="references" rows="2"></textarea></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="pas" data-pas="2" hidden>
+      <legend><span class="num">3</span>Les options</legend>
+      <p class="q">Cochez ce qui vous intéresse : chaque option fait l’objet d’un devis à part.</p>
+      <div class="opts">
+        <label><input type="checkbox" name="options" value="Stratégie éditoriale"><span><b>Stratégie éditoriale</b>Ligne éditoriale, organisation des contenus, rythme de publication.</span></label>
+        <label><input type="checkbox" name="options" value="Communication sur les réseaux"><span><b>Réseaux sociaux</b>Formats, calendrier, création de contenus.</span></label>
+        <label><input type="checkbox" name="options" value="Acquisition"><span><b>Acquisition</b>Référencement, newsletter, campagnes.</span></label>
+        <label><input type="checkbox" name="options" value="Shooting photo d’équipe"><span><b>Shooting photo d’équipe</b>Portraits et photos d’équipe.</span></label>
+      </div>
+      <div class="champs" style="margin-top:16px">
+        <label>Pour quand&nbsp;?
+          <select name="quand"><option>Dès que possible</option><option>Dans le mois</option><option>Dans les trois mois</option><option>Pas de date précise</option></select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="pas" data-pas="3" hidden>
+      <legend><span class="num">4</span>Le rendez-vous de cadrage</legend>
+      <p class="q">Le cadrage dure deux heures, en visio ou à Paris. Indiquez vos disponibilités habituelles.</p>
+      <div class="champs">
+        <div class="large"><p class="q">Les jours</p>
+          <span class="choix">
+            <label><input type="checkbox" name="jours" value="lundi"> Lundi</label>
+            <label><input type="checkbox" name="jours" value="mardi"> Mardi</label>
+            <label><input type="checkbox" name="jours" value="mercredi"> Mercredi</label>
+            <label><input type="checkbox" name="jours" value="jeudi"> Jeudi</label>
+            <label><input type="checkbox" name="jours" value="vendredi"> Vendredi</label>
+          </span>
+        </div>
+        <div class="large"><p class="q">Le moment</p>
+          <span class="choix">
+            <label><input type="checkbox" name="moments" value="matin"> Le matin</label>
+            <label><input type="checkbox" name="moments" value="début d’après-midi"> Début d’après-midi</label>
+            <label><input type="checkbox" name="moments" value="fin d’après-midi"> Fin d’après-midi</label>
+          </span>
+        </div>
+        <label>Format
+          <select name="format"><option>En visio</option><option>À Paris</option><option>Peu importe</option></select>
+        </label>
+        <label class="large"><span>Autre chose à nous dire&nbsp;? <small>(facultatif)</small></span><textarea name="message" rows="3"></textarea></label>
+      </div>
+    </fieldset>
+
+    <p class="erreur" role="alert" hidden></p>
+    <div class="nav-q">
+      <button type="button" class="b" data-q="-1" hidden>← Retour</button>
+      <button type="button" class="b rose gros" data-q="1">Continuer →</button>
+      <button type="submit" class="b rose gros" hidden>Envoyer ma demande</button>
+    </div>
+
+    <div class="envoye" hidden>
+      <h3>Votre messagerie s’ouvre avec votre demande.</h3>
+      <p>Il vous reste à cliquer sur « Envoyer ». Si rien ne s’ouvre, copiez le texte ci-dessous et envoyez-le à <a href="mailto:anna@komunemedia.fr">anna@komunemedia.fr</a>.</p>
+      <textarea readonly rows="10" aria-label="Texte de votre demande"></textarea>
+      <p class="rang"><button type="button" class="b" data-copier>Copier le texte</button><button type="button" class="b" data-recommencer>Modifier mes réponses</button></p>
+    </div>
+    <p class="mention">Aucune donnée n’est enregistrée par ce site : le questionnaire prépare simplement un e-mail depuis votre messagerie.</p>
+  </form>
+  <div class="contact" style="margin-top:22px">
+    <div class="carte rose plate"><h3>Ou écrivez directement à Anna Jégo, présidente</h3><a href="mailto:anna@komunemedia.fr?subject=Site%20internet%20%3A%20r%C3%A9server%20mon%20cadrage">anna@komunemedia.fr</a></div>
+    <div class="carte jaune plate"><h3>L’offre</h3><p class="rappel">2 h de cadrage, site livré en 3 jours : <b>1 000 € HT</b>.</p><p style="margin:8px 0 0">2 séries de retouches incluses. Hébergement et nom de domaine non compris.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="pied"><div class="wrap">
+  <div>
+    <img src="../img/logo-komune.webp" alt="Komune Média" width="600" height="229" loading="lazy">
+    <p>Média indépendant qui décrypte la société avec un regard antiraciste.</p>
+    <p>Ce site ne dépose aucun cookie et ne mesure pas l'audience.</p>
+  </div>
+  <div>
+    <h3>Nous suivre</h3>
+    <a href="https://komunemedia.substack.com/" target="_blank" rel="noopener">La newsletter</a>
+    <a href="https://www.instagram.com/komune.media/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@komune4882" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.tiktok.com/@komune.media" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://open.spotify.com/show/6PRIhaKZNhTfmutTcKahdt" target="_blank" rel="noopener">Le podcast</a>
+  </div>
+  <div>
+    <h3>Nous écrire</h3>
+    <a href="mailto:komune.contact@gmail.com">komune.contact@gmail.com</a>
+    <a href="../mentions-legales/">Mentions légales</a>
+    <a href="../signaler/">Signaler un contenu</a>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var c=document.querySelector('.carrousel');if(!c)return;
+  var d=[].slice.call(c.querySelectorAll('.diapo')),pts=document.querySelector('.points'),fl=[].slice.call(document.querySelectorAll('.fleche'));
+  d.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Exemple '+(i+1));b.addEventListener('click',function(){aller(i)});pts.appendChild(b)});
+  pts.removeAttribute('aria-hidden');
+  function courant(){var l=c.scrollLeft,best=0,dist=1e9;d.forEach(function(x,i){var k=Math.abs(x.offsetLeft-c.offsetLeft-l-6);if(k<dist){dist=k;best=i}});return best}
+  function aller(i){i=Math.max(0,Math.min(d.length-1,i));c.scrollTo({left:d[i].offsetLeft-c.offsetLeft-6})}
+  function maj(){var i=courant();[].forEach.call(pts.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});if(fl[0])fl[0].disabled=i===0;if(fl[1])fl[1].disabled=i===d.length-1}
+  fl.forEach(function(b){b.addEventListener('click',function(){aller(courant()+(+b.getAttribute('data-dir')))})});
+  c.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();aller(courant()+1)}if(e.key==='ArrowLeft'){e.preventDefault();aller(courant()-1)}});
+  var t;c.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(maj,60)});maj();
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('questionnaire');if(!f)return;
+  var pas=[].slice.call(f.querySelectorAll('.pas')),puces=[].slice.call(f.querySelectorAll('.etapes-q li')),i=0;
+  var prec=f.querySelector('[data-q="-1"]'),suiv=f.querySelector('[data-q="1"]'),env=f.querySelector('[type=submit]'),err=f.querySelector('.erreur'),fin=f.querySelector('.envoye'),nav=f.querySelector('.nav-q');
+  function montrer(n){i=n;pas.forEach(function(p,k){p.hidden=k!==i});puces.forEach(function(p,k){p.classList.toggle('ok',k<=i)});prec.hidden=i===0;suiv.hidden=i===pas.length-1;env.hidden=i!==pas.length-1;err.hidden=true}
+  function valide(p){var ok=true,premier=null;
+    [].forEach.call(p.querySelectorAll('[required]'),function(x){var bon;
+      if(x.type==='radio'){bon=!!p.querySelector('[name="'+x.name+'"]:checked');[].forEach.call(p.querySelectorAll('[name="'+x.name+'"]'),function(r){r.closest('.choix').setAttribute('aria-invalid',bon?'false':'true')})}
+      else{bon=x.value.trim()!==''&&(x.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()));x.setAttribute('aria-invalid',bon?'false':'true')}
+      if(!bon){ok=false;premier=premier||x}});
+    if(!ok){err.textContent='Merci de remplir les champs obligatoires de cette étape (type de structure, nom, e-mail valide et activité).';err.hidden=false;premier.focus()}
+    return ok}
+  suiv.addEventListener('click',function(){if(valide(pas[i])){montrer(i+1);f.scrollIntoView({behavior:'smooth',block:'start'})}});
+  prec.addEventListener('click',function(){montrer(i-1)});
+  function v(n){var x=f.elements[n];return x&&x.value?x.value.trim():''}
+  function coches(n){return [].map.call(f.querySelectorAll('[name="'+n+'"]:checked'),function(x){return x.value}).join(', ')}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var t=['Bonjour Anna,','','Je souhaite un devis et un rendez-vous de cadrage pour un site internet.','',
+      '1. Contact','Structure : '+(coches('type')||'-')+(v('structure')?' · '+v('structure'):''),'Nom : '+v('nom'),'E-mail : '+v('email'),'Téléphone : '+(v('tel')||'-'),'Activité : '+v('activite'),'',
+      '2. Le projet','Le site doit permettre de : '+(coches('objectifs')||'-'),'Site actuel : '+(v('site')||'aucun'),'Nombre de pages : '+(v('pages')||'je ne sais pas encore'),'Déjà disponible : '+(coches('existant')||'rien de tout cela'),'Sites appréciés : '+(v('references')||'-'),'',
+      '3. Les options','Options souhaitées : '+(coches('options')||'aucune'),'Pour quand : '+v('quand'),'',
+      '4. Le cadrage','Jours : '+(coches('jours')||'-'),'Moments : '+(coches('moments')||'-'),'Format : '+v('format'),'',
+      v('message')?'Message : '+v('message'):'','','Merci !'].join('\n');
+    var sujet='Site internet : demande de devis'+(v('structure')?' · '+v('structure'):'');
+    fin.querySelector('textarea').value=t;
+    pas.forEach(function(p){p.hidden=true});nav.hidden=true;fin.hidden=false;
+    window.location.href='mailto:anna@komunemedia.fr?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(t)});
+  f.querySelector('[data-copier]').addEventListener('click',function(){var a=fin.querySelector('textarea'),b=this;a.select();
+    (navigator.clipboard?navigator.clipboard.writeText(a.value):Promise.reject()).then(function(){b.textContent='Copié'},function(){try{document.execCommand('copy');b.textContent='Copié'}catch(x){}})});
+  f.querySelector('[data-recommencer]').addEventListener('click',function(){fin.hidden=true;nav.hidden=false;montrer(0)});
+  montrer(0);
+})();
+</script>
+<script src="../assets/komune.js?v=1aab1a4850"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bascule · Vélos cargo électriques reconditionnés (site de démonstration)</title>
+<meta name="description" content="Site de démonstration conçu par Komune Studio pour une start-up de vente de vélos.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:"Shoulders";src:url(../polices/big-shoulders-display-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(../polices/space-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(../polices/space-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--creme:#fff3df;--orange:#ff4f1a;--cobalt:#1838ff;--noir:#121212;--gris:#6d665a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--noir);font:400 15px/1.6 "Space Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.ex{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:8px 16px;background:#fee075;color:#332e32;font:700 12.5px/1.3 "Space Mono",monospace;border-bottom:2px solid #332e32;text-align:center}
+.ex a{text-decoration:underline}
+.sh{font-family:"Shoulders",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.82;letter-spacing:-.005em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+header{border-bottom:3px solid var(--noir)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+.logo{font-size:40px;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--orange);border:3px solid var(--noir);display:block;position:relative}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;border:3px solid var(--noir)}
+header nav{display:flex;gap:24px;text-transform:uppercase;font-size:13px;font-weight:700}
+header nav a:hover{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--noir);color:var(--creme);font:700 13px "Space Mono",monospace;text-transform:uppercase;padding:13px 18px;border:3px solid var(--noir);transition:transform .1s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--orange)}
+.btn.o{background:var(--orange);color:var(--noir)}
+.hero{position:relative;padding-top:26px;padding-bottom:36px;overflow:hidden}
+.hero h1{font-size:clamp(84px,15.5vw,250px);position:relative;z-index:2}
+.hero h1 .bleu{color:var(--cobalt)}
+.hero h1 .ligne{display:block}
+.hero .photo{position:absolute;right:28px;top:118px;width:min(46%,620px);aspect-ratio:3/2;background:var(--cobalt);border:3px solid var(--noir);z-index:1;overflow:hidden}
+.hero .photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.4) brightness(1.1);mix-blend-mode:screen;display:block}
+.sticker{position:absolute;z-index:3;right:clamp(28px,8vw,140px);top:60px;width:150px;height:150px;border-radius:50%;background:var(--orange);border:3px solid var(--noir);display:grid;place-items:center;text-align:center;transform:rotate(12deg)}
+.sticker b{display:block;font:900 54px/.8 "Shoulders",sans-serif}
+.sticker span{font-size:11px;font-weight:700;text-transform:uppercase;line-height:1.2}
+.hero .bas{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;margin-top:30px;align-items:end;position:relative;z-index:2}
+.hero .bas p{font-size:17px;max-width:42ch}
+.hero .bas .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.bande{background:var(--orange);border-top:3px solid var(--noir);border-bottom:3px solid var(--noir);overflow:hidden;white-space:nowrap}
+.bande div{display:inline-flex;gap:40px;padding:12px 0;animation:defile 26s linear infinite;font:900 30px/1 "Shoulders",sans-serif;text-transform:uppercase}
+.bande span::after{content:"●";margin-left:40px;font-size:16px;vertical-align:middle}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bande div{animation:none}}
+.damier{height:28px;background:conic-gradient(var(--noir) 25%,var(--creme) 0 50%,var(--noir) 0 75%,var(--creme) 0) 0 0/28px 28px;border-bottom:3px solid var(--noir)}
+.sec{padding:70px 0}
+.titre{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.titre h2{font-size:clamp(60px,8vw,130px)}
+.titre p{max-width:36ch;text-transform:uppercase;font-size:13px;font-weight:700}
+.fiches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:3px solid var(--noir)}
+.fiche{border-left:3px solid var(--noir);display:flex;flex-direction:column}
+.fiche:first-child{border-left:0}
+.fiche .haut{padding:18px;display:flex;justify-content:space-between;align-items:start;border-bottom:3px solid var(--noir)}
+.fiche .ref{font:900 64px/.8 "Shoulders",sans-serif}
+.fiche .tag{font-size:11px;font-weight:700;text-transform:uppercase;border:2px solid var(--noir);padding:3px 8px;background:var(--creme)}
+.fiche h3{font:900 44px/.85 "Shoulders",sans-serif;text-transform:uppercase;padding:18px 18px 6px}
+.fiche table{width:100%;border-collapse:collapse;font-size:13px}
+.fiche td{padding:9px 18px;border-top:1.5px dashed rgba(18,18,18,.4)}
+.fiche td:last-child{text-align:right;font-weight:700}
+.fiche .prix{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-top:3px solid var(--noir)}
+.fiche .prix b{font:900 52px/.8 "Shoulders",sans-serif}
+.fiche .prix s{color:var(--gris);font-size:13px;display:block;margin-top:6px}
+.vedette{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:3px solid var(--noir);margin-top:40px;background:var(--noir);color:var(--creme)}
+.vedette figure{position:relative;border-right:3px solid var(--noir)}
+.vedette img{width:100%;height:100%;object-fit:cover;display:block;min-height:520px}
+.vedette .pin{position:absolute;background:var(--creme);color:var(--noir);font-size:11.5px;font-weight:700;text-transform:uppercase;padding:5px 9px;border:2px solid var(--noir)}
+.vedette .pin::before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--orange);border:2px solid var(--noir);left:-22px;top:50%;transform:translateY(-50%)}
+.vedette .txt{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.vedette h3{font-size:clamp(56px,6vw,96px);color:var(--orange)}
+.vedette p{font-size:15px;color:#e9e0cf}
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--noir)}
+.etapes div{padding:24px 20px 10px 0}
+.etapes b{display:block;font:900 120px/.8 "Shoulders",sans-serif;color:var(--cobalt);-webkit-text-stroke:3px var(--noir);margin-bottom:14px}
+.etapes h3{font:900 34px/.9 "Shoulders",sans-serif;text-transform:uppercase;margin-bottom:8px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.ticket{background:#fff;border:3px solid var(--noir);padding:26px;position:relative;box-shadow:8px 8px 0 var(--cobalt)}
+.ticket h3{font:900 46px/.85 "Shoulders",sans-serif;text-transform:uppercase;margin-bottom:16px}
+.ticket .l{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1.5px dashed var(--noir)}
+.ticket .t{display:flex;justify-content:space-between;align-items:end;padding-top:14px;border-top:3px solid var(--noir);margin-top:6px}
+.ticket .t b{font:900 80px/.8 "Shoulders",sans-serif;color:var(--orange);white-space:nowrap}
+.ticket .l span:last-child{white-space:nowrap}
+.drop{background:var(--cobalt);color:var(--creme);border:3px solid var(--noir);padding:30px;display:flex;flex-direction:column;gap:18px}
+.drop h3{font:900 clamp(48px,5vw,80px)/.82 "Shoulders",sans-serif;text-transform:uppercase}
+.drop form{display:flex;border:3px solid var(--noir);background:var(--creme)}
+.drop input{flex:1;min-width:0;border:0;background:transparent;font:15px "Space Mono",monospace;padding:12px}
+.drop button{border:0;border-left:3px solid var(--noir);background:var(--orange);font:700 13px "Space Mono",monospace;text-transform:uppercase;padding:0 16px;cursor:pointer}
+.note{font-size:12px;opacity:.85}
+.usages{padding-bottom:10px}
+.carte-u{border:3px solid var(--noir);padding:26px;background:#fff;display:flex;flex-direction:column;gap:14px}
+.carte-u.bleu{background:var(--cobalt);color:var(--creme)}
+.carte-u .tag{align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;border:2px solid currentColor;padding:3px 8px}
+.carte-u h3{font-size:clamp(40px,4vw,62px)}
+.carte-u ul{list-style:none;padding:0;display:grid;gap:8px}
+.carte-u li{padding-left:22px;position:relative}
+.carte-u li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--orange);border:2px solid var(--noir)}
+footer{border-top:3px solid var(--noir);margin-top:40px}
+footer .geant{font-size:clamp(110px,24vw,380px);line-height:.78;padding:20px 28px 0;overflow:hidden;white-space:nowrap}
+footer .lig{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 28px 20px;font-size:12px;text-transform:uppercase;border-top:3px solid var(--noir)}
+@media(max-width:900px){
+  header nav{display:none}
+  .hero .photo{position:relative;right:auto;top:auto;width:100%;margin-top:20px}
+  .sticker{position:relative;width:110px;height:110px;top:auto;right:auto;margin:-60px 6px -10px auto}
+  .ticket{padding:20px}.ticket .t b{font-size:60px}.sticker b{font-size:40px}
+  header .btn{padding:10px 12px;font-size:11.5px}
+  .vedette .pin{font-size:10px;padding:3px 6px}
+  .carte-u h3,.vedette h3,.drop h3{line-height:.9}
+  .hero .bas,.duo,.vedette{grid-template-columns:1fr}
+  .hero .bas .actions{justify-content:flex-start}
+  .fiches{grid-template-columns:1fr}
+  .fiche{border-left:0;border-top:3px solid var(--noir)}.fiche:first-child{border-top:0}
+  .vedette figure{border-right:0;border-bottom:3px solid var(--noir)}.vedette img{min-height:360px}
+  .etapes{grid-template-columns:1fr 1fr}
+  .wrap{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<div class="ex">Site de démonstration conçu par Komune Studio. <a href="../../">Voir l’offre site internet</a></div>
+<header><div class="wrap"><a class="logo sh" href="#"><i aria-hidden="true"></i>Bascule</a><nav aria-label="Sections"><a href="#velos">Les vélos</a><a href="#essai">Essai 48 h</a><a href="#prix">Financement</a><a href="#drop">Arrivages</a></nav><a class="btn o" href="#essai">Essai 48 h →</a></div></header>
+
+<section class="hero"><div class="wrap">
+  <h1 class="sh"><span class="ligne">La voiture&nbsp;?</span><span class="ligne bleu">Plus</span><span class="ligne">besoin.</span></h1>
+  <figure class="photo"><img src="photos/copenhague.jpg" alt="Un cycliste conduit un vélo cargo, un enfant casqué et un chien dans la caisse" width="1343" height="896"></figure>
+  <div class="sticker"><div><b>-40%</b><span>par rapport<br>au neuf</span></div></div>
+  <div class="bas">
+    <p>L’école le matin, les courses, le judo du mercredi : un vélo cargo électrique fait tout ça, et se gare devant la porte. Les nôtres sont reconditionnés dans notre atelier de Bordeaux et garantis deux ans.</p>
+    <div class="actions"><a class="btn" href="#velos">Voir le stock</a><a class="btn o" href="#essai">Essai gratuit 48 h</a></div>
+  </div>
+</div></section>
+
+<div class="bande" aria-hidden="true"><div><span>Garantie 2 ans</span><span>Batterie testée cellule par cellule</span><span>Livraison à vélo</span><span>Reprise de votre ancien vélo</span><span>Garantie 2 ans</span><span>Batterie testée cellule par cellule</span><span>Livraison à vélo</span><span>Reprise de votre ancien vélo</span></div></div>
+
+<section class="sec usages"><div class="wrap">
+  <div class="titre"><h2 class="sh">Pour qui&nbsp;?</h2><p>Deux usages, le même vélo de base. On vous aide à choisir en magasin ou par téléphone.</p></div>
+  <div class="duo">
+    <div class="carte-u"><span class="tag">Familles</span><h3 class="sh">Deux enfants, un vélo, zéro bouchon.</h3><ul><li>Jusqu’à trois enfants assis et attachés, bâche de pluie fournie</li><li>Plus d’attente de bus ni de place de parking à chercher</li><li>Assez de place pour le cartable, le sac de sport et les courses de la semaine</li></ul></div>
+    <div class="carte-u bleu"><span class="tag">Pros</span><h3 class="sh">Livrer en centre-ville, sans camionnette.</h3><ul><li>Caisson fermé à clé pour les artisans et les livreurs</li><li>Accès aux rues piétonnes et aux zones à faibles émissions</li><li>Contrat d’entretien sur site, vélo de prêt pendant la réparation</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="velos"><div class="wrap">
+  <div class="titre"><h2 class="sh">Le stock</h2><p>Trois modèles. 34 points de contrôle. Stock mis à jour chaque matin.</p></div>
+  <div class="fiches">
+    <article class="fiche"><div class="haut"><span class="ref">BC-01</span><span class="tag">Familles</span></div><h3>Le Court</h3><table><tr><td>Enfants</td><td>2</td></tr><tr><td>Autonomie</td><td>80 km</td></tr><tr><td>Moteur</td><td>Central</td></tr><tr><td>Poids</td><td>34 kg</td></tr></table><div class="prix"><div><b>2 190 €</b><s>Neuf : 3 690 €</s></div><a class="btn" href="#">Voir</a></div></article>
+    <article class="fiche" style="background:#ffe2c9"><div class="haut"><span class="ref">BC-02</span><span class="tag">Nouveau</span></div><h3>Le Long</h3><table><tr><td>Enfants</td><td>3</td></tr><tr><td>Autonomie</td><td>100 km</td></tr><tr><td>Batterie</td><td>Double</td></tr><tr><td>Poids</td><td>41 kg</td></tr></table><div class="prix"><div><b>2 890 €</b><s>Neuf : 4 790 €</s></div><a class="btn" href="#">Voir</a></div></article>
+    <article class="fiche"><div class="haut"><span class="ref">BC-03</span><span class="tag">Pros</span></div><h3>Le Pro</h3><table><tr><td>Charge</td><td>180 kg</td></tr><tr><td>Autonomie</td><td>90 km</td></tr><tr><td>Caisson</td><td>Fermé</td></tr><tr><td>Poids</td><td>48 kg</td></tr></table><div class="prix"><div><b>3 290 €</b><s>Neuf : 5 400 €</s></div><a class="btn" href="#">Voir</a></div></article>
+  </div>
+  <div class="vedette">
+    <figure><img src="photos/vert.jpg" alt="Un vélo cargo vert avec sacoches et panier, garé dans une rue aux maisons à colombages" width="900" height="1200" loading="lazy"><span class="pin" style="left:62%;top:52%">Panier avant 25 kg</span><span class="pin" style="left:32%;top:66%">Sacoches étanches</span><span class="pin" style="left:48%;top:74%">Moteur central révisé</span></figure>
+    <div class="txt"><div><p style="text-transform:uppercase;font-weight:700;font-size:12px;margin-bottom:12px">Le vélo du mois</p><h3 class="sh">Le Court, version sacoches</h3></div><p>Arrivé à l’atelier en octobre avec 6 000 km au compteur. Freins, chaîne et pneus changés, batterie testée à 94 % de sa capacité d’origine. Prêt à repartir pour dix ans.</p><a class="btn o" href="#essai" style="align-self:flex-start">L’essayer chez moi →</a></div>
+  </div>
+</div></section>
+
+<div class="damier" aria-hidden="true"></div>
+
+<section class="sec" id="essai"><div class="wrap">
+  <div class="titre"><h2 class="sh">Essai 48 h</h2><p>On vous l’amène. Vous faites l’école, les courses, le marché. Puis vous décidez.</p></div>
+  <div class="etapes">
+    <div><b>1</b><h3>Choisissez</h3><p>Le modèle et le créneau.</p></div>
+    <div><b>2</b><h3>On livre</h3><p>À vélo, dans toute la métropole.</p></div>
+    <div><b>3</b><h3>Roulez</h3><p>48 heures, sièges enfants fournis.</p></div>
+    <div><b>4</b><h3>Décidez</h3><p>On le récupère, ou il reste.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="prix" style="padding-top:20px"><div class="wrap duo">
+  <div class="ticket">
+    <h3>Combien, vraiment ?</h3>
+    <div class="l"><span>Le Court, reconditionné</span><span>2 190 €</span></div>
+    <div class="l"><span>Aide de votre collectivité (exemple)</span><span>- 500 €</span></div>
+    <div class="l"><span>Reprise de votre ancien vélo</span><span>- 150 €</span></div>
+    <div class="t"><span>Soit, sur 24 mois</span><b>64 €</b></div>
+  </div>
+  <div class="drop" id="drop">
+    <h3>Les arrivages, avant tout le monde.</h3>
+    <p>Un mail par mois avec les vélos qui arrivent à l’atelier. Rien d’autre.</p>
+    <form onsubmit="return false"><input type="email" placeholder="votre@email" aria-label="Adresse e-mail"><button type="button">Je veux</button></form>
+    <p class="note">Formulaire de démonstration : aucune adresse n’est enregistrée.</p>
+  </div>
+</div></section>
+
+<footer><div class="geant sh" aria-hidden="true">Bascule</div><div class="lig"><span>Bascule · Bordeaux</span><span>Site de démonstration · Komune Studio</span><span>Photos : Pexels</span></div></footer>
+</body>
+</html>
