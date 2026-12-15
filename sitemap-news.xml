@@ -1,3 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://www.komunemedia.fr/articles/ces-juges-dextreme-gauche-qui-sacharnent/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Komune Média</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15</news:publication_date>
+      <news:title>« Ces juges d’extrême gauche qui s’acharnent sur Sarko » : ce qu’on répond à table à Noël</news:title>
+    </news:news>
+  </url>
 </urlset>
