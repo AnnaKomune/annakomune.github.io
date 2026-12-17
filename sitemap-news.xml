@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.komunemedia.fr/articles/campagnes-presidentielles-les-enjeux/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Komune Média</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17</news:publication_date>
+      <news:title>Campagnes présidentielles : les enjeux du financement</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.komunemedia.fr/articles/ces-juges-dextreme-gauche-qui-sacharnent/</loc>
     <news:news>
       <news:publication>

@@ -149,7 +149,7 @@ def signature_brute(texte_html):
 # double emploi avec les encarts du site et serait identique d'une page a
 # l'autre, ce que les moteurs de recherche penalisent.
 PRESENTATION = re.compile(
-    r"<(h2|h3|h4)>\s*(?:<[^>]+>\s*)*Komune,\s*c[\u2019']est\s+quoi\s*\?", re.I)
+    r"<(h2|h3|h4)>\s*(?:<[^>]+>\s*)*Komune,\s*c[\u2019']est\s+quoi(?:\s|&nbsp;|\u00a0)*\?", re.I)
 
 
 # Textes d'interface de l'editeur Substack qui se retrouvent parfois dans le
