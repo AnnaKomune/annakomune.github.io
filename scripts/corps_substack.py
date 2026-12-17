@@ -141,7 +141,9 @@ def signature_brute(texte_html):
     """La ligne de signature que la redaction place en tete d'article (crayon)."""
     plat = re.sub(r"<[^>]+>", " ", texte_html)
     plat = plat.replace("&#x27;", "'").replace("&rsquo;", "'").replace("&amp;", "&").replace("&nbsp;", " ")
-    m = re.search(r"✍️?\s*([A-ZÉÈÀÂÎÔÛÇ][^,|\n<]{2,60})", plat)
+    # le crayon existe en plusieurs variantes (✍️, ✍🏻, ✍🏼...) et les premieres newsletters
+    # signaient aussi avec un fax (📠) ; le nom s'arrete a la virgule ou au point median.
+    m = re.search(u"(?:\u270D[\uFE0F\U0001F3FB-\U0001F3FF]?|\U0001F4E0)\\s*([A-ZÉÈÀÂÎÔÛÇ][^,|·\\n<]{2,60})", plat)
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
 
 

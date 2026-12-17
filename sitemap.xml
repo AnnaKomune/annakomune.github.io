@@ -1692,13 +1692,13 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.komunemedia.fr/journalistes/hannah-el-matribi/</loc>
+    <loc>https://www.komunemedia.fr/journalistes/jeannette-marie/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.komunemedia.fr/journalistes/jeannette-marie/</loc>
+    <loc>https://www.komunemedia.fr/journalistes/hannah-el-matribi/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1758,6 +1758,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.komunemedia.fr/journalistes/henri-imbault/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.komunemedia.fr/journalistes/nedjma-benissad/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1800,6 +1806,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.komunemedia.fr/journalistes/sara-trabi/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.komunemedia.fr/journalistes/sourakata-kebe/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1825,12 +1837,6 @@
   </url>
   <url>
     <loc>https://www.komunemedia.fr/journalistes/danuta-atangana/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.komunemedia.fr/journalistes/henri-imbault/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
