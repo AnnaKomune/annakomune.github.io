@@ -1,6 +1,9 @@
 /* Komune - page « Promesses VS Actes » : recherche, par sujet, par candidat·e, deux candidat·es côte à côte. */
 (function(){
   'use strict';
+  /* Pastille d'accord de coalition sous le nom (base.js : champ « accord »). Définie ici plutôt que dans komune.js, chargé par tout le site. */
+  window.K.pastille = window.K.pastille || function(c){ return c && c.accord ? window.K.el('span', 'pastille-accord', c.accord) : null; };
+  window.K.parti = window.K.parti || function(c, cls){ var s = window.K.el('span', cls || null, c.parti), p = window.K.pastille(c); if (p){ s.appendChild(document.createTextNode(' ')); s.appendChild(p); } return s; };
   var K = window.K, B = window.K_BASE, P = window.K_PVA, CAND = K.CAND;
   var zRes = document.getElementById('resultats'), zSuj = document.getElementById('z-sujet'), zCand = document.getElementById('z-cand');
   /* on ne garde que les candidat·es dont les positions sont relevées sur au moins un texte */
@@ -138,7 +141,7 @@
     var liste = tout ? ORDRE : B.sept.concat(avec.filter(function(id){ return B.sept.indexOf(id) < 0; })).slice(0, 11);
     liste.forEach(function(id){
       var c = CAND[id], b = K.el('button', 'tete-c'); b.type = 'button'; b.setAttribute('data-c', id);
-      b.appendChild(K.avatar(c, 'g')); b.appendChild(K.el('b', null, c.court)); b.appendChild(K.el('span', null, c.sigle));
+      b.appendChild(K.avatar(c, 'g')); b.appendChild(K.el('b', null, c.court)); b.appendChild(K.el('span', null, c.sigle)); var pz = K.pastille(c); if (pz) b.appendChild(pz);
       b.onclick = function(){ if (paire){ choisirPaire(id); } else ouvreCand([id], true); };
       zTetes.appendChild(b);
     });

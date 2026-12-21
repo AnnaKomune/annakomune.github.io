@@ -132,12 +132,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.komunemedia.fr/comparateur/candidats/marine-tondelier/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.komunemedia.fr/comparateur/candidats/delphine-batho/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -1117,12 +1111,6 @@
   </url>
   <url>
     <loc>https://www.komunemedia.fr/comparateur/programmes/education-inclusive/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.komunemedia.fr/comparateur/programmes/protection-juridique-des-personnes-vulnerables/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

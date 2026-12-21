@@ -3,6 +3,9 @@
    Utilisé par la page Promesses VS Actes et par le quiz « Qui tient parole ? ». */
 (function(){
   'use strict';
+  /* Pastille d'accord de coalition sous le nom (base.js : champ « accord »). Définie ici plutôt que dans komune.js, chargé par tout le site. */
+  window.K.pastille = window.K.pastille || function(c){ return c && c.accord ? window.K.el('span', 'pastille-accord', c.accord) : null; };
+  window.K.parti = window.K.parti || function(c, cls){ var s = window.K.el('span', cls || null, c.parti), p = window.K.pastille(c); if (p){ s.appendChild(document.createTextNode(' ')); s.appendChild(p); } return s; };
   var K = window.K, B = window.K_BASE, P = window.K_PVA;
   var CAND = {}; B.cands.forEach(function(c){ CAND[c.id] = c; });
   K.CAND = CAND;
@@ -77,7 +80,7 @@
 
   K.formatPVA = function(l, cid){
     var c = CAND[cid], p = l.pos[cid], f = K.el('div', 'fb');
-    var tete = K.el('div', 'fb-qui'); tete.appendChild(K.avatar(c)); var n = K.el('div'); n.appendChild(K.el('b', null, c.nom)); n.appendChild(K.el('span', null, c.parti)); tete.appendChild(n); f.appendChild(tete);
+    var tete = K.el('div', 'fb-qui'); tete.appendChild(K.avatar(c)); var n = K.el('div'); n.appendChild(K.el('b', null, c.nom)); n.appendChild(K.parti(c)); tete.appendChild(n); f.appendChild(tete);
 
     var g = K.el('div', 'fb-grille'); g.setAttribute('role', 'table');
     function ligne(titre, cls){ var r = K.el('div', 'fb-ligne' + (cls ? ' ' + cls : '')); r.setAttribute('role', 'row'); var th = K.el('div', 'fb-th', titre); th.setAttribute('role', 'rowheader'); r.appendChild(th); return r; }

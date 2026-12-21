@@ -1,6 +1,9 @@
 /* Komune - page « Les candidat·es à la présidentielle 2027 » : une grille, et une fiche dépliée par personne. */
 (function(){
   'use strict';
+  /* Pastille d'accord de coalition sous le nom (base.js : champ « accord »). Définie ici plutôt que dans komune.js, chargé par tout le site. */
+  window.K.pastille = window.K.pastille || function(c){ return c && c.accord ? window.K.el('span', 'pastille-accord', c.accord) : null; };
+  window.K.parti = window.K.parti || function(c, cls){ var s = window.K.el('span', cls || null, c.parti), p = window.K.pastille(c); if (p){ s.appendChild(document.createTextNode(' ')); s.appendChild(p); } return s; };
   var K = window.K, B = window.K_BASE, F = window.K_FICHES;
   var CAND = {}, FICHE = {}, PAR_SLUG = {}; B.cands.forEach(function(c){ CAND[c.id] = c; PAR_SLUG[c.slug] = c; }); F.forEach(function(f){ FICHE[f.id] = f; });
   var grille = document.getElementById('c-grille'), zone = document.getElementById('c-fiche'), q = document.getElementById('c-q'), compte = document.getElementById('c-compte');
@@ -12,7 +15,7 @@
     ORDRE.forEach(function(id){
       var c = CAND[id]; if (!FICHE[id]) return; if (f && K.pli(c.nom + ' ' + c.parti).indexOf(f) < 0) return; n++;
       var a = K.el('a', 'cand-carte'); a.href = K.adresse('comparateur/candidats/' + c.slug + '/');
-      a.appendChild(K.avatar(c, 'tg')); a.appendChild(K.el('b', null, c.nom)); a.appendChild(K.el('span', null, c.parti)); grille.appendChild(a);
+      a.appendChild(K.avatar(c, 'tg')); a.appendChild(K.el('b', null, c.nom)); a.appendChild(K.parti(c)); grille.appendChild(a);
     });
     compte.innerHTML = ''; compte.appendChild(K.el('b', null, String(n))); compte.appendChild(document.createTextNode(' candidat·e' + (n > 1 ? 's' : '') + (f ? ' pour cette recherche.' : '.')));
   }
@@ -58,7 +61,7 @@
     zone.appendChild(fer);
     var tete = K.el('div', 'fiche-tete'); tete.appendChild(K.avatar(c, 'tg'));
     var d = K.el('div'); d.appendChild(K.el(K.routePage ? 'h1' : 'h2', null, c.nom));
-    var l1 = K.el('p', 'fiche-ligne'); l1.appendChild(K.el('span', 'puce parti', c.parti)); if (f.date) l1.appendChild(K.el('span', 'fiche-date', (/^intention/.test(f.statut || '') ? 'Intention annoncée : ' : 'Déclaré·e : ') + f.date)); d.appendChild(l1);
+    var l1 = K.el('p', 'fiche-ligne'); l1.appendChild(K.el('span', 'puce parti', c.parti)); var pz = K.pastille(c); if (pz) l1.appendChild(pz); if (f.date) l1.appendChild(K.el('span', 'fiche-date', (/^intention/.test(f.statut || '') ? 'Intention annoncée : ' : 'Déclaré·e : ') + f.date)); d.appendChild(l1);
     tete.appendChild(d); zone.appendChild(tete);
 
     var liens = K.el('div', 'rang fiche-liens');

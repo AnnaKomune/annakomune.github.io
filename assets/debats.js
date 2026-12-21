@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   var K = window.K, B = window.K_BASE, D = window.K_DEBATS;
-  var CAND = {}; B.cands.forEach(function(c){ CAND[c.id] = c; });
+  var CAND = {}; B.cands.concat(B.retires || []).forEach(function(c){ CAND[c.id] = c; });   /* les candidat·es retiré·es restent nommé·es dans les débats passés */
   var zone = document.getElementById('d-liste'), q = document.getElementById('d-q'), res = document.getElementById('d-res');
   function lienTs(deb, cit){ var a = K.el('a', 'ts', cit.ts); a.href = deb.video + (deb.video.indexOf('?') >= 0 ? '&' : '?') + 't=' + cit.sec + 's'; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Ouvrir la vidéo à ' + cit.ts); return a; }
   function citation(deb, cit){
@@ -14,7 +14,7 @@
   function carte(deb){
     var d = K.el('details', 'pli debat'); d.id = deb.id;
     var s = K.el('summary'), t = K.el('div', 'pli-titre'); t.appendChild(K.el('h3', null, deb.titre)); t.appendChild(K.el('p', null, deb.type + ' · ' + deb.date)); s.appendChild(t);
-    var tetes = K.el('div', 'tetes'); deb.participants.forEach(function(id){ var a = K.avatar(CAND[id]); a.title = CAND[id].nom; tetes.appendChild(a); }); s.appendChild(tetes);
+    var tetes = K.el('div', 'tetes'); deb.participants.forEach(function(id){ var a = K.avatar(CAND[id]); a.title = CAND[id].nom + (CAND[id].retrait_txt ? ' (' + CAND[id].retrait_txt + ')' : ''); tetes.appendChild(a); }); s.appendChild(tetes);
     s.appendChild(K.el('span', 'chev')); d.appendChild(s);
     var corps = K.el('div', 'pli-corps'); d.appendChild(corps);
     var fait = false;
@@ -30,7 +30,7 @@
         if (th.question){ var qq = K.el('div', 'debat-question'); qq.textContent = th.question; z.appendChild(qq); }
         if (th.contexte){ var cx = K.el('div', 'debat-question'); cx.appendChild(K.el('b', null, 'Le contexte. ')); cx.appendChild(document.createTextNode(th.contexte)); z.appendChild(cx); }
         var g = K.el('div', 'debat-prises' + (th.prises.length === 1 ? ' seul' : ''));
-        th.prises.forEach(function(pr){ var c = CAND[pr.cand], b = K.el('article', 'prise'); var h = K.el('div', 'prise-tete'); h.appendChild(K.avatar(c)); h.appendChild(K.el('b', null, c.nom)); b.appendChild(h);
+        th.prises.forEach(function(pr){ var c = CAND[pr.cand], b = K.el('article', 'prise'); var h = K.el('div', 'prise-tete'); h.appendChild(K.avatar(c)); h.appendChild(K.el('b', null, c.nom)); if (c.retrait_txt) h.appendChild(K.el('span', 'retrait-mention', c.retrait_txt)); b.appendChild(h);
           pr.citations.forEach(function(ci){ b.appendChild(citation(deb, ci)); }); g.appendChild(b); });
         z.appendChild(g);
         if (th.defs && th.defs.length){ var dl = K.el('dl', 'debat-defs'); th.defs.forEach(function(x){ dl.appendChild(K.el('dt', null, x[0])); dl.appendChild(K.el('dd', null, x[1])); }); var dd = K.el('details', 'fb-sources'); dd.appendChild(K.el('summary', null, 'Les mots de ce thème')); dd.appendChild(dl); z.appendChild(dd); }

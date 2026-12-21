@@ -1,6 +1,9 @@
 /* Komune - page « Les programmes, par sujet » : un sujet, ce que chaque candidat·e propose, avec la source. */
 (function(){
   'use strict';
+  /* Pastille d'accord de coalition sous le nom (base.js : champ « accord »). Définie ici plutôt que dans komune.js, chargé par tout le site. */
+  window.K.pastille = window.K.pastille || function(c){ return c && c.accord ? window.K.el('span', 'pastille-accord', c.accord) : null; };
+  window.K.parti = window.K.parti || function(c, cls){ var s = window.K.el('span', cls || null, c.parti), p = window.K.pastille(c); if (p){ s.appendChild(document.createTextNode(' ')); s.appendChild(p); } return s; };
   var K = window.K, B = window.K_BASE, P = window.KOMUNE_PROGRAMMES;
   var CAND = {}, PAR_NOM = {}; B.cands.forEach(function(c){ CAND[c.id] = c; PAR_NOM[c.nom] = c; });
   var ETAT = {}; P.etat.forEach(function(e){ ETAT[e.cand] = e; });
@@ -84,7 +87,7 @@
       avec.forEach(function(c){
         var st = STAT[c.id], a = K.el('a', 'cand-carte'); a.href = K.adresse('comparateur/programmes/') + '#c=' + c.slug;
         a.addEventListener('click', function(){ zQ.value = ''; });
-        a.appendChild(K.avatar(c, 'tg')); a.appendChild(K.el('b', null, c.nom)); a.appendChild(K.el('span', null, c.parti));
+        a.appendChild(K.avatar(c, 'tg')); a.appendChild(K.el('b', null, c.nom)); a.appendChild(K.parti(c));
         var s = K.el('span', 'cc-stats'); s.appendChild(K.el('span', null, nb(st.n, 'mesure'))); s.appendChild(K.el('span', null, nb(Object.keys(st.suj).length, 'sujet'))); a.appendChild(s);
         g.appendChild(a);
       });
@@ -101,7 +104,7 @@
     var fi = K.el('a', 'b fin', 'Sa fiche'); fi.href = K.adresse('comparateur/candidats/' + c.slug + '/'); act.appendChild(fi);
     b.appendChild(act);
     var haut = K.el('div', 'ps-haut'); haut.appendChild(K.avatar(c, 'g'));
-    var n = K.el('div', 'ps-nom'); n.appendChild(K.el('h2', null, c.nom)); n.appendChild(K.el('span', 'ps-parti', c.parti)); haut.appendChild(n); b.appendChild(haut);
+    var n = K.el('div', 'ps-nom'); n.appendChild(K.el('h2', null, c.nom)); n.appendChild(K.parti(c, 'ps-parti')); haut.appendChild(n); b.appendChild(haut);
     var docs = Object.keys(st.docs).sort(function(x, y){ return st.docs[y] - st.docs[x]; });
     var ch = K.el('div', 'ps-stats'); ch.appendChild(K.el('span', null, nb(st.n, 'mesure'))); ch.appendChild(K.el('span', null, nb(Object.keys(st.suj).length, 'sujet'))); ch.appendChild(K.el('span', null, nb(docs.length, 'document'))); b.appendChild(ch);
     b.appendChild(K.el('p', null, 'Ouvre un sujet pour lire ses mesures, à côté de celles des autres candidat·es.'));
@@ -200,7 +203,7 @@
       var aCle = false, legende = K.el('p', 'pet mesure-leg', 'Sur chaque mesure, l\'étiquette donne la version du document d\'où elle vient.'); zFiche.appendChild(legende);
       avec.forEach(function(cid){
         var c = CAND[cid], bloc = K.el('section', 'prog-cand'); bloc.id = 'c-' + c.slug;
-        var t = K.el('div', 'prog-tete'); t.appendChild(K.avatar(c)); var n = K.el('div'); n.appendChild(K.el('h3', null, c.nom)); n.appendChild(K.el('span', null, c.parti)); t.appendChild(n); bloc.appendChild(t);
+        var t = K.el('div', 'prog-tete'); t.appendChild(K.avatar(c)); var n = K.el('div'); n.appendChild(K.el('h3', null, c.nom)); n.appendChild(K.parti(c)); t.appendChild(n); bloc.appendChild(t);
         parCand[cid].forEach(function(x){
           var m = x.m, court = m[2] || '', tx = (T[m[0]] && T[m[0]].t) || court;
           var d = K.el('article', 'mesure'), dc = decoupe(court), chap = CHAPITRE_AFFICHE[(P.chaps[m[9]] || [])[1]];

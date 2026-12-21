@@ -1,6 +1,9 @@
 /* Komune - page « Teste tes connaissances » : trois quiz tirés des données du comparateur, toujours sourcés. */
 (function(){
   'use strict';
+  /* Pastille d'accord de coalition sous le nom (base.js : champ « accord »). Définie ici plutôt que dans komune.js, chargé par tout le site. */
+  window.K.pastille = window.K.pastille || function(c){ return c && c.accord ? window.K.el('span', 'pastille-accord', c.accord) : null; };
+  window.K.parti = window.K.parti || function(c, cls){ var s = window.K.el('span', cls || null, c.parti), p = window.K.pastille(c); if (p){ s.appendChild(document.createTextNode(' ')); s.appendChild(p); } return s; };
   var K = window.K, B = window.K_BASE, P = window.K_PVA, Q = window.K_QUIZ, CAND = K.CAND, LOI = K.LOI;
   var SERIE = 6;
 
@@ -48,7 +51,7 @@
   /* 1. Qui a voté quoi ? */
   jeu(document.getElementById('quiz-votes'), Q.votes, function(carte, q, repondre){
     var l = LOI[q.loi], c = CAND[q.cand], p = l.pos[q.cand];
-    var t = K.el('div', 'quiz-qui'); t.appendChild(K.avatar(c, 'g')); var d = K.el('div'); d.appendChild(K.el('b', null, c.nom)); d.appendChild(K.el('span', null, c.parti)); t.appendChild(d); carte.appendChild(t);
+    var t = K.el('div', 'quiz-qui'); t.appendChild(K.avatar(c, 'g')); var d = K.el('div'); d.appendChild(K.el('b', null, c.nom)); d.appendChild(K.parti(c)); t.appendChild(d); carte.appendChild(t);
     carte.appendChild(K.el('p', 'quiz-sur', K.surtitreLoi(l)));
     carte.appendChild(K.el('h3', null, l.nom));
     carte.appendChild(K.el('p', 'quiz-q', l.censure ? 'Ce texte est passé sans vote. ' + c.court + ' a-t-il ou elle voté la motion de censure de référence ?' : 'Qu\'a voté ' + c.court + ' ?'));
@@ -90,7 +93,7 @@
   /* 3. Qui tient parole ? */
   jeu(document.getElementById('quiz-parole'), Q.parole, function(carte, q, repondre){
     var l = LOI[q.loi], c = CAND[q.cand];
-    var t = K.el('div', 'quiz-qui'); t.appendChild(K.avatar(c, 'g')); var d = K.el('div'); d.appendChild(K.el('b', null, c.nom)); d.appendChild(K.el('span', null, c.parti)); t.appendChild(d); carte.appendChild(t);
+    var t = K.el('div', 'quiz-qui'); t.appendChild(K.avatar(c, 'g')); var d = K.el('div'); d.appendChild(K.el('b', null, c.nom)); d.appendChild(K.parti(c)); t.appendChild(d); carte.appendChild(t);
     carte.appendChild(K.el('p', 'quiz-sur', K.surtitreLoi(l)));
     carte.appendChild(K.el('h3', null, l.nom));
     if (l.court) carte.appendChild(K.el('p', null, l.court));

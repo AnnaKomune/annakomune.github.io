@@ -2,6 +2,9 @@
    Consignes : PAGE_VOTES_CANDIDATES (Jeannette Marié, 11 novembre 2026). Données : les mêmes que Promesses VS Actes. */
 (function(){
   'use strict';
+  /* Pastille d'accord de coalition sous le nom (base.js : champ « accord »). Définie ici plutôt que dans komune.js, chargé par tout le site. */
+  window.K.pastille = window.K.pastille || function(c){ return c && c.accord ? window.K.el('span', 'pastille-accord', c.accord) : null; };
+  window.K.parti = window.K.parti || function(c, cls){ var s = window.K.el('span', cls || null, c.parti), p = window.K.pastille(c); if (p){ s.appendChild(document.createTextNode(' ')); s.appendChild(p); } return s; };
   var K = window.K, B = window.K_BASE, P = window.K_PVA, CAND = K.CAND;
   function vote(c){ return c && c !== 'na'; }
 
@@ -38,7 +41,7 @@
     ORDRE.forEach(function(id){
       var p = l.pos[id]; if (!p) return;
       if (!vote(p.vp.c) && !vote(p.vg.c)){ absents.push(id); return; }
-      var r = K.el('tr'), a = K.el('td'), q = K.el('span', 'v-qui'); q.appendChild(K.avatar(CAND[id], 'p')); q.appendChild(K.el('b', null, CAND[id].nom)); a.appendChild(q); a.appendChild(K.el('span', 'pet mut v-parti', CAND[id].sigle)); r.appendChild(a);
+      var r = K.el('tr'), a = K.el('td'), q = K.el('span', 'v-qui'); q.appendChild(K.avatar(CAND[id], 'p')); q.appendChild(K.el('b', null, CAND[id].nom)); a.appendChild(q); a.appendChild(K.el('span', 'pet mut v-parti', CAND[id].sigle)); var pz = K.pastille(CAND[id]); if (pz) a.appendChild(pz); r.appendChild(a);
       var b = K.el('td'); b.appendChild(K.voteLoi(l, p.vp)); if (p.vp.r) b.appendChild(K.el('p', 'pet mut', p.vp.r)); r.appendChild(b);
       var c = K.el('td'); c.appendChild(K.voteLoi(l, p.vg, true)); if (p.dg) c.appendChild(K.el('p', 'pet mut', p.dg)); r.appendChild(c);
       tb.appendChild(r);

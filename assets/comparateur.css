@@ -377,3 +377,5 @@ html[data-route] .c-hero h1{font-size:clamp(26px,4vw,48px);line-height:1.08}
 .v-plus{margin-top:14px}
 @media (max-width:700px){.v-droite{max-width:100%}.v-vignettes{justify-content:flex-start}}
 @media (max-width:700px){#v-themes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#v-themes .puce{flex:0 0 auto}}
+.pastille-accord{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;border:1.5px solid var(--marron);border-radius:999px;padding:2px 9px;background:var(--vert);color:var(--marron);margin:4px 0 0;vertical-align:middle}
+.retrait-mention{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;border:1.5px solid var(--marron);border-radius:999px;padding:2px 9px;background:var(--beige);margin-left:8px}
