@@ -161,6 +161,24 @@ def construit(referentiel, dossier):
     for i, f in enumerate(docs.valeurs):
         f["n"] = compte_doc.get(i, 0)
 
+    # Deux marqueurs poses a la main sur le site et absents du referentiel :
+    # « cle » (mesure mise en avant) et « anc » (document d'une edition
+    # anterieure). On les reprend du data.js existant pour ne pas les perdre.
+    ancien = Path(dossier) / "data.js"
+    cle_ancienne, anc_ancien = set(), set()
+    if ancien.exists():
+        t = ancien.read_text(encoding="utf-8")
+        a = json.loads(t[t.index("{"):t.rindex("}") + 1])
+        if "cle" in a.get("cles", []):
+            k = a["cles"].index("cle")
+            cle_ancienne = {m[0] for m in a["mesures"] if len(m) > k and m[k]}
+        anc_ancien = {(d.get("doc"), d.get("url"), d.get("cand")) for d in a.get("docs", []) if d.get("anc")}
+    for f in docs.valeurs:
+        if (f.get("doc"), f.get("url"), f.get("cand")) in anc_ancien:
+            f["anc"] = 1
+    for m in mesures:
+        m.append(1 if m[0] in cle_ancienne else 0)
+
     etat = []
     for r in lignes(wb[ONGLET_ETAT], "Candidat·e"):
         cand = r.get("Candidat·e", "")
@@ -169,7 +187,7 @@ def construit(referentiel, dossier):
         etat.append({
             "cand": cand,
             "parti": r.get("Parti", ""),
-            "candidat2027": r.get("Candidat·e \npour 2027 ?") or r.get("Candidat·e pour 2027 ?", ""),
+            "candidat2027": next((v for k, v in r.items() if " ".join(k.split()) == "Candidat·e pour 2027 ?"), ""),
             "etat": r.get("État du programme 2027", ""),
             "consigne": r.get("Ce qui est consigné", ""),
             "n": r.get("Lignes au référentiel", ""),
@@ -186,7 +204,7 @@ def construit(referentiel, dossier):
         "parts": parts.valeurs,
         "chaps": chaps.valeurs,
         "docs": docs.valeurs,
-        "cles": ["id", "ref", "court", "qual", "theme", "st", "theme2", "tags", "d", "ch", "u"],
+        "cles": ["id", "ref", "court", "qual", "theme", "st", "theme2", "tags", "d", "ch", "u", "cle"],
         "mesures": mesures,
         "etat": etat,
     }
