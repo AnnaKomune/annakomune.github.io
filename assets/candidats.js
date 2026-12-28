@@ -79,7 +79,7 @@
     f.past.forEach(function(v, i){ var oui = v === '✅', non = v === '➖'; past.appendChild(K.el('span', 'puce mini ' + (oui ? 'oui' : non ? 'non' : 'doute'), PAST[i] + ' : ' + (oui ? 'oui' : non ? 'non' : 'pas encore vérifié'))); });
     zone.appendChild(past);
 
-    zone.appendChild(pli('Mandats', 'Actuels d\'abord, puis passés', groupes(f.mandats), true));
+    zone.appendChild(pli('Mandats', 'Actuels d\'abord, puis passés', groupes(f.mandats)));
     zone.appendChild(pli('Parcours et fonctions', 'Profession, parti, responsabilités non électives', groupes(f.parcours)));
     zone.appendChild(pli('Situation judiciaire', 'Formulée avec les qualifications exactes', f.judiciaire.length ? tableau(f.judiciaire) : K.el('p', null, 'Rien à signaler.')));
     var src = K.el('ul', 'fiche-src'); String(f.sources || '').split(/\s*[•\n]\s*/).forEach(function(x){ x = x.trim(); if (!x) return; var li = K.el('li'); li.innerHTML = K.riche(x).replace(/^<p>|<\/p>$/g, ''); src.appendChild(li); });
