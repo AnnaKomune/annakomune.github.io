@@ -37,7 +37,7 @@ button{cursor:pointer}
 .burger span::before{position:absolute;top:-7px}.burger span::after{position:absolute;top:7px}
 .tete .nav-site.ouvert{display:flex;position:absolute;right:0;top:calc(100% + 8px);flex-direction:column;align-items:stretch;background:var(--beige);border:2px solid var(--marron);border-radius:var(--r);padding:12px;box-shadow:var(--ombre);min-width:240px;margin:0}
 .tete .nav-site.ouvert a{text-align:center;padding:10px 14px}
-@media (max-width:860px){
+@media (max-width:1080px){
   .tete .burger{display:flex}
   .tete .nav-site{display:none}
   .tete .logo img{width:104px}

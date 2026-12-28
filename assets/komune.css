@@ -71,20 +71,21 @@ p{margin:0 0 .8em}
 .burger{flex:0 0 auto;margin-left:auto;width:46px;height:42px;border:2px solid var(--marron);border-radius:12px;background:var(--blanc);display:none;align-items:center;justify-content:center;padding:0}
 .burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2.5px;background:var(--marron);border-radius:2px;position:relative;content:""}
 .burger span::before{position:absolute;top:-7px}.burger span::after{position:absolute;top:7px}
-.tete.outil .burger{display:flex}
-.tete.outil .nav-site{display:none}
 .tete .nav-site.ouvert{display:flex;position:absolute;right:20px;top:calc(100% + 8px);flex-direction:column;align-items:stretch;background:var(--beige);border:2px solid var(--marron);border-radius:var(--r);padding:12px;box-shadow:var(--ombre);min-width:240px;margin:0}
 .tete .nav-site.ouvert a{text-align:center;padding:10px 14px}
-@media (max-width:860px){
+/* 7 entrées dans le menu : il passe en bouton sous 1080 px pour tenir sur une ligne */
+@media (max-width:1080px){
   .tete:not(.outil) .burger{display:flex}
   /* fermé seulement : sinon cette règle, placée après, l'emportait sur le menu ouvert et il ne s'affichait jamais */
   .tete:not(.outil) .nav-site:not(.ouvert){display:none}
   .tete .logo img{width:104px}
 }
-@media (max-width:1180px){
-  .tete.outil .wrap{flex-wrap:wrap;row-gap:6px}
-  .tete.outil .nav-outils{order:3;flex:1 0 100%}
-}
+/* menu du comparateur : une barre sous l'en-tête du site, qui défile avec la page */
+.barre-outils{background:var(--beige);border-bottom:2px solid var(--marron)}
+.barre-outils .wrap{padding-block:8px}
+.barre-outils .nav-outils{flex-wrap:wrap;overflow:visible;gap:5px}
+.barre-outils .nav-outils a{padding:6px 10px}
+@media (max-width:860px){.barre-outils .nav-outils{flex-wrap:nowrap;overflow-x:auto}}
 
 /* ---------- sections ---------- */
 main{display:block}

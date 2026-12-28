@@ -119,6 +119,7 @@ def nav(ou, profondeur=2):
     r = "../" * profondeur
     liens = [("", "Accueil"), ("articles/", "Articles"),
              ("comparateur/", "Le comparateur 2027"),
+             ("la-parole-aux-concernes/", "La parole aux concernés"),
              ("equipe/", "L'équipe")]
     out = []
     for cible, nom in liens:
