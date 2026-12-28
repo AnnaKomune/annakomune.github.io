@@ -175,6 +175,7 @@
     if (navigator.share){ navigator.share({text: texte}).catch(function(){}); return; }
     K.copie(texte, bouton);
   }
+  function parole(){ return K._parole || (K._parole = new Promise(function(ok){ if (K.boiteParole) return ok(); var s = document.createElement('script'); s.src = K.racine + 'assets/parole.js?v=808f0df02f'; s.onload = ok; s.onerror = function(){ ok(); }; document.head.appendChild(s); })); }
   function ouvreSujet(id, cslug){
     var s = SOUS_ID[id]; if (!s){ fermeSujet(); return; }
     id = s.id;
@@ -199,6 +200,8 @@
       var som = K.el('div', 'puces sans-impression'); som.style.margin = '16px 0 6px';
       avec.forEach(function(cid){ var a = K.el('a', 'puce mini'); a.appendChild(K.avatar(CAND[cid], 'p')); a.appendChild(document.createTextNode(CAND[cid].court)); a.href = '#sujet=' + id + '&c=' + CAND[cid].slug; som.appendChild(a); });
       zFiche.appendChild(som);
+      var zp = K.el('div'); zFiche.appendChild(zp);
+      if (s.nom !== 'Autre') parole().then(function(){ if (K.boiteParole){ var bp = K.boiteParole(s.th, s.nom); if (bp) zp.appendChild(bp); } });
 
       var aCle = false, legende = K.el('p', 'pet mesure-leg', 'Sur chaque mesure, l\'étiquette donne la version du document d\'où elle vient.'); zFiche.appendChild(legende);
       avec.forEach(function(cid){
