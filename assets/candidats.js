@@ -87,9 +87,9 @@
     var enc = K.el('div', 'encart sans-impression'); enc.appendChild(K.el('p', null, 'Une erreur, une date, un mandat qui manque ? On corrige et on le dit.')); var br = K.el('button', 'b rose', 'J\'ai des retours'); br.type = 'button'; br.setAttribute('data-retours', ''); enc.appendChild(br); zone.appendChild(enc);
     var nsrc = String(f.sources || '').split(/\s*[•\n]\s*/).filter(function(x){ return x.trim(); }).length;
     zone.appendChild(encartDon('Cette fiche est gratuite et sans publicité.', (nsrc ? 'Elle s\'appuie sur ' + nsrc + '\u00a0source' + (nsrc > 1 ? 's' : '') + ', listée' + (nsrc > 1 ? 's' : '') + ' plus haut. ' : '') + 'Chercher chaque source prend du temps, et on a besoin de vous pour continuer à faire vivre le projet.'));
-    document.title = c.nom + ' : parcours, mandats et programme - Présidentielle 2027 | Komune';
+    document.title = c.nom + (f.statut === 'intention annoncée' ? ' : candidature à la présidentielle 2027 - Komune' : ' : programme et parcours, présidentielle 2027 - Komune');
     if (defile !== false && !K.routePage) setTimeout(function(){ window.scrollTo({top: zone.getBoundingClientRect().top + window.scrollY - 120}); }, 30);
   }
-  function route(){ var s = K.route(); if (s && PAR_SLUG[s] && FICHE[PAR_SLUG[s].id]) ouvre(s); else { ouvre(null); document.title = 'Candidat·es à la présidentielle 2027 : la liste et les fiches - Komune'; } }
+  function route(){ var s = K.route(); if (s && PAR_SLUG[s] && FICHE[PAR_SLUG[s].id]) ouvre(s); else { ouvre(null); document.title = 'Candidats et candidates à la présidentielle 2027 : la liste complète - Komune'; } }
   dessine(); route(); window.addEventListener('hashchange', route); window.addEventListener('popstate', route);
 })();
