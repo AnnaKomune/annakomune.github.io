@@ -60,7 +60,7 @@
   }
 
   /* Une loi : carte dépliable. cids = 0, 1 ou 2 candidat·es affiché·es dans le format de base. */
-  function parole(){ return K._parole || (K._parole = new Promise(function(ok){ if (K.boiteParole) return ok(); var s = document.createElement('script'); s.src = K.racine + 'assets/parole.js?v=808f0df02f'; s.onload = ok; s.onerror = function(){ ok(); }; document.head.appendChild(s); })); }
+  function parole(){ return K._parole || (K._parole = new Promise(function(ok){ if (K.boiteParole) return ok(); var s = document.createElement('script'); s.src = K.racine + 'assets/parole.js?v=a7144f6511'; s.onload = ok; s.onerror = function(){ ok(); }; document.head.appendChild(s); })); }
   function carteLoi(l, cids, ouvert){
     cids = (cids || []).slice();
     var d = K.el('details', 'pli loi'); d.id = 'loi-' + l.id; if (ouvert) d.open = true;
@@ -93,7 +93,7 @@
       corps.innerHTML = '';
       corps.appendChild(K.parcoursLoi(l));
       var zp = K.el('div'); corps.appendChild(zp);
-      parole().then(function(){ if (K.boiteParole){ var bp = K.boiteParole(l.theme, l.sous); if (bp) zp.appendChild(bp); } });
+      parole().then(function(){ if (K.boiteParole){ var bp = K.boiteParole(l.theme, l.sous, l.id); if (bp) zp.appendChild(bp); } });
       if (!cids.length){
         corps.appendChild(troisBlocs(l, function(id){ cids = [id]; remplir(); d.scrollIntoView({block: 'start'}); }));
         corps.appendChild(K.el('p', 'loi-invite', 'Choisis un·e candidat·e pour voir ses promesses, ses actes et son alignement sur ce texte.'));
