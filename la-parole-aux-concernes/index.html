@@ -286,7 +286,8 @@ html.pf-bloque{overflow:hidden}
   });
   var parC = {}; D.items.forEach(function(i){ parC[i.c] = i; });
   var GROUPES = D.ordre.filter(function(s){ return D.items.some(function(i){ return i.g === s; }); }).concat([OUTILS]);
-  var parG = {}; GROUPES.forEach(function(g){ parG[g] = D.items.filter(function(i){ return i.g === g; }); });
+  var parG = {}; function vidKomune(i){ return i.m === 'Komune' && (i.f === 'Vidéo' || i.f === 'Format court' || (i.f === 'Instagram' && i.v)); }
+  GROUPES.forEach(function(g){ var l = D.items.filter(function(i){ return i.g === g; }); parG[g] = l.filter(vidKomune).concat(l.filter(function(i){ return !vidKomune(i); })); });
   var etat = {sujet: '', q: '', f: '', st: '', media: ''};
   var MED = D.media || {};
   function ig(it){ var m = /instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]+)/.exec(it.u); return m ? m : null; }
